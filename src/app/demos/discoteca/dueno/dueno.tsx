@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { RotateCcw } from "lucide-react";
 import { useLive } from "@/components/demos/live";
-import { C, KEY, NOCHE_INICIAL, boxes, noches, seed, tiposDeEntrada, type TipoEntrada, type Venta } from "../data";
+import { C, KEY, NOCHE_INICIAL, TIPOS_DE_ENTRADA, boxes, noches, seed, tiposDeEntrada, type TipoEntrada, type Venta } from "../data";
 
 // La Vista del dueño muestra la noche principal: solo cuenta lo vendido para esa noche.
 const principal = noches.find((n) => n.id === NOCHE_INICIAL)!;
@@ -14,14 +14,14 @@ export function DuenoDiscoteca() {
   const ventas = [...live.slice().reverse(), ...seed];
   const ingresos = ventas.reduce((a, v) => a + v.total, 0);
   const entradasLive = (t: TipoEntrada) => live.filter((v) => v.tipo === "entrada" && v.detalle === tiposDeEntrada[t].nombre && deLaNoche(v)).reduce((a, v) => a + v.cantidad, 0);
-  const entradas = principal.general.vendidas + entradasLive("general");
-  const entradasVip = principal.vip.vendidas + entradasLive("vip");
+  const porTipo = TIPOS_DE_ENTRADA.map((t) => ({ label: `Entradas ${tiposDeEntrada[t].nombre}`, v: principal[t].vendidas + entradasLive(t), max: principal[t].cupo }));
+  const entradasVendidas = porTipo.reduce((a, x) => a + x.v, 0);
+  const cupoEntradas = porTipo.reduce((a, x) => a + x.max, 0);
   const boxTotal = boxes.reduce((a, b) => a + b.total, 0);
   const boxVend = boxes.reduce((a, b) => a + b.vendidos, 0) + live.filter((v) => v.tipo === "box" && deLaNoche(v)).length;
 
   const barras = [
-    { label: `Entradas ${tiposDeEntrada.general.nombre}`, v: entradas, max: principal.general.cupo },
-    { label: `Entradas ${tiposDeEntrada.vip.nombre}`, v: entradasVip, max: principal.vip.cupo },
+    ...porTipo,
     ...boxes.map((b) => ({ label: `Box ${b.name}`, v: b.vendidos + live.filter((x) => x.detalle === `Box ${b.name}` && deLaNoche(x)).length, max: b.total })),
   ];
 
@@ -39,7 +39,7 @@ export function DuenoDiscoteca() {
         </div>
 
         <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {[["Ingresos", `S/ ${ingresos.toLocaleString("es-PE")}`], ["Entradas vendidas", `${entradas + entradasVip}/${principal.general.cupo + principal.vip.cupo}`], ["Boxes reservados", `${boxVend}/${boxTotal}`], ["Ventas web hoy", String(live.length)]].map(([k, v]) => (
+          {[["Ingresos", `S/ ${ingresos.toLocaleString("es-PE")}`], ["Entradas vendidas", `${entradasVendidas}/${cupoEntradas}`], ["Boxes reservados", `${boxVend}/${boxTotal}`], ["Ventas web hoy", String(live.length)]].map(([k, v]) => (
             <div key={k} className="rounded-3xl border p-5" style={{ borderColor: C.line, background: C.card }}>
               <dt className="text-[13px]" style={{ color: C.mute }}>{k}</dt>
               <motion.dd key={v} initial={{ color: C.lime }} animate={{ color: C.fg }} transition={{ duration: 1.2 }} className="mt-1 font-display text-[30px] tabular-nums">{v}</motion.dd>

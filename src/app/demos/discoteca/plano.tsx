@@ -77,11 +77,11 @@ function BoxIso({ box, estado, elegido, onElegir }: { box: Box; estado: EstadoBo
   const w = box.nivel === "black" ? 0.85 : 0.65;
   const c = caras(box.gx - w, box.gx + w, box.gy - 0.55, box.gy + 0.55, base, base + alto);
   const ocupado = estado === "ocupado";
-  // El Box elegido siempre lleva el color del Evento (decisión 67).
-  const color = elegido ? "var(--acento)" : estado === "libre" ? n.color : ESTADOS_CON_COLOR[estado].color;
-  const [lx, ly] = iso(box.gx, box.gy, base + alto);
   const libre = estado === "libre";
-  const etiqueta = `Box ${box.id}, ${n.nombre}, hasta ${n.personas} personas, S/ ${n.precio}, ${libre ? "libre" : estado === "apartado" ? "alguien está pagando" : "separado"}`;
+  // El Box elegido lleva el color del Evento (decisión 67), salvo que alguien lo separe mientras tanto.
+  const color = ocupado ? ESTADOS_CON_COLOR.ocupado.color : elegido ? "var(--acento)" : libre ? n.color : ESTADOS_CON_COLOR[estado].color;
+  const [lx, ly] = iso(box.gx, box.gy, base + alto);
+  const etiqueta = `Box ${box.id}, ${n.nombre}, hasta ${n.personas} personas, S/ ${n.precio}, ${libre ? "libre" : ESTADOS_CON_COLOR[estado].leyenda.toLowerCase()}`;
 
   return (
     <g
@@ -165,7 +165,7 @@ export function Plano({ estados, elegido, zona, onZona, onElegir }: { estados: R
 
         {/* Mezzanine VIP elevado */}
         <Losa x0={9.4} x1={11.7} y0={1.4} y1={9} z={22} color="#1f1a08" lado="#0c0a03" />
-        <Rotulo gx={11.2} gy={9.6} z={22} color="#FFE600">MEZZANINE VIP</Rotulo>
+        <Rotulo gx={11.2} gy={9.6} z={22} color={niveles.gold.color}>MEZZANINE VIP</Rotulo>
 
         {/* Barra */}
         <Losa x0={3.8} x1={6.2} y0={8.7} y1={9.1} z={14} color="#FF6A13" lado="#7a3309" />
