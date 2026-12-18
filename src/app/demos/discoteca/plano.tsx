@@ -98,7 +98,7 @@ function BoxIso({ box, estado, elegido, onElegir }: { box: Box; estado: EstadoBo
       <polygon points={c.izquierda} fill="#000" opacity={0.45} />
       <polygon points={c.derecha} fill={color} />
       <polygon points={c.derecha} fill="#000" opacity={0.65} />
-      <polygon className="borde" points={c.techo} fill={color} stroke={elegido ? "#fff" : "none"} strokeWidth={2} />
+      <polygon className="borde" points={c.techo} fill={color} strokeWidth={3} style={{ stroke: elegido ? "var(--acento)" : "none" }} />
       <text x={lx} y={ly + 6} textAnchor="middle" fontSize={19} fontFamily="var(--font-display-demo)" fill={ocupado ? "#777" : "#000"} aria-hidden>
         {box.id}
       </text>

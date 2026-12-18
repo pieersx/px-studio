@@ -2,13 +2,13 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { Minus, Plus, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "motion/react";
+import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStore } from "react";
+import { Minus, Plus, Share2, X } from "lucide-react";
 import type { Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
-import { C, KEY, NOCHE_INICIAL, OCUPADOS_INICIALES, niveles, noches, plano, zonas, type Box, type Noche, type Venta, type Zona } from "./data";
+import { C, KEY, NOCHE_INICIAL, OCUPADOS_INICIALES, niveles, noches, plano, textoSobre, zonas, type Box, type Noche, type Venta, type Zona } from "./data";
 import { Flyer } from "./flyer";
 import { LogoOrbita } from "./logo";
 import { Plano, type EstadoBox } from "./plano";
@@ -17,7 +17,9 @@ import { Plano, type EstadoBox } from "./plano";
 const PagoSimulado = dynamic(() => import("@/components/demos/pago-simulado").then((m) => m.PagoSimulado), { ssr: false });
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const tema: Tema = { bg: C.card, fg: C.fg, accent: C.amarillo, accentFg: C.bg, muted: C.mute, line: C.line };
+// El acento es el color del flyer del Evento elegido (decisión 67): lo pinta todo vía --acento.
+const tema: Tema = { bg: C.card, fg: C.fg, accent: "var(--acento)", accentFg: "var(--acento-fg)", muted: C.mute, line: C.line };
+const ACENTO = "bg-[var(--acento)] text-[var(--acento-fg)]";
 
 // Escala tipográfica fija (decisión 62): Tanker solo en títulos y cifras.
 const T = {
@@ -87,7 +89,7 @@ function Hoja({ abierta, titulo, onCerrar, children }: { abierta: boolean; titul
               exit={desde}
               transition={{ duration: 0.4, ease }}
               className="pointer-events-auto max-h-[88svh] w-full max-w-lg overflow-y-auto rounded-t-[22px] border p-6 pb-8 lg:rounded-[22px]"
-              style={{ background: C.card, borderColor: C.line }}
+              style={{ background: C.card, borderColor: C.line, borderTopColor: "var(--acento)" }}
             >
               <div className="flex items-start justify-between gap-4">
                 <h2 id={id} className="font-display text-[36px] leading-none">
@@ -148,7 +150,7 @@ function DetalleBox({ box, onSeparar }: { box: Box; onSeparar: () => void }) {
           </li>
         ))}
       </ul>
-      <button type="button" onClick={onSeparar} className="mt-6 min-h-14 w-full rounded-full text-[17px] font-semibold text-black transition-transform active:scale-[0.98]" style={{ background: C.amarillo }}>
+      <button type="button" onClick={onSeparar} className={`mt-6 min-h-14 w-full rounded-full text-[17px] font-semibold transition-transform active:scale-[0.98] ${ACENTO}`}>
         Separar Box {box.id} con S/ {n.adelanto}
       </button>
     </div>
@@ -208,8 +210,8 @@ function PaseDialog({ pase, onCerrar }: { pase: Pase | null; onCerrar: () => voi
                 <motion.div
                   key="talon"
                   exit={{ y: 220, rotate: 16, opacity: 0, transition: { duration: 0.75, ease: [0.5, 0, 0.75, 0] } }}
-                  className="talon relative rounded-b-[16px] px-6 py-5 text-center font-display text-[26px] text-black"
-                  style={{ background: t.banda }}
+                  className="talon relative rounded-b-[16px] px-6 py-5 text-center font-display text-[26px]"
+                  style={{ background: t.titulo, color: textoSobre(t.titulo) }}
                 >
                   PAGADO CON {pase.venta.metodo.toUpperCase()}
                 </motion.div>
@@ -225,11 +227,17 @@ function PaseDialog({ pase, onCerrar }: { pase: Pase | null; onCerrar: () => voi
 
 // ---------- Página ----------
 
-export function Discoteca() {
+export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
   const ventas = useLive<Venta>(KEY);
   const escritorio = useEscritorio();
-  const [nocheId, setNocheId] = useState(NOCHE_INICIAL);
+  const reducir = useReducedMotion();
+  const [nocheId, setNocheId] = useState(inicial);
   const noche = noches.find((n) => n.id === nocheId)!;
+  const indice = noches.indexOf(noche);
+  // Hacia dónde entra el flyer nuevo (1: desde la derecha) y la ola de color que sale del flyer (decisión 68).
+  const [sentido, setSentido] = useState(1);
+  const [ola, setOla] = useState<{ id: number; x: number; y: number; color: string } | null>(null);
+  const flyerRef = useRef<HTMLDivElement>(null);
   const [hojaEntrada, setHojaEntrada] = useState(false);
   const [clase, setClase] = useState<Tipo>("general");
   const [cantidad, setCantidad] = useState(2);
@@ -319,11 +327,66 @@ export function Discoteca() {
     setBoxElegido(b);
   }
 
+  function cambiarNoche(destino: Noche) {
+    if (destino.id === nocheId) return;
+    setSentido(noches.indexOf(destino) > indice ? 1 : -1);
+    setNocheId(destino.id);
+    setBoxElegido(null);
+    // Cada Evento tiene su link: se puede compartir tal cual está en la barra (decisión 70).
+    window.history.replaceState(null, "", `/demos/discoteca/${destino.slug}`);
+    const r = flyerRef.current?.getBoundingClientRect();
+    if (r && !reducir) setOla({ id: Date.now(), x: r.left + r.width / 2, y: r.top + r.height / 2, color: destino.tinta.titulo });
+  }
+
+  // Flechas del teclado en PC (decisión 69); no interfieren con una hoja abierta ni con un campo.
+  const tecla = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    if (document.querySelector("[role=dialog]") || (e.target as HTMLElement).closest?.("input, textarea, [role=radiogroup]")) return;
+    const destino = noches[indice + (e.key === "ArrowRight" ? 1 : -1)];
+    if (destino) cambiarNoche(destino);
+  });
+  useEffect(() => {
+    window.addEventListener("keydown", tecla);
+    return () => window.removeEventListener("keydown", tecla);
+  }, []);
+
+  // Deslizar el flyer con el dedo, como las historias de Instagram.
+  function soltar(_: unknown, info: PanInfo) {
+    const paso = info.offset.x < -60 || info.velocity.x < -500 ? 1 : info.offset.x > 60 || info.velocity.x > 500 ? -1 : 0;
+    if (paso && noches[indice + paso]) cambiarNoche(noches[indice + paso]);
+  }
+
+  async function compartir() {
+    const url = `${location.origin}/demos/discoteca/${noche.slug}`;
+    const texto = `${noche.titulo.join(" ")}, ${noche.fecha}. Entradas desde S/${desde}`;
+    if (navigator.share) await navigator.share({ title: noche.titulo.join(" "), text: texto, url }).catch(() => {});
+    else window.open(`https://wa.me/?text=${encodeURIComponent(`${texto} ${url}`)}`, "_blank", "noopener");
+  }
+
   const desde = Math.min(noche.general.precio, noche.vip.precio);
   const libresPorNivel = (Object.keys(niveles) as (keyof typeof niveles)[]).map((k) => ({ k, n: niveles[k], libres: plano.filter((b) => b.nivel === k && estados[b.id] === "libre").length }));
 
   return (
-    <div className="relative isolate min-h-screen overflow-x-clip pb-28 font-[family-name:var(--font-general)] lg:pb-0" style={{ background: C.bg, color: C.fg }}>
+    <div
+      className="acento relative isolate min-h-screen overflow-x-clip pb-28 font-[family-name:var(--font-general)] lg:pb-0"
+      style={{ background: C.bg, color: C.fg, "--acento": noche.tinta.titulo, "--acento-fg": textoSobre(noche.tinta.titulo) } as React.CSSProperties}
+    >
+      {/* La ola: el color del Evento nuevo sale del flyer y cruza la página una sola vez */}
+      <AnimatePresence>
+        {ola && (
+          <motion.span
+            key={ola.id}
+            aria-hidden
+            className="pointer-events-none fixed z-[35] size-[300vmax] rounded-full"
+            style={{ left: ola.x, top: ola.y, x: "-50%", y: "-50%", background: `radial-gradient(circle, transparent 38%, ${ola.color} 52%, transparent 70%)` }}
+            initial={{ scale: 0, opacity: 0.55 }}
+            animate={{ scale: 1, opacity: 0 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            onAnimationComplete={() => setOla(null)}
+          />
+        )}
+      </AnimatePresence>
+
       {/* El fondo de la portada es el mismo flyer desenfocado (decisión 59) */}
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[120svh] overflow-hidden lg:h-[1100px]" aria-hidden>
         <AnimatePresence initial={false}>
@@ -352,25 +415,32 @@ export function Discoteca() {
                 key={n.id}
                 type="button"
                 aria-pressed={n.id === noche.id}
-                onClick={() => {
-                  setNocheId(n.id);
-                  setBoxElegido(null);
-                }}
+                onClick={() => cambiarNoche(n)}
                 className="relative min-h-11 shrink-0 rounded-full px-4 text-[15px] font-semibold transition-colors"
-                style={{ color: n.id === noche.id ? "#000" : C.fg }}
+                style={{ color: n.id === noche.id ? textoSobre(n.tinta.titulo) : C.fg }}
               >
-                {n.id === noche.id && <motion.span layoutId="noche-activa" className="absolute inset-0 -z-0 rounded-full" style={{ background: n.tinta.banda }} transition={{ duration: 0.4, ease }} />}
+                {n.id === noche.id && <motion.span layoutId="noche-activa" className="absolute inset-0 -z-0 rounded-full" style={{ background: n.tinta.titulo }} transition={{ duration: 0.4, ease }} />}
                 <span className="relative">{n.chip}</span>
               </button>
             ))}
           </div>
 
-          <div className="mx-auto mt-5 w-full max-w-[460px] lg:mx-0 lg:max-w-none">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div key={noche.id} initial={{ x: 50, opacity: 0, rotate: 2 }} animate={{ x: 0, opacity: 1, rotate: 0 }} exit={{ x: -50, opacity: 0, rotate: -2 }} transition={{ duration: 0.45, ease }}>
-                <Flyer noche={noche} desde={desde} prioridad={noche.id === NOCHE_INICIAL} />
-              </motion.div>
-            </AnimatePresence>
+          <div ref={flyerRef} className="mx-auto mt-5 w-full max-w-[460px] lg:mx-0 lg:max-w-none">
+            <motion.div drag="x" dragSnapToOrigin dragElastic={0.3} dragConstraints={{ left: 0, right: 0 }} onDragEnd={soltar} style={{ touchAction: "pan-y" }} className="cursor-grab active:cursor-grabbing">
+              <AnimatePresence mode="popLayout" initial={false} custom={sentido}>
+                <motion.div
+                  key={noche.id}
+                  custom={sentido}
+                  variants={{ fuera: (s: number) => ({ x: 60 * s, opacity: 0, rotate: 2 * s }), dentro: { x: 0, opacity: 1, rotate: 0 }, sale: (s: number) => ({ x: -60 * s, opacity: 0, rotate: -2 * s }) }}
+                  initial="fuera"
+                  animate="dentro"
+                  exit="sale"
+                  transition={{ duration: 0.45, ease }}
+                >
+                  <Flyer noche={noche} desde={desde} prioridad={noche.id === inicial} />
+                </motion.div>
+              </AnimatePresence>
+            </motion.div>
           </div>
         </div>
 
@@ -381,7 +451,13 @@ export function Discoteca() {
           <h1 id="titulo-noche" className={`mt-4 ${T.display}`}>
             {noche.titulo.join(" ")}
           </h1>
-          <p className={`mt-3 ${T.cuerpo} text-white/80`}>{noche.genero}</p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+            <p className={`${T.cuerpo} text-white/80`}>{noche.genero}</p>
+            <button type="button" onClick={compartir} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-[15px] font-semibold transition-colors hover:bg-white/10">
+              <Share2 className="size-4" aria-hidden />
+              Compartir
+            </button>
+          </div>
 
           <ul className="mt-8 grid gap-x-8 sm:grid-cols-2">
             {noche.lineup.map((l) => (
@@ -393,12 +469,12 @@ export function Discoteca() {
           </ul>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-8">
-            <Cupo nombre="General" libres={libres(noche, "general")} total={noche.general.cupo} color={C.verde} nota="Entras hasta la 1 a. m." />
-            <Cupo nombre="VIP" libres={libres(noche, "vip")} total={noche.vip.cupo} color={C.amarillo} nota="Con pulsera y zona elevada." />
+            <Cupo nombre="General" libres={libres(noche, "general")} total={noche.general.cupo} color={noche.tinta.titulo} nota="Entras hasta la 1 a. m." />
+            <Cupo nombre="VIP" libres={libres(noche, "vip")} total={noche.vip.cupo} color={noche.tinta.banda} nota="Con pulsera y zona elevada." />
           </div>
 
           <div className="mt-10 hidden gap-3 lg:flex">
-            <button type="button" onClick={() => setHojaEntrada(true)} className="min-h-14 rounded-full px-8 text-[17px] font-semibold text-black transition-transform hover:-translate-y-0.5" style={{ background: C.amarillo }}>
+            <button type="button" onClick={() => setHojaEntrada(true)} className={`min-h-14 rounded-full px-8 text-[17px] font-semibold transition-transform hover:-translate-y-0.5 ${ACENTO}`}>
               Comprar Entrada desde S/{desde}
             </button>
             <a href="#boxes" className="inline-flex min-h-14 items-center rounded-full border border-white/25 px-8 text-[17px] font-semibold transition-colors hover:bg-white/10">
@@ -452,7 +528,7 @@ export function Discoteca() {
       {/* ---------- Barra fija: solo en celular ---------- */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-black/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <div className="mx-auto flex max-w-lg gap-3">
-          <button type="button" onClick={() => setHojaEntrada(true)} className="min-h-14 flex-1 rounded-full text-[17px] font-semibold text-black focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white" style={{ background: C.amarillo }}>
+          <button type="button" onClick={() => setHojaEntrada(true)} className={`min-h-14 flex-1 rounded-full text-[17px] font-semibold focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white ${ACENTO}`}>
             Comprar Entrada desde S/{desde}
           </button>
           <a href="#boxes" className="grid min-h-14 place-items-center rounded-full border border-white/25 px-6 text-[17px] font-semibold">
@@ -477,10 +553,10 @@ export function Discoteca() {
                 disabled={quedan <= 0}
                 onClick={() => setClase(c)}
                 className="rounded-[12px] border-2 p-4 text-left transition-colors disabled:opacity-50"
-                style={{ borderColor: activo ? C.amarillo : C.line, background: activo ? "rgba(255,230,0,0.08)" : "transparent" }}
+                style={{ borderColor: activo ? "var(--acento)" : C.line, background: activo ? `color-mix(in srgb, var(--acento) 10%, transparent)` : "transparent" }}
               >
                 <span className="block font-display text-[26px] leading-none">{c === "vip" ? "VIP" : "GENERAL"}</span>
-                <span className="mt-2 block font-display text-[34px] leading-none" style={{ color: activo ? C.amarillo : C.fg }}>
+                <span className="mt-2 block font-display text-[34px] leading-none" style={{ color: activo ? "var(--acento)" : C.fg }}>
                   S/{noche[c].precio}
                 </span>
                 <span className="mt-1 block text-[14px] text-white/70">{quedan <= 0 ? "Agotada" : `Quedan ${quedan}`}</span>
@@ -507,8 +583,7 @@ export function Discoteca() {
             setHojaEntrada(false);
             setPedido({ tipo: "entrada", noche, clase, cantidad: cantidadReal });
           }}
-          className="mt-6 min-h-14 w-full rounded-full text-[17px] font-semibold text-black transition-transform active:scale-[0.98] disabled:opacity-40"
-          style={{ background: C.amarillo }}
+          className={`mt-6 min-h-14 w-full rounded-full text-[17px] font-semibold transition-transform active:scale-[0.98] disabled:opacity-40 ${ACENTO}`}
         >
           {cantidadReal === 0 ? "Agotada" : `Pagar S/ ${cantidadReal * precioEntrada}`}
         </button>

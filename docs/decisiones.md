@@ -114,3 +114,17 @@ Revisión del 18 de diciembre de 2026 en iPhone, Android y 1920×1080: Kza se ve
 | 62 | Tipografía | Tanker solo en títulos y precios grandes, General Sans en lo demás, escala fija de 5 tamaños |
 | 63 | Pruebas | iPhone 15 (WebKit), Pixel 7 y PC 1920×1080, con una prueba que falla si un texto se sale o se choca |
 | 64 | Recorrido completo | Repaso de todo el flujo en los 3 dispositivos antes de enviar el link |
+
+## Ronda 9: publicar Órbita y el color de cada Evento
+
+Producción seguía con la discoteca vieja porque `main` iba 7 commits atrás de `demo-insignia`.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 65 | Publicar | Se une la PR #1 a `main` al terminar la ronda, tras borrar `/lab`, `gsap` y `lenis` (cumple la 57) |
+| 66 | Alcance | Solo la discoteca hasta que quede perfecta; brostería y barbería se quedan como están |
+| 67 | Color | El color de la foto de cada Evento pinta toda la página: botones, cupos, Box elegido, hojas, Pase y talón; el texto encima se elige negro o blanco por contraste (amplía la 59) |
+| 68 | Momento wow | Al cambiar de Evento, una ola de color sale del flyer y cubre la página una sola vez (~0,7 s); sin ola con movimiento reducido |
+| 69 | Gestos | Deslizar el flyer cambia de Evento en celular; flechas del teclado en PC; los chips de fecha se quedan |
+| 70 | Link por Evento | Cada Evento tiene su ruta (`/demos/discoteca/ano-nuevo`) con vista previa del flyer al compartir por WhatsApp |
+| 71 | Después | Sección de la noche, Vista del dueño + Modo puerta y lo que quedó a medias van a la spec y los tickets |

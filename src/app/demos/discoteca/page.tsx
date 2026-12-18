@@ -1,18 +1,10 @@
-import type { Metadata } from "next";
-import { DemoBar } from "@/components/demos/demo-bar";
-import { Discoteca } from "./discoteca";
-import { generalSans, tanker } from "./fuentes";
-import "./orbita.css";
+import { NOCHE_INICIAL, noches } from "./data";
+import { PaginaDiscoteca, metadataDe } from "./pagina";
 
-export const metadata: Metadata = { title: "Demo discoteca · Órbita, Barranco" };
+const noche = noches.find((n) => n.id === NOCHE_INICIAL)!;
+
+export const metadata = metadataDe(noche);
 
 export default function Page() {
-  return (
-    <div className={`${tanker.variable} ${generalSans.variable}`}>
-      <DemoBar rubro="discoteca" slug="discoteca" vista="cliente" />
-      <main>
-        <Discoteca />
-      </main>
-    </div>
-  );
+  return <PaginaDiscoteca noche={noche} />;
 }

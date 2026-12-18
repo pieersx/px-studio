@@ -43,3 +43,12 @@
   .destello, .satelite, .apartado, .baldosa { animation: none; }
   .destello { display: none; }
 }
+
+/* El color del Evento (decisión 67): registrado para que cambie con transición y no de golpe. */
+@property --acento {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff2e93;
+}
+.acento { transition: --acento 0.6s ease; }
+@media (prefers-reduced-motion: reduce) { .acento { transition: none; } }

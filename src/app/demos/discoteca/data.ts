@@ -18,11 +18,13 @@ export const C = {
   pink: "#FF2E93",
 };
 
-/** titulo: color que tiñe la foto del flyer y el fondo. banda: color de acento (fecha, precio, noche elegida). */
+/** titulo: color que tiñe la foto del flyer y pinta la página (botones, cupos, hojas, Pase). banda: segundo color (fecha, precio del flyer, VIP). */
 export type Tinta = { titulo: string; banda: string };
 
 export type Noche = {
   id: string;
+  /** Parte final del link del Evento: /demos/discoteca/<slug>. */
+  slug: string;
   /** Foto del flyer ya recortada y teñida (scripts/orbita-fotos.mjs). */
   foto: string;
   /** La misma foto en miniatura y desenfocada, para el fondo de la portada. */
@@ -41,6 +43,7 @@ export type Noche = {
 export const noches: Noche[] = [
   {
     id: "salsa",
+    slug: "salsa-brava",
     foto: "/demos/discoteca/flyer-salsa.webp",
     fondo: "/demos/discoteca/fondo-salsa.webp",
     chip: "Vie 18",
@@ -58,6 +61,7 @@ export const noches: Noche[] = [
   },
   {
     id: "neon",
+    slug: "noche-neon",
     foto: "/demos/discoteca/flyer-neon.webp",
     fondo: "/demos/discoteca/fondo-neon.webp",
     chip: "Sáb 19",
@@ -75,6 +79,7 @@ export const noches: Noche[] = [
   },
   {
     id: "perreo",
+    slug: "perreo-navideno",
     foto: "/demos/discoteca/flyer-perreo.webp",
     fondo: "/demos/discoteca/fondo-perreo.webp",
     chip: "Vie 25",
@@ -92,6 +97,7 @@ export const noches: Noche[] = [
   },
   {
     id: "anio",
+    slug: "ano-nuevo",
     foto: "/demos/discoteca/flyer-anio.webp",
     fondo: "/demos/discoteca/fondo-anio.webp",
     chip: "Mié 31",
@@ -110,6 +116,18 @@ export const noches: Noche[] = [
 ];
 
 export const NOCHE_INICIAL = "neon";
+
+export const nochePorSlug = (slug: string) => noches.find((n) => n.slug === slug);
+
+/** Negro o blanco, el que más contraste tenga sobre el color dado (WCAG). */
+export function textoSobre(hex: string) {
+  const canal = (i: number) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  const l = 0.2126 * canal(1) + 0.7152 * canal(3) + 0.0722 * canal(5);
+  return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05) ? "#000000" : "#FFFFFF";
+}
 
 // La Vista del dueño sigue la noche principal.
 const principal = noches.find((n) => n.id === NOCHE_INICIAL)!;
