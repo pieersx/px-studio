@@ -1,3 +1,10 @@
+# PX Studio
+
+- Antes de cambiar una demo: [`docs/decisiones.md`](docs/decisiones.md), las decisiones vigentes (una posterior reemplaza a una anterior).
+- Al nombrar algo en código o en la interfaz: [`GLOSSARY.md`](GLOSSARY.md).
+- Al agregar una foto, fuente o ícono de terceros: [`CREDITOS.md`](CREDITOS.md).
+- Para comprobar un cambio: `pnpm verificar`; Lighthouse en celular: `pnpm lh`; capturas en 3 dispositivos: `pnpm capturas`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

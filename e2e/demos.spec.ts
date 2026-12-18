@@ -1,26 +1,9 @@
 import jsQR from "jsqr";
 import { expect, test, type Page } from "@playwright/test";
+import { irA, pagarConYape } from "./ayudantes";
 
 // Recorre el ciclo completo de cada Demo: el Usuario final compra o reserva,
 // y lo comprado aparece en la Vista del dueño.
-
-// Espera a que la página termine de cargar sus scripts: en WebKit un toque antes de hidratar se pierde.
-async function irA(page: Page, ruta: string) {
-  await page.goto(ruta);
-  await page.waitForLoadState("networkidle");
-}
-
-async function pagarConYape(page: Page) {
-  const pago = page.getByRole("dialog", { name: /Pagar S\// });
-  await expect(pago).toBeVisible();
-  await pago.getByPlaceholder("9XX XXX XXX").fill("999888777");
-  await pago.getByPlaceholder("••••••").fill("123456");
-  await pago.getByRole("button", { name: /^Pagar S\// }).click();
-}
-
-test.beforeEach(async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-});
 
 test("brostería: pedido pagado llega a la Vista del dueño y avanza de estado", async ({ page }) => {
   await irA(page, "/demos/brosteria");

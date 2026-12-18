@@ -1,0 +1,4 @@
+#!/bin/sh
+# Revisión rápida antes de cada commit: lint y tipos (unos segundos). Lo completo lo corre la CI.
+# Se activa solo con `pnpm install` (script prepare). Para saltarlo en una urgencia: git commit --no-verify.
+pnpm lint && pnpm typecheck

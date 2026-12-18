@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { irA, pagarConYape } from "./ayudantes";
 
 // Decisión 63: ningún texto se sale de su caja ni pisa a otro, en Android, iPhone y PC.
 const rutas = ["/", "/demos/discoteca", "/demos/discoteca/dueno", "/demos/brosteria", "/demos/barberia"];
@@ -48,16 +49,9 @@ async function textosConProblemas(page: Page) {
   });
 }
 
-async function abrir(page: Page, ruta: string) {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(ruta);
-  await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(800);
-}
-
 for (const ruta of rutas) {
   test(`sin textos desbordados ni encimados en ${ruta}`, async ({ page }) => {
-    await abrir(page, ruta);
+    await irA(page, ruta, { reposo: 800 });
     expect(await textosConProblemas(page)).toEqual([]);
   });
 }
@@ -65,7 +59,7 @@ for (const ruta of rutas) {
 test("sin textos encimados en las hojas de la discoteca: compra, Box y Pase", async ({ page }) => {
   // Recorre cuatro pantallas y un pago: en WebKit, con todas las pruebas en paralelo, pasa de 30 s.
   test.setTimeout(60_000);
-  await abrir(page, "/demos/discoteca");
+  await irA(page, "/demos/discoteca", { reposo: 800 });
 
   // La noche con los nombres más largos es la que se chocaba en el flyer.
   await page.getByRole("button", { name: "Mié 31" }).click();
@@ -83,10 +77,7 @@ test("sin textos encimados en las hojas de la discoteca: compra, Box y Pase", as
   expect(await textosConProblemas(page), "detalle del Box").toEqual([]);
 
   await page.getByRole("button", { name: /^Separar Box P3/ }).click();
-  const pago = page.getByRole("dialog", { name: /Pagar S\// });
-  await pago.getByPlaceholder("9XX XXX XXX").fill("999888777");
-  await pago.getByPlaceholder("••••••").fill("123456");
-  await pago.getByRole("button", { name: /^Pagar S\// }).click();
+  await pagarConYape(page);
   await expect(page.getByRole("dialog", { name: "Tu pase" }).getByRole("img", { name: /Código QR/ })).toBeVisible({ timeout: 10_000 });
   await page.waitForTimeout(600);
   expect(await textosConProblemas(page), "Pase").toEqual([]);

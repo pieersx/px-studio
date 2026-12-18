@@ -2,6 +2,16 @@
 
 Fotos usadas en las Demos con licencias que permiten uso comercial. CC BY exige mencionar al autor: esta tabla y el pie de cada Demo lo hacen. Las ilustraciones de la barbería se generaron con Figma AI.
 
+## Cómo conseguir fotos nuevas
+
+- **Licencias aceptadas:** CC0, dominio público y CC BY (2.0 a 4.0). Las CC BY-SA quedan fuera: obligan a compartir la obra derivada con la misma licencia.
+- **Fuentes:**
+  - Openverse (`api.openverse.org`, filtros `license=cc0,by,pdm` y `license_type=commercial,modification`): reúne Flickr y otras fuentes. Limita los pedidos seguidos: si responde 429, espera unos minutos.
+  - Wikimedia Commons (API con `prop=imageinfo&iiprop=extmetadata`): la licencia está en `LicenseShortName`. Tiene poco material de discotecas y conciertos en buena calidad.
+  - Las fotos de Unsplash y Pexels no se descargan con scripts: las busca y descarga Piers a mano.
+- **Antes de usarla:** cada foto tiene su fila en la tabla. Una versión recortada, teñida o desenfocada se acredita como derivada de la original (como los flyers de Órbita).
+- **Generadas con IA (Figma AI):** se avisa a Piers antes de usar créditos; quedan pocos.
+
 | Archivo | Título | Autor | Licencia | Fuente |
 |---|---|---|---|---|
 | `demos/brosteria/pollo-crocante.webp` | Fried Chicken | delgaudm | by 2.0 | https://www.flickr.com/photos/51176304@N00/25200172 |
