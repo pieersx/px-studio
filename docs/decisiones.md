@@ -18,3 +18,15 @@
 - [ ] Publicar el repo en GitHub y desplegar en Vercel
 - [ ] Pedir permiso al dueño de la discoteca (caso en curso) para nombrarlo en el portafolio
 - [ ] Crear el espacio de Notion con la estructura de `docs/negocio/herramientas.md`
+
+## Ronda 2 (grill-with-docs)
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 9 | Vocabulario | **Cliente** = negocio que paga; **Usuario final** = quien usa su web (ver `GLOSSARY.md`). En textos comerciales dirigidos al dueño se dice "tus clientes" |
+| 10 | Fases | Las mismas 6 en web, Propuesta y Portal: Contacto, Propuesta, Diseño, Desarrollo, Lanzamiento, Soporte |
+| 11 | De Demo a Cliente | Copiar la Demo a un repo privado por Cliente. Replantear (y escribir un ADR) al llegar a 5+ Clientes del mismo Rubro |
+| 12 | Repositorio | `pieersx/px-studio` público; proyectos de Clientes privados (ADR 0002) |
+| 13 | Caso Kza | Pedir permiso al dueño al publicar; hasta entonces, "Discoteca en Lima" |
+| 14 | Dominio | `pxstudio.pe` si está libre (verificar en punto.pe). `pxstudio.com` ya está registrado por otro: para USD, evaluar `pxstudio.dev` u otro nombre |
+| 15 | Prospección | Google Maps + mensaje con la Demo del Rubro + visita presencial con la Tarjeta. Plataformas freelance, después. Guía en `docs/negocio/prospeccion.md` |

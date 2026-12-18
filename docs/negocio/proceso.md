@@ -8,7 +8,7 @@
 | 1. Propuesta | 2 días | Alcance, precio, cronograma, forma de pago | Propuesta (link de Notion o PDF) | Notion |
 | 2. Diseño | 1–2 semanas | Mapa del flujo + pantallas en Figma, probadas en su celular | Prototipo navegable para aprobar | FigJam / draw.io + Figma |
 | 3. Desarrollo | 2–6 semanas | Programas por entregas semanales | Cada viernes: link de prueba + video de 2 min | GitHub + Vercel + Loom |
-| 4. Pruebas y lanzamiento | 1 semana | Pruebas con datos reales, dominio, capacitación | Sistema en línea + video guía | Vercel + Notion |
+| 4. Lanzamiento | 1 semana | Pruebas con datos reales, dominio, capacitación | Sistema en línea + video guía | Vercel + Notion |
 | 5. Soporte | 30 días + mensual | Ajustes incluidos 30 días; luego mantenimiento | Reporte mensual | Notion |
 
 ## Formulario de descubrimiento (primera llamada)

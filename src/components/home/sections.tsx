@@ -207,12 +207,14 @@ export function Services() {
 
 /* ---------- Proceso ---------- */
 export function Process() {
+  // Las mismas 6 Fases de docs/negocio/proceso.md (ver GLOSSARY.md).
   const steps = [
-    ["Semana 0", "Conversación", "Una llamada de 30 minutos. Me cuentas cómo vendes hoy y qué te quita tiempo.", "Propuesta con alcance, precio y fechas"],
+    ["1–3 días", "Contacto", "Una llamada de 30 minutos. Me cuentas cómo vendes hoy y qué te quita tiempo.", "Resumen de lo que entendí"],
+    ["2 días", "Propuesta", "Alcance, precio, fechas y pagos por escrito, con una demo parecida a lo tuyo.", "Propuesta para aceptar"],
     ["Semana 1", "Diseño", "Te muestro las pantallas reales en tu celular antes de escribir código.", "Prototipo navegable para aprobar"],
     ["Semanas 2–4", "Desarrollo", "Cada viernes te envío un enlace con el avance y un video corto.", "Enlace de prueba que se actualiza"],
-    ["Última semana", "Pruebas y lanzamiento", "Probamos con pedidos o reservas reales y publicamos en tu dominio.", "Sistema en línea + capacitación"],
-    ["Después", "Acompañamiento", "30 días de ajustes incluidos. Luego, mantenimiento si lo necesitas.", "Reporte mensual de visitas y ventas"],
+    ["Última semana", "Lanzamiento", "Probamos con pedidos o reservas reales y publicamos en tu dominio.", "Sistema en línea + capacitación"],
+    ["Después", "Soporte", "30 días de ajustes incluidos. Luego, mantenimiento si lo necesitas.", "Reporte mensual de visitas y ventas"],
   ];
   return (
     <section id="proceso" className="bg-paper-2/60 py-28">
@@ -221,7 +223,7 @@ export function Process() {
         <h2 className="mb-16 max-w-3xl font-serif text-[clamp(2.4rem,5vw,4.4rem)] leading-[0.95] tracking-tight">
           Ves avances cada semana, <em className="text-ink-2">no al final.</em>
         </h2>
-        <ol className="relative grid gap-0 border-l border-line md:border-l-0 md:border-t lg:grid-cols-5">
+        <ol className="relative grid gap-0 border-l border-line md:border-l-0 md:border-t md:grid-cols-3 lg:grid-cols-6">
           {steps.map(([when, title, body, out], i) => (
             <Reveal key={title} delay={i * 0.07}>
               <li className="relative h-full py-8 pl-8 md:pr-6 md:pl-0">

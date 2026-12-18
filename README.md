@@ -28,11 +28,14 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion �
 
 | Documento | Para qué |
 |---|---|
+| [GLOSSARY.md](GLOSSARY.md) | Vocabulario del estudio (Cliente, Usuario final, Demo, Paquete, Fase…) |
+| [docs/adr/](docs/adr/) | Decisiones difíciles de revertir (stack, propiedad del Cliente) |
 | [docs/decisiones.md](docs/decisiones.md) | Decisiones tomadas al crear el estudio |
 | [docs/negocio/precios.md](docs/negocio/precios.md) | Paquetes, cálculo de precios, forma de pago, formalidad |
 | [docs/negocio/proceso.md](docs/negocio/proceso.md) | Fases con el cliente, descubrimiento, cómo explicarle, avances semanales |
 | [docs/negocio/propuesta-plantilla.md](docs/negocio/propuesta-plantilla.md) | Plantilla de propuesta para copiar en Notion |
 | [docs/negocio/herramientas.md](docs/negocio/herramientas.md) | Notion, GitHub, Vercel, Figma, correo: todo en la nube |
+| [docs/negocio/prospeccion.md](docs/negocio/prospeccion.md) | Cómo conseguir Clientes: Google Maps, mensaje y visita |
 | [docs/negocio/calidad-visual.md](docs/negocio/calidad-visual.md) | Checklist para que el trabajo no parezca hecho por IA |
 
 ## Nueva demo o nuevo cliente
