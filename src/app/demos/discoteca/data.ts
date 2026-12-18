@@ -1,34 +1,170 @@
-// Datos de ejemplo de la Demo de discoteca. En un Cliente real los Cupos y Entradas vienen de la base de datos.
+// Datos de ejemplo de la Demo insignia (Órbita, ficticia). En un Cliente real vienen de la base de datos.
+// Artistas ficticios: no se usan nombres reales sin permiso (decisión 56).
 
-export const C = { bg: "#0A0A0B", card: "#141416", line: "#2A2A2E", fg: "#F4F4F0", mute: "#A1A1A8", lime: "#D7FF3A", pink: "#FF3DA5" };
+// Tintas de cartel chicha sobre negro puro.
+export const C = {
+  bg: "#000000",
+  card: "#121212",
+  line: "#2B2B2B",
+  fg: "#FFFFFF",
+  mute: "#B5B5B5",
+  amarillo: "#FFE600",
+  fucsia: "#FF2E93",
+  verde: "#19E07A",
+  naranja: "#FF6A13",
+  cian: "#21D4FD",
+  // Alias que usa la Vista del dueño.
+  lime: "#FFE600",
+  pink: "#FF2E93",
+};
 
-export type Etapa = { id: string; name: string; price: number; estado: "agotada" | "activa" | "proxima" };
+export type Tinta = { titulo: string; sombra: string; banda: string; chips: [string, string] };
 
-// Precio por etapas: crea urgencia sin mentir, porque cada etapa tiene un cupo real.
-export const etapas: Etapa[] = [
-  { id: "pre", name: "Preventa", price: 25, estado: "agotada" },
-  { id: "gen", name: "General", price: 35, estado: "activa" },
-  { id: "puerta", name: "En puerta", price: 45, estado: "proxima" },
+export type Noche = {
+  id: string;
+  chip: string;
+  fecha: string;
+  hora: string;
+  titulo: [string, string];
+  genero: string;
+  lineup: { rol: string; quien: string }[];
+  tinta: Tinta;
+  general: { precio: number; cupo: number; vendidas: number };
+  vip: { precio: number; cupo: number; vendidas: number };
+};
+
+export const noches: Noche[] = [
+  {
+    id: "salsa",
+    chip: "Vie 18",
+    fecha: "Viernes 18 de diciembre",
+    hora: "10 p. m.",
+    titulo: ["SALSA", "BRAVA"],
+    genero: "Salsa dura y timba",
+    lineup: [
+      { rol: "Orquesta en vivo", quien: "La Sabrosura del Callao" },
+      { rol: "En las tornamesas", quien: "DJ Moncho Ruiz" },
+    ],
+    tinta: { titulo: "#FF6A13", sombra: "#21D4FD", banda: "#FFE600", chips: ["#FF2E93", "#19E07A"] },
+    general: { precio: 30, cupo: 60, vendidas: 51 },
+    vip: { precio: 55, cupo: 20, vendidas: 20 },
+  },
+  {
+    id: "neon",
+    chip: "Sáb 19",
+    fecha: "Sábado 19 de diciembre",
+    hora: "11 p. m.",
+    titulo: ["NOCHE", "NEÓN"],
+    genero: "Reggaetón, guaracha y electrónica",
+    lineup: [
+      { rol: "Cierra la noche", quien: "DJ Mateo Ríos" },
+      { rol: "Abre la pista", quien: "Valeria K" },
+    ],
+    tinta: { titulo: "#FF2E93", sombra: "#19E07A", banda: "#FFE600", chips: ["#19E07A", "#FF6A13"] },
+    general: { precio: 35, cupo: 60, vendidas: 42 },
+    vip: { precio: 60, cupo: 20, vendidas: 14 },
+  },
+  {
+    id: "perreo",
+    chip: "Vie 25",
+    fecha: "Viernes 25 de diciembre",
+    hora: "11 p. m.",
+    titulo: ["PERREO", "NAVIDEÑO"],
+    genero: "Reggaetón de antes y de ahora",
+    lineup: [
+      { rol: "Invitado", quien: "DJ Kairo" },
+      { rol: "En vivo", quien: "Los Pibes del Rímac" },
+    ],
+    tinta: { titulo: "#19E07A", sombra: "#FF2E93", banda: "#FF6A13", chips: ["#FFE600", "#21D4FD"] },
+    general: { precio: 35, cupo: 60, vendidas: 20 },
+    vip: { precio: 60, cupo: 20, vendidas: 5 },
+  },
+  {
+    id: "anio",
+    chip: "Mié 31",
+    fecha: "Miércoles 31 de diciembre",
+    hora: "10 p. m.",
+    titulo: ["AÑO", "NUEVO"],
+    genero: "Cumbia, salsa y conteo a medianoche",
+    lineup: [
+      { rol: "Orquesta en vivo", quien: "Cumbia Sideral" },
+      { rol: "Hasta el amanecer", quien: "Valeria K y DJ Kairo" },
+    ],
+    tinta: { titulo: "#FFE600", sombra: "#FF2E93", banda: "#21D4FD", chips: ["#FF6A13", "#19E07A"] },
+    general: { precio: 80, cupo: 120, vendidas: 38 },
+    vip: { precio: 140, cupo: 30, vendidas: 9 },
+  },
 ];
 
-export const CUPO_GENERAL = 60;
-export const VENDIDAS_GENERAL = 42; // ya vendidas antes de que llegue el Usuario final
+export const NOCHE_INICIAL = "neon";
 
-export type BoxPlan = { id: string; name: string; price: number; personas: number; incluye: string[]; total: number; vendidos: number; destacado?: boolean };
+// La Vista del dueño sigue la noche principal.
+const principal = noches.find((n) => n.id === NOCHE_INICIAL)!;
+export const CUPO_GENERAL = principal.general.cupo;
+export const VENDIDAS_GENERAL = principal.general.vendidas;
 
-export const boxes: BoxPlan[] = [
-  { id: "silver", name: "Silver", price: 350, personas: 6, incluye: ["1 botella de ron", "6 entradas", "Mixers ilimitados"], total: 8, vendidos: 5 },
-  { id: "gold", name: "Gold", price: 600, personas: 10, incluye: ["2 botellas premium", "10 entradas", "Mesa frente a la cabina"], total: 6, vendidos: 4, destacado: true },
-  { id: "black", name: "Black", price: 1100, personas: 15, incluye: ["Botella de champagne + 2 premium", "15 entradas", "Ingreso por puerta VIP", "Host personal"], total: 2, vendidos: 1 },
+// ---------- Plano: 12 Boxes en 3 zonas (decisión 39) ----------
+
+export type Nivel = "silver" | "gold" | "black";
+export type Zona = "pista" | "mezzanine" | "terraza";
+
+export const niveles: Record<Nivel, { nombre: string; precio: number; personas: number; incluye: string[]; color: string }> = {
+  silver: { nombre: "Silver", precio: 350, personas: 6, incluye: ["1 botella de ron", "6 Entradas", "Mixers sin límite"], color: "#E6E6E6" },
+  gold: { nombre: "Gold", precio: 600, personas: 10, incluye: ["2 botellas premium", "10 Entradas", "Vista a la cabina"], color: "#FFE600" },
+  black: { nombre: "Black", precio: 1100, personas: 15, incluye: ["Champagne y 2 premium", "15 Entradas", "Ingreso por puerta VIP"], color: "#FF2E93" },
+};
+
+export const zonas: { id: Zona; nombre: string }[] = [
+  { id: "pista", nombre: "Pista" },
+  { id: "mezzanine", nombre: "Mezzanine VIP" },
+  { id: "terraza", nombre: "Terraza" },
 ];
 
-export const proximos = [
-  { id: "e2", fecha: "Vie 26 DIC", name: "Reggaetón Old School", dj: "DJ Kairo", img: "/demos/discoteca/pista.webp" },
-  { id: "e3", fecha: "Mié 31 DIC", name: "Año Nuevo · Countdown", dj: "Line-up sorpresa", img: "/demos/discoteca/luces.webp" },
-  { id: "e4", fecha: "Sáb 3 ENE", name: "Techno Room", dj: "Valeria K", img: "/demos/discoteca/bola.webp" },
+// gx, gy: centro del Box en la rejilla isométrica del Plano.
+export type Box = { id: string; zona: Zona; nivel: Nivel; gx: number; gy: number };
+
+export const plano: Box[] = [
+  { id: "P1", zona: "pista", nivel: "silver", gx: 2.3, gy: 3.2 },
+  { id: "P2", zona: "pista", nivel: "silver", gx: 2.3, gy: 5.2 },
+  { id: "P3", zona: "pista", nivel: "silver", gx: 2.3, gy: 7.2 },
+  { id: "P4", zona: "pista", nivel: "silver", gx: 7.7, gy: 3.2 },
+  { id: "P5", zona: "pista", nivel: "silver", gx: 7.7, gy: 5.2 },
+  { id: "P6", zona: "pista", nivel: "silver", gx: 7.7, gy: 7.2 },
+  { id: "M1", zona: "mezzanine", nivel: "gold", gx: 10.5, gy: 2.6 },
+  { id: "M2", zona: "mezzanine", nivel: "gold", gx: 10.5, gy: 4.4 },
+  { id: "M3", zona: "mezzanine", nivel: "gold", gx: 10.5, gy: 6.2 },
+  { id: "M4", zona: "mezzanine", nivel: "gold", gx: 10.5, gy: 8 },
+  { id: "T1", zona: "terraza", nivel: "black", gx: 3.4, gy: 10.6 },
+  { id: "T2", zona: "terraza", nivel: "black", gx: 6.6, gy: 10.6 },
 ];
 
-export type Venta = { id: string; hora: string; tipo: "entrada" | "box"; detalle: string; cantidad: number; total: number; metodo: string; cliente: string; live?: boolean };
+// Separados antes de que llegue el Usuario final (noche principal).
+export const OCUPADOS_INICIALES = ["P2", "P5", "M1", "M3", "T2"];
+
+// Resumen por nivel para la Vista del dueño.
+export const boxes = (Object.keys(niveles) as Nivel[]).map((id) => ({
+  id,
+  name: niveles[id].nombre,
+  price: niveles[id].precio,
+  total: plano.filter((b) => b.nivel === id).length,
+  vendidos: plano.filter((b) => b.nivel === id && OCUPADOS_INICIALES.includes(b.id)).length,
+}));
+
+// ---------- Ventas en vivo ----------
+
+export type Venta = {
+  id: string;
+  hora: string;
+  tipo: "entrada" | "box";
+  detalle: string;
+  cantidad: number;
+  total: number;
+  metodo: string;
+  cliente: string;
+  live?: boolean;
+  noche?: string;
+  box?: string;
+};
 
 export const KEY = "px-demo-discoteca-ventas";
 

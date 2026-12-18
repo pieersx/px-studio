@@ -1,0 +1,191 @@
+"use client";
+
+import { motion } from "motion/react";
+import { niveles, plano, zonas, type Box, type Zona } from "./data";
+
+// Plano isométrico en SVG (decisión 50): se ve como un lugar, no como un diagrama.
+// Zoom por zona, Boxes con volumen y estado en vivo.
+
+export type EstadoBox = "libre" | "apartado" | "ocupado";
+
+const HX = 32; // media diagonal horizontal de una celda
+const HY = 16; // media diagonal vertical
+
+type P = [number, number];
+const iso = (gx: number, gy: number, z = 0): P => [(gx - gy) * HX, (gx + gy) * HY - z];
+const pts = (ps: P[]) => ps.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+
+function caras(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) {
+  return {
+    techo: pts([iso(x0, y0, z1), iso(x1, y0, z1), iso(x1, y1, z1), iso(x0, y1, z1)]),
+    izquierda: pts([iso(x0, y1, z1), iso(x1, y1, z1), iso(x1, y1, z0), iso(x0, y1, z0)]),
+    derecha: pts([iso(x1, y0, z1), iso(x1, y1, z1), iso(x1, y1, z0), iso(x1, y0, z0)]),
+  };
+}
+
+function Losa({ x0, x1, y0, y1, z = 0, color, lado = "#1c1c1c" }: { x0: number; x1: number; y0: number; y1: number; z?: number; color: string; lado?: string }) {
+  const c = caras(x0, x1, y0, y1, 0, z);
+  return (
+    <g>
+      {z > 0 && <polygon points={c.izquierda} fill={lado} />}
+      {z > 0 && <polygon points={c.derecha} fill={lado} opacity={0.7} />}
+      <polygon points={c.techo} fill={color} />
+    </g>
+  );
+}
+
+function Rotulo({ gx, gy, z = 0, children, color = "#8a8a8a" }: { gx: number; gy: number; z?: number; children: string; color?: string }) {
+  const [x, y] = iso(gx, gy, z);
+  return (
+    <text x={x} y={y} textAnchor="middle" fill={color} fontSize={18} fontFamily="var(--font-display-demo)" letterSpacing="0.02em" aria-hidden>
+      {children}
+    </text>
+  );
+}
+
+const ELEVACION: Record<Zona, number> = { pista: 0, mezzanine: 22, terraza: 0 };
+
+// Encuadres por zona: rectángulos de la rejilla que el zoom muestra completos.
+const ENCUADRE: Record<"todo" | Zona, [number, number, number, number]> = {
+  todo: [0.6, 12.2, 0, 12.4],
+  pista: [1, 9.2, 1.6, 8.8],
+  mezzanine: [9, 12, 1.2, 9.2],
+  terraza: [1.2, 8.8, 9, 12.2],
+};
+
+function viewBox(z: "todo" | Zona) {
+  const [x0, x1, y0, y1] = ENCUADRE[z];
+  const esquinas = [iso(x0, y0, 40), iso(x1, y0, 40), iso(x1, y1, 0), iso(x0, y1, 0)];
+  const xs = esquinas.map((p) => p[0]);
+  const ys = esquinas.map((p) => p[1]);
+  const pad = z === "todo" ? 16 : 28;
+  const minX = Math.min(...xs) - pad;
+  const minY = Math.min(...ys) - pad;
+  return `${minX.toFixed(0)} ${minY.toFixed(0)} ${(Math.max(...xs) - minX + pad).toFixed(0)} ${(Math.max(...ys) - minY + pad).toFixed(0)}`;
+}
+
+function BoxIso({ box, estado, elegido, onElegir }: { box: Box; estado: EstadoBox; elegido: boolean; onElegir: (b: Box) => void }) {
+  const n = niveles[box.nivel];
+  const base = ELEVACION[box.zona];
+  const alto = elegido ? 22 : 14;
+  const w = box.nivel === "black" ? 0.85 : 0.65;
+  const c = caras(box.gx - w, box.gx + w, box.gy - 0.55, box.gy + 0.55, base, base + alto);
+  const ocupado = estado === "ocupado";
+  const color = ocupado ? "#2E2E2E" : estado === "apartado" ? "#21D4FD" : n.color;
+  const [lx, ly] = iso(box.gx, box.gy, base + alto);
+  const libre = estado === "libre";
+  const etiqueta = `Box ${box.id}, ${n.nombre}, hasta ${n.personas} personas, S/ ${n.precio}, ${libre ? "libre" : estado === "apartado" ? "alguien está pagando" : "separado"}`;
+
+  return (
+    <g
+      role="button"
+      tabIndex={libre ? 0 : -1}
+      aria-label={etiqueta}
+      aria-disabled={!libre}
+      aria-pressed={elegido}
+      className={`box-plano ${estado === "apartado" ? "apartado" : ""}`}
+      onClick={() => libre && onElegir(box)}
+      onKeyDown={(e) => {
+        if (libre && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onElegir(box);
+        }
+      }}
+      style={{ transition: "transform 0.3s" }}
+    >
+      {elegido && <polygon points={c.techo} fill={color} opacity={0.5} filter="url(#halo)" />}
+      <polygon points={c.izquierda} fill={color} />
+      <polygon points={c.izquierda} fill="#000" opacity={0.45} />
+      <polygon points={c.derecha} fill={color} />
+      <polygon points={c.derecha} fill="#000" opacity={0.65} />
+      <polygon className="borde" points={c.techo} fill={color} stroke={elegido ? "#fff" : "none"} strokeWidth={2} />
+      <text x={lx} y={ly + 6} textAnchor="middle" fontSize={19} fontFamily="var(--font-display-demo)" fill={ocupado ? "#777" : "#000"} aria-hidden>
+        {box.id}
+      </text>
+    </g>
+  );
+}
+
+export function Plano({ estados, elegido, zona, onZona, onElegir }: { estados: Record<string, EstadoBox>; elegido: string | null; zona: "todo" | Zona; onZona: (z: "todo" | Zona) => void; onElegir: (b: Box) => void }) {
+  const ordenados = [...plano].sort((a, b) => a.gx + a.gy - (b.gx + b.gy));
+  const baldosas: P[] = [];
+  for (let x = 3.6; x < 6.4; x += 0.7) for (let y = 2.4; y < 7.9; y += 0.7) baldosas.push([x, y]);
+
+  return (
+    <div>
+      <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Acercar una zona del Plano">
+        {([{ id: "todo", nombre: "Todo el local" }, ...zonas] as { id: "todo" | Zona; nombre: string }[]).map((z) => (
+          <button
+            key={z.id}
+            type="button"
+            aria-pressed={zona === z.id}
+            onClick={() => onZona(z.id)}
+            className="min-h-11 shrink-0 rounded-full border px-4 text-[15px] font-semibold transition-colors aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black"
+            style={{ borderColor: "#3a3a3a" }}
+          >
+            {z.nombre}
+          </button>
+        ))}
+      </div>
+
+      <motion.svg
+        className="mt-4 block aspect-[16/10] w-full touch-manipulation"
+        initial={false}
+        animate={{ viewBox: viewBox(zona) }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        role="group"
+        aria-label="Plano de Órbita con los 12 Boxes"
+      >
+        <defs>
+          <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="9" />
+          </filter>
+        </defs>
+
+        {/* Terraza, pista y cabina */}
+        <Losa x0={1.2} x1={8.8} y0={9.2} y1={12} color="#0d1f16" />
+        {[[2, 9.6], [8.2, 9.6], [2, 11.6], [8.2, 11.6], [5, 11.7]].map(([x, y]) => {
+          const [cx, cy] = iso(x, y, 6);
+          return <ellipse key={`${x}-${y}`} cx={cx} cy={cy} rx={14} ry={8} fill="#19E07A" opacity={0.5} aria-hidden />;
+        })}
+        <Losa x0={1} x1={9} y0={1.8} y1={8.6} color="#141414" />
+        {baldosas.map(([x, y], i) => (
+          <polygon key={i} className="baldosa" style={{ animationDelay: `${(i * 37) % 2400}ms` }} points={pts([iso(x, y), iso(x + 0.6, y), iso(x + 0.6, y + 0.6), iso(x, y + 0.6)])} fill={i % 3 === 0 ? "#FF2E93" : i % 3 === 1 ? "#21D4FD" : "#FFE600"} aria-hidden />
+        ))}
+        <Losa x0={3.4} x1={6.6} y0={0.2} y1={1.5} z={12} color="#262626" lado="#101010" />
+        <Rotulo gx={5} gy={0.85} z={12} color="#FFE600">CABINA</Rotulo>
+        <Rotulo gx={5} gy={5.2} color="#ffffff">PISTA</Rotulo>
+
+        {/* Mezzanine VIP elevado */}
+        <Losa x0={9.4} x1={11.7} y0={1.4} y1={9} z={22} color="#1f1a08" lado="#0c0a03" />
+        <Rotulo gx={11.2} gy={9.6} z={22} color="#FFE600">MEZZANINE VIP</Rotulo>
+
+        {/* Barra */}
+        <Losa x0={3.8} x1={6.2} y0={8.7} y1={9.1} z={14} color="#FF6A13" lado="#7a3309" />
+        <Rotulo gx={5} gy={8.3} z={14} color="#FF6A13">BARRA</Rotulo>
+        <Rotulo gx={5} gy={12.6} color="#19E07A">TERRAZA</Rotulo>
+
+        {ordenados.map((b) => (
+          <BoxIso key={b.id} box={b} estado={estados[b.id] ?? "libre"} elegido={elegido === b.id} onElegir={onElegir} />
+        ))}
+      </motion.svg>
+
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-white/80">
+        {Object.values(niveles).map((n) => (
+          <li key={n.nombre} className="flex items-center gap-2">
+            <span className="size-3 rounded-[3px]" style={{ background: n.color }} aria-hidden />
+            {n.nombre}, S/{n.precio}
+          </li>
+        ))}
+        <li className="flex items-center gap-2">
+          <span className="size-3 rounded-[3px]" style={{ background: "#21D4FD" }} aria-hidden />
+          Alguien está pagando
+        </li>
+        <li className="flex items-center gap-2">
+          <span className="size-3 rounded-[3px]" style={{ background: "#2E2E2E" }} aria-hidden />
+          Separado
+        </li>
+      </ul>
+    </div>
+  );
+}

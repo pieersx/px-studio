@@ -55,9 +55,10 @@ test("barbería: reserva con adelanto aparece en la agenda del dueño", async ({
   await expect(page.getByRole("table").getByText("Cliente E2E")).toBeVisible();
 });
 
-test("discoteca: compra de entradas genera pase QR y baja los cupos", async ({ page }) => {
+test("discoteca: compra de Entradas en 2 toques genera el Pase y baja los cupos", async ({ page }) => {
   await page.goto("/demos/discoteca");
   await expect(page.getByText("Quedan 18 de 60")).toBeVisible();
+  await page.getByRole("button", { name: /Comprar Entrada/ }).click();
   await page.getByRole("button", { name: "Pagar S/ 70" }).click();
   await pagarConYape(page);
 
@@ -68,4 +69,17 @@ test("discoteca: compra de entradas genera pase QR y baja los cupos", async ({ p
 
   await page.goto("/demos/discoteca/dueno");
   await expect(page.getByText("44/60").first()).toBeVisible();
+});
+
+test("discoteca: separar un Box desde el Plano lo marca como separado", async ({ page }) => {
+  await page.goto("/demos/discoteca");
+  await page.getByRole("button", { name: "Pista", exact: true }).click();
+  await page.getByRole("button", { name: /^Box P3, Silver/ }).click();
+  await page.getByRole("button", { name: "Separar Box P3 con S/ 350" }).click();
+  await pagarConYape(page);
+
+  const pase = page.getByRole("dialog", { name: "Tu pase" });
+  await expect(pase.getByRole("img", { name: /Código QR/ })).toBeVisible({ timeout: 10_000 });
+  await pase.getByRole("button", { name: "Cerrar" }).click();
+  await expect(page.getByRole("button", { name: /^Box P3, Silver.*separado$/ })).toBeVisible();
 });

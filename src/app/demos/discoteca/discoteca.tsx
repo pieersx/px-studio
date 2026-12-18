@@ -1,260 +1,421 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import QRCode from "qrcode";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
-import { Check, Flame, MapPin, Minus, Plus, Ticket, Users, X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Minus, Plus, X } from "lucide-react";
 import { PagoSimulado, type Tema } from "@/components/demos/pago-simulado";
-import { shortId, useLive, useMounted } from "@/components/demos/live";
+import { shortId, useLive } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
-import { Cerca } from "@/components/cerca";
-import { C, CUPO_GENERAL, KEY, VENDIDAS_GENERAL, boxes, etapas, proximos, type Venta } from "./data";
+import { C, KEY, NOCHE_INICIAL, OCUPADOS_INICIALES, niveles, noches, plano, type Box, type Noche, type Venta, type Zona } from "./data";
+import { Flyer } from "./flyer";
+import { Plano, type EstadoBox } from "./plano";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const tema: Tema = { bg: C.card, fg: C.fg, accent: C.lime, accentFg: C.bg, muted: C.mute, line: C.line };
-const general = etapas.find((e) => e.id === "gen")!;
+const tema: Tema = { bg: C.card, fg: C.fg, accent: C.amarillo, accentFg: C.bg, muted: C.mute, line: C.line };
 
-type Compra = { tipo: "entrada"; cantidad: number } | { tipo: "box"; id: string };
+type Tipo = "general" | "vip";
+type Pedido = { tipo: "entrada"; noche: Noche; clase: Tipo; cantidad: number } | { tipo: "box"; noche: Noche; box: Box };
+type Pase = { venta: Venta; qr: string; noche: Noche };
 
-function proximoSabado(now: number) {
-  const d = new Date(now);
-  d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
-  d.setHours(23, 0, 0, 0);
-  if (d.getTime() < now) d.setDate(d.getDate() + 7);
-  return d;
+// ---------- Hoja inferior accesible ----------
+
+function Hoja({ abierta, titulo, onCerrar, children }: { abierta: boolean; titulo: string; onCerrar: () => void; children: React.ReactNode }) {
+  const id = useId();
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!abierta) return;
+    const previo = document.activeElement as HTMLElement | null;
+    ref.current?.querySelector<HTMLElement>("button, [tabindex='0']")?.focus();
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && onCerrar();
+    window.addEventListener("keydown", esc);
+    return () => {
+      window.removeEventListener("keydown", esc);
+      previo?.focus?.();
+    };
+  }, [abierta, onCerrar]);
+
+  return (
+    <AnimatePresence>
+      {abierta && (
+        <>
+          <motion.div className="fixed inset-0 z-40 bg-black/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onCerrar} />
+          <motion.div
+            ref={ref}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={id}
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "100%" }}
+            transition={{ duration: 0.45, ease }}
+            className="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[88svh] max-w-lg overflow-y-auto rounded-t-[22px] border-t p-6 pb-8"
+            style={{ background: C.card, borderColor: C.line }}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <h2 id={id} className="font-display text-[34px] leading-none">
+                {titulo}
+              </h2>
+              <button type="button" aria-label="Cerrar" onClick={onCerrar} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10">
+                <X className="size-5" aria-hidden />
+              </button>
+            </div>
+            {children}
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
 }
 
-function Cuenta() {
-  const mounted = useMounted();
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    const tick = () => setNow(Date.now());
-    const t = setInterval(tick, 1000);
-    const first = setTimeout(tick, 0);
-    return () => {
-      clearInterval(t);
-      clearTimeout(first);
-    };
-  }, []);
-  const partes = useMemo(() => {
-    if (!mounted || now === null) return ["--", "--", "--", "--"];
-    const s = Math.floor(Math.max(0, proximoSabado(now).getTime() - now) / 1000);
-    return [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60].map((n) => String(n).padStart(2, "0"));
-  }, [mounted, now]);
+// ---------- Cupo en vivo ----------
+
+function Cupo({ nombre, libres, total, color, hasta }: { nombre: string; libres: number; total: number; color: string; hasta: string }) {
+  const agotado = libres <= 0;
   return (
-    <div className="flex gap-2" role="timer" aria-label="Tiempo para que empiece la fiesta">
-      {partes.map((p, i) => (
-        <div key={i} className="min-w-16 rounded-2xl border border-white/15 bg-black/40 px-3 py-2 text-center backdrop-blur">
-          <span className="block font-display text-[28px] leading-none tabular-nums">{p}</span>
-          <span className="mt-1 block text-[11px] tracking-[0.18em] text-white/70 uppercase">{["días", "hrs", "min", "seg"][i]}</span>
-        </div>
-      ))}
+    <div>
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-[16px] font-semibold">Entrada {nombre}</span>
+        <span className="font-display text-[30px] leading-none tabular-nums" style={{ color: agotado ? C.mute : color }}>
+          {agotado ? "AGOTADA" : `QUEDAN ${libres}`}
+        </span>
+      </div>
+      <div className="mt-2 h-2 overflow-hidden rounded-full" style={{ background: C.line }} role="progressbar" aria-label={`Entradas ${nombre} vendidas`} aria-valuenow={total - libres} aria-valuemin={0} aria-valuemax={total}>
+        <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${((total - Math.max(0, libres)) / total) * 100}%`, background: color }} />
+      </div>
+      <p className="mt-1.5 text-[14px]" style={{ color: C.mute }}>
+        {agotado ? "Se acabaron en la web." : `Quedan ${libres} de ${total}. ${hasta}`}
+      </p>
     </div>
   );
 }
 
+// ---------- Entrada con talón que se desprende al pagar ----------
+
+function PaseDialog({ pase, onCerrar }: { pase: Pase | null; onCerrar: () => void }) {
+  const [roto, setRoto] = useState(false);
+  useEffect(() => {
+    if (!pase) return;
+    const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = setTimeout(() => setRoto(true), reducir ? 0 : 900);
+    return () => {
+      clearTimeout(t);
+      setRoto(false);
+    };
+  }, [pase]);
+
+  const t = pase?.noche.tinta;
+  return (
+    <Hoja abierta={!!pase} titulo="Tu pase" onCerrar={onCerrar}>
+      {pase && t && (
+        <div className="mt-6 [perspective:900px]">
+          <motion.div initial={{ rotateX: 28, y: 40, opacity: 0 }} animate={{ rotateX: 0, y: 0, opacity: 1 }} transition={{ duration: 0.7, ease }}>
+            <div className="boleto relative rounded-t-[16px] p-6 text-black" style={{ background: t.titulo }}>
+              <p className="text-[15px] font-semibold">{pase.noche.fecha}</p>
+              <p className="mt-1 font-display text-[54px] leading-[0.85]">{pase.noche.titulo.join(" ")}</p>
+              <p className="mt-2 text-[16px] font-semibold">
+                {pase.venta.tipo === "box" ? `${pase.venta.detalle}, hasta ${pase.venta.cantidad} personas` : `${pase.venta.cantidad} Entrada${pase.venta.cantidad > 1 ? "s" : ""} ${pase.venta.detalle}`}
+              </p>
+              <AnimatePresence>
+                {roto && (
+                  <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, ease }} className="mt-5 flex items-center gap-4" role="status">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={pase.qr} alt={`Código QR del pase ${pase.venta.id}`} className="size-36 rounded-[10px] bg-white p-1.5" />
+                    <div>
+                      <p className="font-mono text-[15px] font-semibold">ORB-{pase.venta.id}</p>
+                      <p className="mt-1 text-[15px] leading-snug">Muéstralo en la puerta. También te llegó a WhatsApp.</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+            <AnimatePresence>
+              {!roto && (
+                <motion.div
+                  key="talon"
+                  exit={{ y: 220, rotate: 16, opacity: 0, transition: { duration: 0.75, ease: [0.5, 0, 0.75, 0] } }}
+                  className="talon relative rounded-b-[16px] px-6 py-5 text-center font-display text-[26px] text-black"
+                  style={{ background: t.banda }}
+                >
+                  PAGADO CON {pase.venta.metodo.toUpperCase()}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+          <p className="mt-4 text-[13px]" style={{ color: C.mute }}>
+            Pago de prueba: en la demo no se cobra nada.
+          </p>
+        </div>
+      )}
+    </Hoja>
+  );
+}
+
+// ---------- Página ----------
+
 export function Discoteca() {
   const ventas = useLive<Venta>(KEY);
+  const [nocheId, setNocheId] = useState(NOCHE_INICIAL);
+  const noche = noches.find((n) => n.id === nocheId)!;
+  const [hojaEntrada, setHojaEntrada] = useState(false);
+  const [clase, setClase] = useState<Tipo>("general");
   const [cantidad, setCantidad] = useState(2);
-  const [compra, setCompra] = useState<Compra | null>(null);
-  const [pase, setPase] = useState<{ venta: Venta; qr: string } | null>(null);
+  const [zona, setZona] = useState<"todo" | Zona>("todo");
+  const [boxElegido, setBoxElegido] = useState<Box | null>(null);
+  const [pedido, setPedido] = useState<Pedido | null>(null);
+  const [pase, setPase] = useState<Pase | null>(null);
+  const [simulados, setSimulados] = useState<Record<string, EstadoBox>>({});
 
-  const vendidasLive = ventas.items.filter((v) => v.tipo === "entrada").reduce((a, v) => a + v.cantidad, 0);
-  const quedan = Math.max(0, CUPO_GENERAL - VENDIDAS_GENERAL - vendidasLive);
-  const boxVendidos = (b: (typeof boxes)[number]) => b.vendidos + ventas.items.filter((v) => v.tipo === "box" && v.detalle === `Box ${b.name}`).length;
+  const vendidasLive = (n: Noche, c: Tipo) =>
+    ventas.items.filter((v) => v.tipo === "entrada" && (v.noche ?? NOCHE_INICIAL) === n.id && v.detalle === (c === "vip" ? "VIP" : "General")).reduce((a, v) => a + v.cantidad, 0);
+  const libres = (n: Noche, c: Tipo) => n[c].cupo - n[c].vendidas - vendidasLive(n, c);
 
-  const resumen = useMemo(() => {
-    if (!compra) return null;
-    if (compra.tipo === "entrada") return { monto: compra.cantidad * general.price, concepto: `${compra.cantidad} entrada${compra.cantidad > 1 ? "s" : ""} General · Noche Neón`, detalle: "General", cantidad: compra.cantidad };
-    const b = boxes.find((x) => x.id === compra.id)!;
-    return { monto: b.price, concepto: `Box ${b.name} · ${b.personas} personas · Noche Neón`, detalle: `Box ${b.name}`, cantidad: 1 };
-  }, [compra]);
+  // Estado de cada Box: separados de base (solo en la noche principal), ventas en vivo y la simulación.
+  const estados: Record<string, EstadoBox> = {};
+  for (const b of plano) {
+    const base = noche.id === NOCHE_INICIAL && OCUPADOS_INICIALES.includes(b.id);
+    const vendido = ventas.items.some((v) => v.box === b.id && (v.noche ?? NOCHE_INICIAL) === noche.id);
+    estados[b.id] = base || vendido ? "ocupado" : (simulados[`${noche.id}:${b.id}`] ?? "libre");
+  }
+
+  // Ocupados en vivo: cada tanto alguien separa un Box (decisión 39).
+  const estadosRef = useRef(estados);
+  const elegidoRef = useRef<string | null>(null);
+  useEffect(() => {
+    estadosRef.current = estados;
+    elegidoRef.current = boxElegido?.id ?? null;
+  });
+  useEffect(() => {
+    // En pruebas automáticas no se simula: el Plano debe quedarse quieto.
+    if (navigator.webdriver) return;
+    let vivo = true;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const ciclo = () => {
+      const libresAhora = plano.filter((b) => estadosRef.current[b.id] === "libre" && b.id !== elegidoRef.current);
+      if (!vivo || libresAhora.length <= 3) return;
+      const b = libresAhora[Math.floor(Math.random() * libresAhora.length)];
+      const clave = `${nocheId}:${b.id}`;
+      setSimulados((s) => ({ ...s, [clave]: "apartado" }));
+      timers.push(setTimeout(() => setSimulados((s) => ({ ...s, [clave]: "ocupado" })), 6000));
+      timers.push(setTimeout(ciclo, 22000));
+    };
+    timers.push(setTimeout(ciclo, 14000));
+    return () => {
+      vivo = false;
+      timers.forEach(clearTimeout);
+    };
+  }, [nocheId]);
+
+  const precioEntrada = noche[clase].precio;
+  const maxCantidad = Math.max(0, Math.min(10, libres(noche, clase)));
+  const cantidadReal = Math.min(cantidad, maxCantidad);
+
+  const monto = !pedido ? 0 : pedido.tipo === "entrada" ? pedido.cantidad * pedido.noche[pedido.clase].precio : niveles[pedido.box.nivel].precio;
+  const concepto = !pedido
+    ? ""
+    : pedido.tipo === "entrada"
+      ? `${pedido.cantidad} Entrada${pedido.cantidad > 1 ? "s" : ""} ${pedido.clase === "vip" ? "VIP" : "General"}, ${pedido.noche.titulo.join(" ")}`
+      : `Box ${pedido.box.id} ${niveles[pedido.box.nivel].nombre}, ${pedido.noche.titulo.join(" ")}`;
 
   async function aprobado(metodo: string) {
-    if (!compra || !resumen) return;
+    if (!pedido) return;
     const venta: Venta = {
       id: shortId(),
       hora: new Date().toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" }),
-      tipo: compra.tipo,
-      detalle: resumen.detalle,
-      cantidad: resumen.cantidad,
-      total: resumen.monto,
+      tipo: pedido.tipo,
+      detalle: pedido.tipo === "entrada" ? (pedido.clase === "vip" ? "VIP" : "General") : `Box ${niveles[pedido.box.nivel].nombre}`,
+      cantidad: pedido.tipo === "entrada" ? pedido.cantidad : niveles[pedido.box.nivel].personas,
+      total: monto,
       metodo,
       cliente: "Cliente web",
       live: true,
+      noche: pedido.noche.id,
+      box: pedido.tipo === "box" ? pedido.box.id : undefined,
     };
     ventas.add(venta);
-    const qr = await QRCode.toDataURL(`NEON-${venta.id}-${venta.detalle}`, { margin: 1, width: 360, color: { dark: "#0A0A0B", light: "#D7FF3A" } });
-    setCompra(null);
-    setPase({ venta, qr });
+    const qr = await QRCode.toDataURL(`ORBITA-${venta.id}`, { margin: 1, width: 320, color: { dark: "#000000", light: "#FFFFFF" } });
+    setPedido(null);
+    setBoxElegido(null);
+    setPase({ venta, qr, noche: pedido.noche });
   }
 
-  return (
-    <div style={{ background: C.bg, color: C.fg }} className="min-h-screen overflow-x-clip">
-      {/* FLYER héroe sobre foto duotono */}
-      <section className="relative isolate flex min-h-[94svh] flex-col overflow-hidden">
-        <motion.div className="absolute inset-0 -z-20" initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease }}>
-          <Image src="/demos/discoteca/multitud.webp" alt="" fill fetchPriority="high" loading="eager" quality={55} sizes="100vw" className="object-cover grayscale" />
-        </motion.div>
-        <div className="absolute inset-0 -z-10 mix-blend-multiply" style={{ background: `linear-gradient(160deg, ${C.pink}, #3B0CA8 55%, ${C.bg})` }} />
-        <div className="absolute inset-0 -z-10" style={{ background: `linear-gradient(180deg, transparent 40%, ${C.bg})` }} />
+  function elegirBox(b: Box) {
+    setZona(b.zona);
+    setBoxElegido(b);
+  }
 
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5">
-          <span className="font-display text-[20px] tracking-tight">ÓRBITA<span style={{ color: C.lime }}>.</span></span>
-          <span className="flex items-center gap-1.5 text-[13px] text-white/80"><MapPin className="size-4" aria-hidden /> Barranco</span>
+  const desde = Math.min(noche.general.precio, noche.vip.precio);
+
+  return (
+    <div className="min-h-screen overflow-x-clip pb-28 font-[family-name:var(--font-general)]" style={{ background: C.bg, color: C.fg }}>
+      {/* ---------- Portada: el flyer es el protagonista ---------- */}
+      <section className="mx-auto grid max-w-6xl gap-8 px-5 pt-6 lg:grid-cols-[minmax(0,460px)_1fr] lg:items-center lg:gap-16 lg:pt-12" aria-labelledby="titulo-noche">
+        <div>
+          <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Elige la noche">
+            {noches.map((n) => (
+              <button
+                key={n.id}
+                type="button"
+                aria-pressed={n.id === noche.id}
+                onClick={() => {
+                  setNocheId(n.id);
+                  setBoxElegido(null);
+                }}
+                className="min-h-11 shrink-0 rounded-full border px-4 text-[15px] font-semibold transition-colors"
+                style={n.id === noche.id ? { background: n.tinta.banda, color: "#000", borderColor: n.tinta.banda } : { borderColor: C.line, color: C.fg }}
+              >
+                {n.chip}
+              </button>
+            ))}
+          </div>
+
+          <div className="mx-auto mt-5 w-full max-w-[460px]">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.div key={noche.id} initial={{ x: 60, opacity: 0, rotate: 3 }} animate={{ x: 0, opacity: 1, rotate: 0 }} exit={{ x: -60, opacity: 0, rotate: -3 }} transition={{ duration: 0.45, ease }}>
+                <Flyer noche={noche} desde={desde} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
 
-        <div className="mx-auto mt-auto w-full max-w-6xl px-5 pb-12">
-          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-semibold" style={{ background: C.lime, color: C.bg }}>
-            <Flame className="size-4" aria-hidden /> Este sábado · 23:00
-          </motion.p>
-          <h1 className="mt-5 font-display text-[clamp(3.6rem,15vw,12rem)] leading-[0.8] tracking-[-0.05em] uppercase">
-            {["Noche", "Neón"].map((t, i) => (
-              <span key={t} className="block overflow-hidden pt-[0.14em]">
-                <motion.span className="block" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.15 + i * 0.12, ease }} style={i ? { color: C.lime } : undefined}>
-                  {t}
-                </motion.span>
-              </span>
-            ))}
+        <div>
+          <p className="text-[17px]" style={{ color: noche.tinta.banda }}>
+            {noche.fecha}, desde las {noche.hora}
+          </p>
+          <h1 id="titulo-noche" className="mt-2 font-display text-[clamp(3.4rem,15vw,7.5rem)] leading-[0.85]">
+            {noche.titulo.join(" ")}
           </h1>
-          <p className="mt-5 text-[18px] text-white/85">DJ Mateo Ríos · Reggaetón, guaracha y electrónica hasta las 5 a.m.</p>
-          <div className="mt-7 flex flex-wrap items-end gap-5">
-            <Cuenta />
-            <a href="#entradas" className="flex min-h-14 items-center gap-2 rounded-full px-7 text-[17px] font-bold" style={{ background: C.lime, color: C.bg }}>
-              <Ticket className="size-5" aria-hidden /> Comprar desde S/ {general.price}
-            </a>
+          <ul className="mt-6 divide-y" style={{ borderColor: C.line }}>
+            {noche.lineup.map((l) => (
+              <li key={l.quien} className="flex items-baseline justify-between gap-4 py-3" style={{ borderColor: C.line }}>
+                <span className="text-[15px]" style={{ color: C.mute }}>
+                  {l.rol}
+                </span>
+                <span className="text-right font-display text-[24px] leading-none">{l.quien.toUpperCase()}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 space-y-6">
+            <Cupo nombre="General" libres={libres(noche, "general")} total={noche.general.cupo} color={C.verde} hasta="Entras hasta la 1 a. m." />
+            <Cupo nombre="VIP" libres={libres(noche, "vip")} total={noche.vip.cupo} color={C.amarillo} hasta="Con pulsera y zona elevada." />
           </div>
         </div>
       </section>
 
-      {/* Marquee de urgencia */}
-      <div className="overflow-hidden border-y py-3" style={{ borderColor: C.line, background: C.lime, color: C.bg }} aria-hidden>
-        <div className="marquee flex w-max gap-10 font-display text-[18px] uppercase">
-          {[0, 1].flatMap((k) => ["Preventa agotada", `Quedan ${quedan} entradas General`, "Boxes Gold casi llenos", "Entrada en puerta S/ 45"].map((t) => <span key={`${k}-${t}`}>{t} ✦</span>))}
+      {/* ---------- Plano de Boxes ---------- */}
+      <section id="boxes" className="mx-auto mt-20 max-w-6xl scroll-mt-16 px-5" aria-labelledby="titulo-boxes">
+        <h2 id="titulo-boxes" className="font-display text-[clamp(3rem,12vw,6rem)] leading-[0.85]">
+          ELIGE TU BOX
+        </h2>
+        <p className="mt-3 text-[17px]" style={{ color: C.mute }}>
+          Toca un Box con color en el Plano para ver qué incluye.
+        </p>
+        <div className="mt-6">
+          <Plano estados={estados} elegido={boxElegido?.id ?? null} zona={zona} onZona={setZona} onElegir={elegirBox} />
+        </div>
+      </section>
+
+      <footer className="mx-auto mt-20 max-w-6xl px-5 text-[13px]" style={{ color: C.mute }}>
+        <DemoCredits />
+      </footer>
+
+      {/* ---------- Barra fija: comprar siempre a un toque ---------- */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur" style={{ background: "rgba(0,0,0,0.85)", borderColor: C.line }}>
+        <div className="mx-auto flex max-w-lg gap-3">
+          <button type="button" onClick={() => setHojaEntrada(true)} className="min-h-14 flex-1 rounded-full text-[17px] font-semibold text-black focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white" style={{ background: C.amarillo }}>
+            Comprar Entrada desde S/{desde}
+          </button>
+          <a href="#boxes" className="grid min-h-14 place-items-center rounded-full border px-6 text-[17px] font-semibold" style={{ borderColor: C.line }}>
+            Box
+          </a>
         </div>
       </div>
 
-      {/* ENTRADAS con precio por etapas */}
-      <section id="entradas" className="mx-auto max-w-6xl scroll-mt-14 px-5 py-20">
-        <h2 className="font-display text-[clamp(2.2rem,6vw,4.4rem)] leading-none uppercase">Entradas</h2>
-        <ol className="mt-8 grid gap-3 md:grid-cols-3">
-          {etapas.map((e) => (
-            <li key={e.id} className="relative overflow-hidden rounded-[26px] border p-6" style={{ borderColor: e.estado === "activa" ? C.lime : C.line, background: C.card }}>
-              <p className="text-[13px] tracking-[0.16em] uppercase" style={{ color: C.mute }}>{e.name}</p>
-              <p className={`mt-2 font-display text-[48px] leading-none ${e.estado === "agotada" ? "line-through decoration-2" : ""}`} style={e.estado === "agotada" ? { color: C.mute } : undefined}>S/ {e.price}</p>
-              <p className="mt-3 text-[14px] font-semibold" style={{ color: e.estado === "activa" ? C.lime : C.mute }}>
-                {e.estado === "agotada" ? "Agotada" : e.estado === "activa" ? `Quedan ${quedan} de ${CUPO_GENERAL}` : "Solo si sobran cupos"}
-              </p>
-              {e.estado === "activa" && (
-                <div className="mt-4 h-2 overflow-hidden rounded-full" style={{ background: C.line }} role="progressbar" aria-label="Entradas General vendidas" aria-valuenow={CUPO_GENERAL - quedan} aria-valuemin={0} aria-valuemax={CUPO_GENERAL}>
-                  <motion.div className="h-full rounded-full" style={{ background: `linear-gradient(90deg, ${C.lime}, ${C.pink})` }} initial={{ width: 0 }} animate={{ width: `${((CUPO_GENERAL - quedan) / CUPO_GENERAL) * 100}%` }} transition={{ duration: 1.2, ease }} />
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-6 flex flex-col items-stretch justify-between gap-4 rounded-[26px] p-5 sm:flex-row sm:items-center" style={{ background: C.card }}>
-          <div className="flex items-center gap-4">
-            <button aria-label="Una entrada menos" onClick={() => setCantidad(Math.max(1, cantidad - 1))} className="grid size-12 place-items-center rounded-full border" style={{ borderColor: C.line }}><Minus className="size-4" aria-hidden /></button>
-            <motion.span key={cantidad} initial={{ scale: 1.3 }} animate={{ scale: 1 }} className="w-10 text-center font-display text-[32px] tabular-nums" aria-live="polite">{cantidad}</motion.span>
-            <button aria-label="Una entrada más" onClick={() => setCantidad(Math.max(1, Math.min(10, quedan, cantidad + 1)))} className="grid size-12 place-items-center rounded-full border" style={{ borderColor: C.line }}><Plus className="size-4" aria-hidden /></button>
-            <span className="text-[15px]" style={{ color: C.mute }}>entradas General</span>
-          </div>
-          <button disabled={quedan === 0} onClick={() => setCompra({ tipo: "entrada", cantidad: Math.min(cantidad, quedan) })} className="min-h-14 rounded-full px-8 text-[17px] font-bold disabled:opacity-40" style={{ background: C.lime, color: C.bg }}>
-            {quedan === 0 ? "Agotado" : `Pagar S/ ${Math.min(cantidad, quedan) * general.price}`}
+      {/* ---------- Hoja de compra: elegir y pagar en 2 toques ---------- */}
+      <Hoja abierta={hojaEntrada} titulo={noche.titulo.join(" ")} onCerrar={() => setHojaEntrada(false)}>
+        <p className="mt-1 text-[15px]" style={{ color: C.mute }}>
+          {noche.fecha}
+        </p>
+        <div className="mt-5 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Tipo de Entrada">
+          {(["general", "vip"] as Tipo[]).map((c) => {
+            const quedan = libres(noche, c);
+            const activo = clase === c;
+            return (
+              <button
+                key={c}
+                type="button"
+                role="radio"
+                aria-checked={activo}
+                disabled={quedan <= 0}
+                onClick={() => setClase(c)}
+                className="rounded-[12px] border-2 p-4 text-left disabled:opacity-50"
+                style={{ borderColor: activo ? C.amarillo : C.line, background: activo ? "rgba(255,230,0,0.08)" : "transparent" }}
+              >
+                <span className="block font-display text-[26px] leading-none">{c === "vip" ? "VIP" : "GENERAL"}</span>
+                <span className="mt-2 block font-display text-[34px] leading-none" style={{ color: activo ? C.amarillo : C.fg }}>
+                  S/{noche[c].precio}
+                </span>
+                <span className="mt-1 block text-[14px]" style={{ color: C.mute }}>
+                  {quedan <= 0 ? "Agotada" : `Quedan ${quedan}`}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="mt-5 flex items-center gap-4">
+          <button type="button" aria-label="Una Entrada menos" onClick={() => setCantidad(Math.max(1, cantidad - 1))} className="grid size-12 place-items-center rounded-full border" style={{ borderColor: C.line }}>
+            <Minus className="size-4" aria-hidden />
           </button>
+          <span className="w-10 text-center font-display text-[36px] tabular-nums" aria-live="polite">
+            {cantidadReal}
+          </span>
+          <button type="button" aria-label="Una Entrada más" onClick={() => setCantidad(Math.min(maxCantidad, cantidad + 1))} className="grid size-12 place-items-center rounded-full border" style={{ borderColor: C.line }}>
+            <Plus className="size-4" aria-hidden />
+          </button>
+          <span className="text-[16px]" style={{ color: C.mute }}>
+            personas
+          </span>
         </div>
-      </section>
+        <button
+          type="button"
+          disabled={cantidadReal === 0}
+          onClick={() => {
+            setHojaEntrada(false);
+            setPedido({ tipo: "entrada", noche, clase, cantidad: cantidadReal });
+          }}
+          className="mt-6 min-h-14 w-full rounded-full text-[17px] font-semibold text-black disabled:opacity-40"
+          style={{ background: C.amarillo }}
+        >
+          {cantidadReal === 0 ? "Agotada" : `Pagar S/ ${cantidadReal * precioEntrada}`}
+        </button>
+      </Hoja>
 
-      {/* BOX */}
-      <section className="relative isolate overflow-hidden py-20">
-        <Cerca className="absolute inset-0 -z-20"><Image src="/demos/discoteca/coctel.webp" alt="" fill sizes="100vw" className="object-cover opacity-30" /></Cerca>
-        <div className="absolute inset-0 -z-10" style={{ background: `linear-gradient(180deg, ${C.bg}, ${C.bg}cc 30%, ${C.bg}cc 70%, ${C.bg})` }} />
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-display text-[clamp(2.2rem,6vw,4.4rem)] leading-none uppercase">Box para tu grupo</h2>
-          <p className="mt-3 text-[17px]" style={{ color: C.mute }}>Botella, mesa y entradas en un solo pago. Sin colas.</p>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {boxes.map((b, i) => {
-              const libres = b.total - boxVendidos(b);
-              return (
-                <motion.article key={b.id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ delay: i * 0.1, duration: 0.7, ease }} whileHover={{ y: -6 }} className="relative flex flex-col rounded-[28px] border p-6 backdrop-blur" style={{ borderColor: b.destacado ? C.lime : C.line, background: `${C.card}e6` }}>
-                  {b.destacado && <span className="absolute -top-3 left-6 rounded-full px-3 py-1 text-[12px] font-bold uppercase" style={{ background: C.lime, color: C.bg }}>El más pedido</span>}
-                  <p className="font-display text-[30px] uppercase">{b.name}</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-[14px]" style={{ color: C.mute }}><Users className="size-4" aria-hidden /> Hasta {b.personas} personas</p>
-                  <p className="mt-5 font-display text-[44px] leading-none">S/ {b.price}</p>
-                  <p className="mt-1 text-[13px]" style={{ color: C.mute }}>S/ {Math.round(b.price / b.personas)} por persona</p>
-                  <ul className="mt-5 space-y-2 text-[15px]">
-                    {b.incluye.map((x) => <li key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0" style={{ color: C.lime }} aria-hidden />{x}</li>)}
-                  </ul>
-                  <p className="mt-6 text-[14px] font-semibold" style={{ color: libres <= 2 ? C.pink : C.mute }}>{libres <= 0 ? "Agotado" : `Quedan ${libres} de ${b.total}`}</p>
-                  <button disabled={libres <= 0} onClick={() => setCompra({ tipo: "box", id: b.id })} className="mt-3 min-h-13 rounded-full text-[16px] font-bold disabled:opacity-40" style={b.destacado ? { background: C.lime, color: C.bg } : { border: `1px solid ${C.fg}` }}>
-                    Reservar box {b.name}
-                  </button>
-                </motion.article>
-              );
-            })}
+      {/* ---------- Hoja del Box elegido ---------- */}
+      <Hoja abierta={!!boxElegido && !pedido} titulo={boxElegido ? `BOX ${boxElegido.id}` : ""} onCerrar={() => setBoxElegido(null)}>
+        {boxElegido && (
+          <div>
+            <p className="mt-1 text-[16px]" style={{ color: C.mute }}>
+              {niveles[boxElegido.nivel].nombre}, {boxElegido.zona === "mezzanine" ? "Mezzanine VIP" : boxElegido.zona === "terraza" ? "Terraza" : "Pista"}, hasta {niveles[boxElegido.nivel].personas} personas
+            </p>
+            <p className="mt-4 font-display text-[56px] leading-none" style={{ color: niveles[boxElegido.nivel].color }}>
+              S/{niveles[boxElegido.nivel].precio}
+            </p>
+            <ul className="mt-4 divide-y text-[16px]" style={{ borderColor: C.line }}>
+              {niveles[boxElegido.nivel].incluye.map((x) => (
+                <li key={x} className="py-2.5" style={{ borderColor: C.line }}>
+                  {x}
+                </li>
+              ))}
+            </ul>
+            <button type="button" onClick={() => setPedido({ tipo: "box", noche, box: boxElegido })} className="mt-6 min-h-14 w-full rounded-full text-[17px] font-semibold text-black" style={{ background: C.amarillo }}>
+              Separar Box {boxElegido.id} con S/ {niveles[boxElegido.nivel].precio}
+            </button>
           </div>
-        </div>
-      </section>
-
-      {/* Galería */}
-      <section className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-5 py-16 md:grid-cols-4" aria-label="Fotos de fiestas anteriores">
-        {[["pista-2", "Pista llena con luces láser"], ["neon", "Letrero de neón en la barra"], ["pantalla", "DJ frente a la pantalla de luces"], ["luces", "Luces de colores sobre la multitud"]].map(([f, alt], i) => (
-          <motion.div key={f} initial={{ opacity: 0, scale: 0.92 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.7, ease }} className="relative aspect-[3/4] overflow-hidden rounded-[22px]">
-            <Cerca className="absolute inset-0"><Image src={`/demos/discoteca/${f}.webp`} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-700 hover:scale-105" /></Cerca>
-          </motion.div>
-        ))}
-      </section>
-
-      {/* Próximos Eventos */}
-      <section className="mx-auto max-w-6xl px-5 pb-24">
-        <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] uppercase">Próximas fechas</h2>
-        <div className="-mx-5 mt-6 flex snap-x gap-4 overflow-x-auto px-5 pb-4" tabIndex={0} role="region" aria-label="Próximas fechas, desliza para ver más">
-          {proximos.map((e) => (
-            <article key={e.id} className="relative aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-[26px] sm:w-[340px]">
-              <Cerca className="absolute inset-0"><Image src={e.img} alt="" fill sizes="340px" className="object-cover" /></Cerca>
-              <div className="absolute inset-0 flex flex-col justify-end p-5" style={{ background: `linear-gradient(180deg, transparent 35%, ${C.bg}f2)` }}>
-                <p className="text-[13px] font-bold" style={{ color: C.lime }}>{e.fecha}</p>
-                <h3 className="mt-1 font-display text-[24px] leading-tight uppercase">{e.name}</h3>
-                <p className="text-[14px] text-white/80">{e.dj}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <DemoCredits dark />
-
-      {resumen && <PagoSimulado open={!!compra} monto={resumen.monto} concepto={resumen.concepto} tema={tema} onClose={() => setCompra(null)} onAprobado={aprobado} />}
-
-      {/* Pase con QR */}
-      <AnimatePresence>
-        {pase && (
-          <motion.div className="fixed inset-0 z-[60] grid place-items-center bg-black/80 p-4 backdrop-blur" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <motion.div role="dialog" aria-modal="true" aria-label="Tu pase" initial={{ rotateX: 60, y: 60, opacity: 0 }} animate={{ rotateX: 0, y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 160, damping: 18 }} className="relative w-full max-w-sm overflow-hidden rounded-[30px]" style={{ background: C.lime, color: C.bg }}>
-              <button aria-label="Cerrar" onClick={() => setPase(null)} className="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-black/10"><X className="size-4" aria-hidden /></button>
-              <div className="p-6">
-                <p className="text-[12px] font-bold tracking-[0.2em] uppercase">Órbita · Sáb 23:00</p>
-                <p className="mt-1 font-display text-[40px] leading-none uppercase">Noche Neón</p>
-                <p className="mt-3 text-[15px] font-semibold">{pase.venta.detalle} · {pase.venta.tipo === "entrada" ? `${pase.venta.cantidad} persona${pase.venta.cantidad > 1 ? "s" : ""}` : "mesa reservada"}</p>
-              </div>
-              <div className="relative border-t-2 border-dashed border-black/30 p-6">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={pase.qr} alt={`Código QR del pase ${pase.venta.id}`} className="mx-auto size-52 rounded-2xl" />
-                <p className="mt-3 text-center font-mono text-[14px] font-bold">#{pase.venta.id}</p>
-                <p className="mt-1 text-center text-[13px]">Muéstralo en puerta. También te llegó por WhatsApp.</p>
-              </div>
-              <div className="bg-black p-4 text-center text-[13px] text-white">
-                La venta ya está en la{" "}
-                <Link href="/demos/discoteca/dueno" target="_blank" className="font-semibold underline underline-offset-2" style={{ color: C.lime }}>Vista del dueño</Link>
-              </div>
-            </motion.div>
-          </motion.div>
         )}
-      </AnimatePresence>
+      </Hoja>
+
+      <PagoSimulado open={!!pedido} monto={monto} concepto={concepto} tema={tema} onClose={() => setPedido(null)} onAprobado={aprobado} />
+      <PaseDialog pase={pase} onCerrar={() => setPase(null)} />
     </div>
   );
 }

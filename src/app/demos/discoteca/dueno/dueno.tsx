@@ -9,7 +9,7 @@ export function DuenoDiscoteca() {
   const { items: live, clear } = useLive<Venta>(KEY);
   const ventas = [...live.slice().reverse(), ...seed];
   const ingresos = ventas.reduce((a, v) => a + v.total, 0);
-  const entradas = VENDIDAS_GENERAL + live.filter((v) => v.tipo === "entrada").reduce((a, v) => a + v.cantidad, 0);
+  const entradas = VENDIDAS_GENERAL + live.filter((v) => v.tipo === "entrada" && (v.noche ?? "neon") === "neon").reduce((a, v) => a + v.cantidad, 0);
   const boxTotal = boxes.reduce((a, b) => a + b.total, 0);
   const boxVend = boxes.reduce((a, b) => a + b.vendidos, 0) + live.filter((v) => v.tipo === "box").length;
 

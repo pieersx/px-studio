@@ -91,3 +91,12 @@ Comparación del 18 de diciembre de 2026: la web de Kza Lounge (repo `kza-disco-
 | 51 | Vara para competir | Tabla de puntaje en `docs/negocio/calidad-visual.md` contra Kza, Hï Ibiza, fabric, DICE y Joinnus |
 | 52 | Kza | Lo aprendido se lleva a Kza después de terminar Órbita, en una sesión aparte y en su propio repo |
 | 53 | Vocabulario frente a Kza | PX Studio mantiene Entrada (lo que se compra) y Pase (el QR de la puerta), aunque en Kza la Entrada es el QR |
+
+## Ronda 7: cierre antes de construir Órbita
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 54 | Entrada 3D | CSS 3D + Motion; sin React Three Fiber (reemplaza esa parte de la 33 y la 36) |
+| 55 | Orden de Órbita | Portada (flyer vivo, noches, cupos) → compra en 2 toques con talón → Plano isométrico → sección de la noche → Vista del dueño + Modo puerta. Vista previa al terminar compra y Plano |
+| 56 | Line-up | Artistas ficticios con nombres creíbles de Lima (orquesta de salsa o cumbia y DJ) |
+| 57 | `/lab` | Se borra cuando lo bueno ya esté en la discoteca; queda en el historial de Git |
