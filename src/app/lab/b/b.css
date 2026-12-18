@@ -1,0 +1,26 @@
+/* Dirección B · Editorial nocturno */
+
+/* Luz de farol de sodio: sigue al dedo, se queda donde lo dejas. */
+.farol {
+  background:
+    radial-gradient(38rem 30rem at var(--fx, 78%) var(--fy, 22%), rgb(244 166 64 / 0.42), transparent 62%),
+    radial-gradient(60rem 40rem at 10% 110%, rgb(8 17 42 / 0.9), transparent 70%);
+  transition: background-position 0.4s ease-out;
+}
+
+/* Grano de película, generado en SVG: sin imagen extra que descargar. */
+.ruido {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Titular: cada palabra sube desde su propia máscara. Solo CSS, sin esperar a JavaScript. */
+.titular .palabra { display: inline-block; overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.titular .palabra > span { display: inline-block; animation: subir 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes subir { from { transform: translateY(105%); } }
+
+.despues { animation: aparecer 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .titular .palabra > span, .despues { animation: none; }
+}
