@@ -128,3 +128,15 @@ Producción seguía con la discoteca vieja porque `main` iba 7 commits atrás de
 | 69 | Gestos | Deslizar el flyer cambia de Evento en celular; flechas del teclado en PC; los chips de fecha se quedan |
 | 70 | Link por Evento | Cada Evento tiene su ruta (`/demos/discoteca/ano-nuevo`) con vista previa del flyer al compartir por WhatsApp |
 | 71 | Después | Sección de la noche, Vista del dueño + Modo puerta y lo que quedó a medias van a la spec y los tickets |
+
+## Ronda 10: la portada de PX Studio muestra la Órbita nueva
+
+La portada seguía con capturas fijas de la discoteca anterior a Órbita y con su texto viejo en el catálogo.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 72 | Capturas | `pnpm capturas:portada <demo>` saca las capturas de la portada directo de la demo; esta vez solo la discoteca |
+| 73 | Celular de la tarjeta | El Plano de Boxes; el celular grande del inicio muestra la portada con el flyer de Noche Neón |
+| 74 | Navegador de la tarjeta | La versión PC de Órbita (vuelve la Vista del dueño cuando se rediseñe) |
+| 75 | Textos y color | "Órbita", etiquetas Flyer de cada Evento, Compra en 2 toques, Plano de Boxes y Pase con QR; fucsia `#FF2E93` |
+| 76 | Que no se repita | Regla en CODING_STANDARDS: si cambia lo que se ve de una demo, se renuevan sus capturas de la portada y su texto del catálogo |

@@ -89,7 +89,7 @@ function HeroPhone({ i, sx, sy, slug, nombre }: { i: number; sx: MotionValue<num
     >
       <div className="flotar transition-transform duration-500 hover:scale-[1.04]" style={{ animationDuration: `${5 + i}s` }}>
         <Link href={`/demos/${slug}`} aria-label={`Abrir la demo ${nombre}`} className="block rounded-[2.4rem] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-signal">
-          <Phone src={`/home/${slug}-movil.webp`} alt="" eager high={i === 1} />
+          <Phone src={`/home/${slug}-inicio.webp`} alt="" eager high={i === 1} />
         </Link>
       </div>
     </motion.div>
