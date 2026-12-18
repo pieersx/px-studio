@@ -76,3 +76,18 @@
 | 44 | Aprobación | Rama `demo-insignia` + PR con vista previa de Vercel; producción cambia solo con aprobación de Piers |
 | 45 | Orden | Lighthouse 90 → checklist anti-IA → 2 Direcciones en `/lab` (pausa para elegir) → discoteca completa → Vista del dueño + Modo puerta → pruebas con 90 obligatorio |
 
+
+## Ronda 6: competir en UI/UX (grill-with-docs)
+
+Comparación del 18 de diciembre de 2026: la web de Kza Lounge (repo `kza-disco-lounge`) le gana en UX a las 2 Direcciones del `/lab` y a Hï Ibiza, fabric, DICE y Joinnus en lo principal (sacar la Entrada desde la portada). Lo que falta en todos es la emoción visual del flyer y del Plano.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 46 | Base de la Demo insignia | Los flujos probados de Kza: elegir la noche, flyer, cupos en vivo, botón fijo, Plano y compra en 2 pasos. Las Direcciones solo aportan la capa visual |
+| 47 | Marca | Órbita sigue ficticia. Kza entra al portafolio como caso real solo con permiso del dueño (reemplaza en parte la 38: no cambia la marca, cambia la base) |
+| 48 | Dirección visual | Mezcla: A "Flyer vivo" en flyer y portada (tintas desfasadas, letras que reaccionan, talón que se rompe al pagar); B solo en la sección de la noche (foto que se abre al bajar); estructura de Kza en lo demás (cierra la 32) |
+| 49 | Flyers | 4 flyers de Órbita hechos en código, estilo cartel chicha: esta noche y 3 fechas siguientes, con line-up y animación al entrar |
+| 50 | Plano | Dibujo isométrico en SVG (Pista, Mezzanine VIP, Terraza con volumen y luz), zoom por zona y paquete al tocar un Box; sin 3D real |
+| 51 | Vara para competir | Tabla de puntaje en `docs/negocio/calidad-visual.md` contra Kza, Hï Ibiza, fabric, DICE y Joinnus |
+| 52 | Kza | Lo aprendido se lleva a Kza después de terminar Órbita, en una sesión aparte y en su propio repo |
+| 53 | Vocabulario frente a Kza | PX Studio mantiene Entrada (lo que se compra) y Pase (el QR de la puerta), aunque en Kza la Entrada es el QR |

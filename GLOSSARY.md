@@ -123,6 +123,7 @@ _Avoid_: Ticket, boleto
 **Pase**:
 El comprobante con QR que recibe el Usuario final al pagar una o varias Entradas o un Box, y que muestra en la puerta.
 _Avoid_: Ticket, voucher, comprobante
+_Nota_: En el proyecto Kza Lounge, "Entrada" nombra al QR mismo; aquí Entrada y Pase son cosas distintas.
 
 **Modo puerta**:
 La pantalla del portero que valida un Pase escaneando su QR o escribiendo su código, y lo marca como usado.
