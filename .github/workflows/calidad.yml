@@ -28,7 +28,7 @@ jobs:
           name: playwright-report
           path: test-results
           retention-days: 7
-      - name: Lighthouse (móvil: rendimiento y accesibilidad ≥ 90 obligatorios)
+      - name: "Lighthouse (móvil: rendimiento y accesibilidad ≥ 90 obligatorios)"
         uses: treosh/lighthouse-ci-action@v12
         with:
           configPath: ./lighthouserc.json

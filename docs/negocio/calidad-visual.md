@@ -2,6 +2,35 @@
 
 Lo que delata a una web generada en serie: degradados morados, tarjetas de vidrio en todas partes, emojis como iconos, textos genéricos ("Soluciones innovadoras para tu negocio"), todas las secciones iguales y animaciones que rebotan sin motivo.
 
+## Prohibido (si aparece, se rehace)
+
+- Degradados morado-azul genéricos y "manchas" de color difuminadas detrás del hero.
+- Tarjetas de vidrio (glassmorphism) con un icono arriba y dos líneas de texto.
+- La grilla de "3 beneficios" con iconos, y secciones que repiten el mismo molde.
+- Hero centrado con titular genérico + subtítulo largo + dos botones.
+- Emojis como iconos, ilustraciones 3D de personajes genéricos y fotos de stock de "gente sonriendo con laptop".
+- Textos que podrían ser de cualquier negocio ("Soluciones innovadoras", "Lleva tu negocio al siguiente nivel").
+- Animaciones en todo: rebotes, parallax en cada sección, contadores que suben sin motivo.
+
+## Obligatorio en la Demo insignia
+
+- **Una idea visual central** por Demo (p. ej. "el flyer cobra vida") y todo responde a ella.
+- **Tipografía como imagen**: titulares grandes con un tratamiento propio (recorte, contorno, letras que reaccionan).
+- **Grillas asimétricas** y cambios de escala fuertes entre secciones.
+- **Microcopy con voz local**, corto y específico: "Quedan 18", "Arma tu box", "Muéstralo en puerta".
+- **Detalles de oficio**: estados vacío, cargando, error y agotado diseñados; foco visible; números tabulares en precios.
+- **Movimiento con propósito**: cada animación explica algo (llegó, se reservó, se agotó). Máximo 3 interacciones "wow" por Demo.
+
+## Revisión por pantalla
+
+Antes de dar por terminada una pantalla:
+
+1. ¿Se entiende en 3 segundos qué hacer, con el pulgar, sin leer párrafos?
+2. ¿Hay algo de la lista "Prohibido"?
+3. Captura en celular junto a otra web del rubro: ¿la nuestra se ve más cuidada y más propia?
+4. Con "reducir movimiento" activado, ¿sigue funcionando y se ve bien?
+5. Lighthouse móvil ≥ 90 y axe sin errores graves.
+
 ## Reglas de este estudio
 
 ### Identidad
