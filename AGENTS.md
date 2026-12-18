@@ -5,6 +5,20 @@
 - Al agregar una foto, fuente o ícono de terceros: [`CREDITOS.md`](CREDITOS.md).
 - Para comprobar un cambio: `pnpm verificar`; Lighthouse en celular: `pnpm lh`; capturas en 3 dispositivos: `pnpm capturas`.
 
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues de pieersx/px-studio, con `gh`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Las 5 etiquetas por defecto (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md`, `docs/adr/` y `docs/decisiones.md` en la raíz. See `docs/agents/domain.md`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
