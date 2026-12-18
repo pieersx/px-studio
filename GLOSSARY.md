@@ -133,6 +133,10 @@ _Avoid_: Escáner, check-in, control de acceso
 Un espacio reservable de la discoteca para un grupo, con capacidad y consumo mínimo, que se paga con un adelanto.
 _Avoid_: Beatbox, mesa, reservado, zona
 
+**Adelanto del Box**:
+La parte del precio de un Box que el Usuario final paga por la web para separarlo; el resto lo paga en el local esa noche. No confundir con un Hito de pago, que es un cobro de PX Studio a su Cliente.
+_Avoid_: Garantía, seña, depósito
+
 **Plano**:
 El mapa del local donde el Usuario final ve la pista, la barra y la cabina, y elige un Box tocándolo.
 _Avoid_: Mapa de mesas, layout, croquis

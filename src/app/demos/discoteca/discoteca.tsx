@@ -30,7 +30,10 @@ const T = {
 
 type Tipo = "general" | "vip";
 type Pedido = { tipo: "entrada"; noche: Noche; clase: Tipo; cantidad: number } | { tipo: "box"; noche: Noche; box: Box };
-type Pase = { venta: Venta; qr: string; noche: Noche };
+type Pase = { venta: Venta; qr: string; noche: Noche; resto: number };
+
+// Un solo código para el QR y para el texto impreso: en la puerta se puede escanear o escribir a mano.
+const codigoPase = (venta: Venta) => `ORB-${venta.id}`;
 
 const consulta = "(min-width: 1024px)";
 function useEscritorio() {
@@ -135,6 +138,9 @@ function DetalleBox({ box, onSeparar }: { box: Box; onSeparar: () => void }) {
       <p className="mt-4 font-display text-[56px] leading-none" style={{ color: n.color }}>
         S/{n.precio}
       </p>
+      <p className={`mt-2 ${T.chico} text-white/75`}>
+        Separas con S/ {n.adelanto} y pagas S/ {n.precio - n.adelanto} en el local.
+      </p>
       <ul className={`mt-4 divide-y divide-white/10 ${T.cuerpo}`}>
         {n.incluye.map((x) => (
           <li key={x} className="py-2.5">
@@ -143,7 +149,7 @@ function DetalleBox({ box, onSeparar }: { box: Box; onSeparar: () => void }) {
         ))}
       </ul>
       <button type="button" onClick={onSeparar} className="mt-6 min-h-14 w-full rounded-full text-[17px] font-semibold text-black transition-transform active:scale-[0.98]" style={{ background: C.amarillo }}>
-        Separar Box {box.id} con S/ {n.precio}
+        Separar Box {box.id} con S/ {n.adelanto}
       </button>
     </div>
   );
@@ -169,7 +175,7 @@ function PaseDialog({ pase, onCerrar }: { pase: Pase | null; onCerrar: () => voi
       {pase && t && (
         <div className="mt-6 [perspective:900px]">
           <motion.div initial={{ rotateX: 28, y: 40, opacity: 0 }} animate={{ rotateX: 0, y: 0, opacity: 1 }} transition={{ duration: 0.7, ease }}>
-            <div className="boleto relative overflow-hidden rounded-t-[16px] p-6 text-white">
+            <div className="entrada-corte relative overflow-hidden rounded-t-[16px] p-6 text-white">
               <Image src={pase.noche.foto} alt="" fill sizes="512px" className="-z-20 object-cover" />
               <div className="absolute inset-0 -z-10 bg-black/55" aria-hidden />
               <p className="text-[15px] font-semibold" style={{ color: t.banda }}>
@@ -179,13 +185,18 @@ function PaseDialog({ pase, onCerrar }: { pase: Pase | null; onCerrar: () => voi
               <p className="mt-2 text-[16px] font-semibold">
                 {pase.venta.tipo === "box" ? `${pase.venta.detalle}, hasta ${pase.venta.cantidad} personas` : `${pase.venta.cantidad} Entrada${pase.venta.cantidad > 1 ? "s" : ""} ${pase.venta.detalle}`}
               </p>
+              {pase.resto > 0 && (
+                <p className="mt-1 text-[15px] text-white/85">
+                  Adelanto pagado: S/ {pase.venta.total} · Resto en el local: S/ {pase.resto}
+                </p>
+              )}
               <AnimatePresence>
                 {roto && (
                   <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, ease }} className="mt-5 flex items-center gap-4" role="status">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={pase.qr} alt={`Código QR del pase ${pase.venta.id}`} className="size-36 shrink-0 rounded-[10px] bg-white p-1.5" />
                     <div>
-                      <p className="font-mono text-[15px] font-semibold">ORB-{pase.venta.id}</p>
+                      <p className="font-mono text-[15px] font-semibold">{codigoPase(pase.venta)}</p>
                       <p className="mt-1 text-[15px] leading-snug text-white/85">Muéstralo en la puerta. También te llegó a WhatsApp.</p>
                     </div>
                   </motion.div>
@@ -272,7 +283,7 @@ export function Discoteca() {
   const maxCantidad = Math.max(0, Math.min(10, libres(noche, clase)));
   const cantidadReal = Math.min(cantidad, maxCantidad);
 
-  const monto = !pedido ? 0 : pedido.tipo === "entrada" ? pedido.cantidad * pedido.noche[pedido.clase].precio : niveles[pedido.box.nivel].precio;
+  const monto = !pedido ? 0 : pedido.tipo === "entrada" ? pedido.cantidad * pedido.noche[pedido.clase].precio : niveles[pedido.box.nivel].adelanto;
   const concepto = !pedido
     ? ""
     : pedido.tipo === "entrada"
@@ -296,10 +307,11 @@ export function Discoteca() {
     };
     ventas.add(venta);
     const QRCode = (await import("qrcode")).default;
-    const qr = await QRCode.toDataURL(`ORBITA-${venta.id}`, { margin: 1, width: 320, color: { dark: "#000000", light: "#FFFFFF" } });
+    const qr = await QRCode.toDataURL(codigoPase(venta), { margin: 1, width: 320, color: { dark: "#000000", light: "#FFFFFF" } });
     setPedido(null);
     setBoxElegido(null);
-    setPase({ venta, qr, noche: pedido.noche });
+    const resto = pedido.tipo === "box" ? niveles[pedido.box.nivel].precio - niveles[pedido.box.nivel].adelanto : 0;
+    setPase({ venta, qr, noche: pedido.noche, resto });
   }
 
   function elegirBox(b: Box) {

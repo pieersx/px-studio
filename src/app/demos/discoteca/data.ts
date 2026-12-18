@@ -1,7 +1,7 @@
 // Datos de ejemplo de la Demo insignia (Órbita, ficticia). En un Cliente real vienen de la base de datos.
 // Artistas ficticios: no se usan nombres reales sin permiso (decisión 56).
 
-// Tintas de cartel chicha sobre negro puro.
+// Colores de Órbita sobre negro puro: cada noche tiñe su flyer y su portada con uno.
 export const C = {
   bg: "#000000",
   card: "#121212",
@@ -18,7 +18,8 @@ export const C = {
   pink: "#FF2E93",
 };
 
-export type Tinta = { titulo: string; sombra: string; banda: string; chips: [string, string] };
+/** titulo: color que tiñe la foto del flyer y el fondo. banda: color de acento (fecha, precio, noche elegida). */
+export type Tinta = { titulo: string; banda: string };
 
 export type Noche = {
   id: string;
@@ -51,7 +52,7 @@ export const noches: Noche[] = [
       { rol: "Orquesta en vivo", quien: "La Sabrosura del Callao" },
       { rol: "En las tornamesas", quien: "DJ Moncho Ruiz" },
     ],
-    tinta: { titulo: "#FF6A13", sombra: "#21D4FD", banda: "#FFE600", chips: ["#FF2E93", "#19E07A"] },
+    tinta: { titulo: "#FF6A13", banda: "#FFE600" },
     general: { precio: 30, cupo: 60, vendidas: 51 },
     vip: { precio: 55, cupo: 20, vendidas: 20 },
   },
@@ -68,7 +69,7 @@ export const noches: Noche[] = [
       { rol: "Cierra la noche", quien: "DJ Mateo Ríos" },
       { rol: "Abre la pista", quien: "Valeria K" },
     ],
-    tinta: { titulo: "#FF2E93", sombra: "#19E07A", banda: "#FFE600", chips: ["#19E07A", "#FF6A13"] },
+    tinta: { titulo: "#FF2E93", banda: "#FFE600" },
     general: { precio: 35, cupo: 60, vendidas: 42 },
     vip: { precio: 60, cupo: 20, vendidas: 14 },
   },
@@ -85,7 +86,7 @@ export const noches: Noche[] = [
       { rol: "Invitado", quien: "DJ Kairo" },
       { rol: "En vivo", quien: "Los Pibes del Rímac" },
     ],
-    tinta: { titulo: "#19E07A", sombra: "#FF2E93", banda: "#FF6A13", chips: ["#FFE600", "#21D4FD"] },
+    tinta: { titulo: "#19E07A", banda: "#FF6A13" },
     general: { precio: 35, cupo: 60, vendidas: 20 },
     vip: { precio: 60, cupo: 20, vendidas: 5 },
   },
@@ -102,7 +103,7 @@ export const noches: Noche[] = [
       { rol: "Orquesta en vivo", quien: "Cumbia Sideral" },
       { rol: "Hasta el amanecer", quien: "Valeria K y DJ Kairo" },
     ],
-    tinta: { titulo: "#FFE600", sombra: "#FF2E93", banda: "#21D4FD", chips: ["#FF6A13", "#19E07A"] },
+    tinta: { titulo: "#FFE600", banda: "#21D4FD" },
     general: { precio: 80, cupo: 120, vendidas: 38 },
     vip: { precio: 140, cupo: 30, vendidas: 9 },
   },
@@ -120,10 +121,11 @@ export const VENDIDAS_GENERAL = principal.general.vendidas;
 export type Nivel = "silver" | "gold" | "black";
 export type Zona = "pista" | "mezzanine" | "terraza";
 
-export const niveles: Record<Nivel, { nombre: string; precio: number; personas: number; incluye: string[]; color: string }> = {
-  silver: { nombre: "Silver", precio: 350, personas: 6, incluye: ["1 botella de ron", "6 Entradas", "Mixers sin límite"], color: "#E6E6E6" },
-  gold: { nombre: "Gold", precio: 600, personas: 10, incluye: ["2 botellas premium", "10 Entradas", "Vista a la cabina"], color: "#FFE600" },
-  black: { nombre: "Black", precio: 1100, personas: 15, incluye: ["Champagne y 2 premium", "15 Entradas", "Ingreso por puerta VIP"], color: "#FF2E93" },
+// El Box se separa pagando el adelanto por la web; el resto del precio se paga en el local.
+export const niveles: Record<Nivel, { nombre: string; precio: number; adelanto: number; personas: number; incluye: string[]; color: string }> = {
+  silver: { nombre: "Silver", precio: 350, adelanto: 100, personas: 6, incluye: ["1 botella de ron", "6 Entradas", "Mixers sin límite"], color: "#E6E6E6" },
+  gold: { nombre: "Gold", precio: 600, adelanto: 150, personas: 10, incluye: ["2 botellas premium", "10 Entradas", "Vista a la cabina"], color: "#FFE600" },
+  black: { nombre: "Black", precio: 1100, adelanto: 300, personas: 15, incluye: ["Champagne y 2 premium", "15 Entradas", "Ingreso por puerta VIP"], color: "#FF2E93" },
 };
 
 export const zonas: { id: Zona; nombre: string }[] = [

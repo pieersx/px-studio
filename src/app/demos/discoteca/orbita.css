@@ -13,7 +13,7 @@
 @keyframes orbitar { from { transform: rotate(-360deg); } }
 
 /* Entrada: muescas laterales y línea perforada. */
-.boleto {
+.entrada-corte {
   mask: radial-gradient(circle 12px at 0 100%, transparent 98%, #000) left / 51% 100% no-repeat,
     radial-gradient(circle 12px at 100% 100%, transparent 98%, #000) right / 51% 100% no-repeat;
 }
