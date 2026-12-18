@@ -63,7 +63,10 @@ test("sin textos encimados en las hojas de la discoteca: compra, Box y Pase", as
 
   // La noche con los nombres más largos es la que se chocaba en el flyer.
   await page.getByRole("button", { name: "Mié 31" }).click();
-  await page.waitForTimeout(600);
+  // El flyer viejo se desvanece encima del nuevo (0,45 s, aun con movimiento reducido) y con la CPU cargada
+  // tarda más: se revisa cuando ya salió, no tras una espera fija.
+  await expect(page.getByRole("article", { name: /^Flyer de / })).toHaveCount(1);
+  await expect(page.getByRole("article", { name: /^Flyer de AÑO NUEVO/ })).toBeVisible();
   expect(await textosConProblemas(page), "portada de Año Nuevo").toEqual([]);
 
   await page.getByRole("button", { name: /Comprar Entrada/ }).first().click();
