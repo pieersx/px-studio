@@ -6,7 +6,7 @@ export const site = {
   owner: "Piers",
   role: "Ingeniero de sistemas · Diseño y desarrollo web",
   city: "Lima, Perú",
-  url: "https://pxstudio.vercel.app", // TODO: tu dominio final (ej. pxstudio.pe)
+  url: "https://px-studio.vercel.app", // TODO: cambiar al dominio final (ej. pxstudio.pe) cuando lo compres
   whatsapp: "51900000000", // TODO: tu número con código de país, sin + ni espacios
   email: "hola@pxstudio.pe", // TODO: correo del dominio (Google Workspace o Zoho)
   github: "https://github.com/pieersx",
