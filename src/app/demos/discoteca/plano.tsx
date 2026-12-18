@@ -8,6 +8,12 @@ import { niveles, plano, zonas, type Box, type Zona } from "./data";
 
 export type EstadoBox = "libre" | "apartado" | "ocupado";
 
+// Un Box libre lleva el color de su nivel (niveles en data.ts); los demás estados, el suyo, en el Box y en la leyenda.
+const ESTADOS_CON_COLOR = {
+  apartado: { color: "#21D4FD", leyenda: "Alguien está pagando" },
+  ocupado: { color: "#2E2E2E", leyenda: "Separado" },
+} satisfies Record<Exclude<EstadoBox, "libre">, { color: string; leyenda: string }>;
+
 const HX = 32; // media diagonal horizontal de una celda
 const HY = 16; // media diagonal vertical
 
@@ -71,7 +77,8 @@ function BoxIso({ box, estado, elegido, onElegir }: { box: Box; estado: EstadoBo
   const w = box.nivel === "black" ? 0.85 : 0.65;
   const c = caras(box.gx - w, box.gx + w, box.gy - 0.55, box.gy + 0.55, base, base + alto);
   const ocupado = estado === "ocupado";
-  const color = ocupado ? "#2E2E2E" : estado === "apartado" ? "#21D4FD" : n.color;
+  // El Box elegido siempre lleva el color del Evento (decisión 67).
+  const color = elegido ? "var(--acento)" : estado === "libre" ? n.color : ESTADOS_CON_COLOR[estado].color;
   const [lx, ly] = iso(box.gx, box.gy, base + alto);
   const libre = estado === "libre";
   const etiqueta = `Box ${box.id}, ${n.nombre}, hasta ${n.personas} personas, S/ ${n.precio}, ${libre ? "libre" : estado === "apartado" ? "alguien está pagando" : "separado"}`;
@@ -93,13 +100,13 @@ function BoxIso({ box, estado, elegido, onElegir }: { box: Box; estado: EstadoBo
       }}
       style={{ transition: "transform 0.3s" }}
     >
-      {elegido && <polygon points={c.techo} fill={color} opacity={0.5} filter="url(#halo)" />}
-      <polygon points={c.izquierda} fill={color} />
+      {elegido && <polygon points={c.techo} style={{ fill: color }} opacity={0.5} filter="url(#halo)" />}
+      <polygon points={c.izquierda} style={{ fill: color }} />
       <polygon points={c.izquierda} fill="#000" opacity={0.45} />
-      <polygon points={c.derecha} fill={color} />
+      <polygon points={c.derecha} style={{ fill: color }} />
       <polygon points={c.derecha} fill="#000" opacity={0.65} />
-      <polygon className="borde" points={c.techo} fill={color} strokeWidth={3} style={{ stroke: elegido ? "var(--acento)" : "none" }} />
-      <text x={lx} y={ly + 6} textAnchor="middle" fontSize={19} fontFamily="var(--font-display-demo)" fill={ocupado ? "#777" : "#000"} aria-hidden>
+      <polygon className="borde" points={c.techo} strokeWidth={3} style={{ fill: color, stroke: elegido ? "#FFFFFF" : undefined }} />
+      <text x={lx} y={ly + 6} textAnchor="middle" fontSize={19} fontFamily="var(--font-display-demo)" style={{ fill: elegido ? "var(--acento-fg)" : ocupado ? "#777" : "#000" }} aria-hidden>
         {box.id}
       </text>
     </g>
@@ -177,14 +184,12 @@ export function Plano({ estados, elegido, zona, onZona, onElegir }: { estados: R
             {n.nombre}, S/{n.precio}
           </li>
         ))}
-        <li className="flex items-center gap-2">
-          <span className="size-3 rounded-[3px]" style={{ background: "#21D4FD" }} aria-hidden />
-          Alguien está pagando
-        </li>
-        <li className="flex items-center gap-2">
-          <span className="size-3 rounded-[3px]" style={{ background: "#2E2E2E" }} aria-hidden />
-          Separado
-        </li>
+        {Object.values(ESTADOS_CON_COLOR).map((e) => (
+          <li key={e.leyenda} className="flex items-center gap-2">
+            <span className="size-3 rounded-[3px]" style={{ background: e.color }} aria-hidden />
+            {e.leyenda}
+          </li>
+        ))}
       </ul>
     </div>
   );

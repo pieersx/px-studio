@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { RotateCcw } from "lucide-react";
 import { useLive } from "@/components/demos/live";
-import { C, KEY, NOCHE_INICIAL, boxes, noches, seed, type Venta } from "../data";
+import { C, KEY, NOCHE_INICIAL, boxes, noches, seed, tiposDeEntrada, type TipoEntrada, type Venta } from "../data";
 
 // La Vista del dueño muestra la noche principal: solo cuenta lo vendido para esa noche.
 const principal = noches.find((n) => n.id === NOCHE_INICIAL)!;
@@ -13,15 +13,15 @@ export function DuenoDiscoteca() {
   const { items: live, clear } = useLive<Venta>(KEY);
   const ventas = [...live.slice().reverse(), ...seed];
   const ingresos = ventas.reduce((a, v) => a + v.total, 0);
-  const entradasLive = (detalle: string) => live.filter((v) => v.tipo === "entrada" && v.detalle === detalle && deLaNoche(v)).reduce((a, v) => a + v.cantidad, 0);
-  const entradas = principal.general.vendidas + entradasLive("General");
-  const entradasVip = principal.vip.vendidas + entradasLive("VIP");
+  const entradasLive = (t: TipoEntrada) => live.filter((v) => v.tipo === "entrada" && v.detalle === tiposDeEntrada[t].nombre && deLaNoche(v)).reduce((a, v) => a + v.cantidad, 0);
+  const entradas = principal.general.vendidas + entradasLive("general");
+  const entradasVip = principal.vip.vendidas + entradasLive("vip");
   const boxTotal = boxes.reduce((a, b) => a + b.total, 0);
   const boxVend = boxes.reduce((a, b) => a + b.vendidos, 0) + live.filter((v) => v.tipo === "box" && deLaNoche(v)).length;
 
   const barras = [
-    { label: "Entradas General", v: entradas, max: principal.general.cupo },
-    { label: "Entradas VIP", v: entradasVip, max: principal.vip.cupo },
+    { label: `Entradas ${tiposDeEntrada.general.nombre}`, v: entradas, max: principal.general.cupo },
+    { label: `Entradas ${tiposDeEntrada.vip.nombre}`, v: entradasVip, max: principal.vip.cupo },
     ...boxes.map((b) => ({ label: `Box ${b.name}`, v: b.vendidos + live.filter((x) => x.detalle === `Box ${b.name}` && deLaNoche(x)).length, max: b.total })),
   ];
 
