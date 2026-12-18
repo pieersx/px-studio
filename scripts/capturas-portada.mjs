@@ -29,7 +29,8 @@ const salida = { movil: [780, 1688], pc: [1280, 800] };
 
 const navegador = await chromium.launch();
 for (const [archivo, equipo, preparar] of tomas[demo]) {
-  const { defaultBrowserType: _, ...opciones } = equipos[equipo];
+  const opciones = { ...equipos[equipo] };
+  delete opciones.defaultBrowserType;
   const pagina = await (await navegador.newContext({ ...opciones, reducedMotion: "reduce" })).newPage();
   await pagina.goto(`${base}/demos/${demo}`);
   await pagina.waitForLoadState("networkidle");
