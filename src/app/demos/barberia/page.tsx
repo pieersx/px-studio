@@ -10,8 +10,10 @@ export const metadata: Metadata = { title: "Demo barbería · Navaja & Co." };
 export default function Page() {
   return (
     <div className={font.variable}>
-      <DemoBar rubro="barbería" />
-      <Barberia />
+      <DemoBar rubro="barbería" slug="barberia" vista="cliente" />
+      <main>
+        <Barberia />
+      </main>
     </div>
   );
 }

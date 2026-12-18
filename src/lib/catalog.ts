@@ -22,8 +22,8 @@ export const demos: Demo[] = [
     rubro: "Brostería · Pollería",
     nombre: "Don Lucho Broaster",
     resumen:
-      "Carta digital con combos, carrito y pedido directo por WhatsApp con dirección y método de pago.",
-    funciones: ["Carta con combos y extras", "Carrito en vivo", "Pedido a WhatsApp", "Zonas de delivery"],
+      "Carta con fotos, carrito, pago con Yape o tarjeta y seguimiento del pedido.",
+    funciones: ["Carta con fotos", "Pago con Yape", "Seguimiento del pedido", "Pedidos en vivo"],
     paquete: "Pro",
     desde: 2500,
     semanas: "3–4 semanas",
@@ -37,7 +37,7 @@ export const demos: Demo[] = [
     nombre: "Navaja & Co.",
     resumen:
       "Reserva en 4 pasos: servicio, barbero, día y hora. El cliente recibe la confirmación y el recordatorio.",
-    funciones: ["Reservas por barbero", "Horarios libres en vivo", "Recordatorio WhatsApp", "Panel del dueño"],
+    funciones: ["Menú de cortes", "Reserva por barbero", "Adelanto con Yape", "Agenda del día"],
     paquete: "Pro",
     desde: 2800,
     semanas: "3–5 semanas",
@@ -48,10 +48,10 @@ export const demos: Demo[] = [
   {
     slug: "discoteca",
     rubro: "Discoteca · Lounge",
-    nombre: "Club Órbita",
+    nombre: "Órbita · Noche Neón",
     resumen:
       "Agenda de eventos, entradas por tipo con cupos y reserva de box sobre el plano del local.",
-    funciones: ["Eventos con cuenta regresiva", "Entradas Free / VIP", "Plano de boxes", "Listas de promotores"],
+    funciones: ["Flyer con cuenta regresiva", "Precio por etapas", "Box para grupos", "Pase con QR"],
     paquete: "Premium",
     desde: 6500,
     semanas: "6–8 semanas",

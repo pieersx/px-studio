@@ -87,3 +87,35 @@ _Avoid_: Update, status, reporte
 **Portal del cliente**:
 La página compartida con cada Cliente donde viven su Cronograma, sus Avances y sus pendientes.
 _Avoid_: Dashboard del cliente, área de cliente
+
+## Vocabulario de las Demos
+
+Palabras que comparten las Demos de los tres Rubros. Cada proyecto de Cliente tendrá además su propio glosario.
+
+**Vista del dueño**:
+La parte de una Demo donde el Cliente ve llegar en vivo los pedidos, reservas o ventas que hace el Usuario final.
+_Avoid_: Admin, backoffice, dashboard
+
+**Flyer**:
+La pieza gráfica de un Evento o promoción, con foto, fecha y precio, pensada para compartirse.
+_Avoid_: Banner, afiche, poster
+
+**Evento**:
+Una noche de la discoteca con fecha, nombre, lineup y Flyer, para la que se venden Entradas y se reservan Boxes.
+_Avoid_: Fiesta, show, fecha
+
+**Cupo**:
+Cuántas Entradas de un tipo quedan disponibles para un Evento.
+_Avoid_: Aforo, stock, capacidad
+
+**Entrada**:
+El derecho de una persona a ingresar a un Evento, de un tipo (Free, General o VIP) y con un precio que sube por etapas.
+_Avoid_: Ticket, pase, boleto
+
+**Box**:
+Un espacio reservable de la discoteca para un grupo, con capacidad y consumo mínimo, que se paga con un adelanto.
+_Avoid_: Beatbox, mesa, reservado, zona
+
+**Corte**:
+Un servicio de la barbería con nombre propio (taper fade, low fade…), foto, precio y duración.
+_Avoid_: Estilo, servicio de corte

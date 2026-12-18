@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* inline: cada Demo define --font-display-demo en su página y la clase lo lee en ese elemento. */
+@theme inline {
+  --font-display: var(--font-display-demo, var(--font-geist)), sans-serif;
+}
+
 /* Identidad PX Studio: papel, tinta y un solo acento. Sin degradados morados. */
 @theme {
   --color-paper: #f3efe6;
@@ -12,7 +17,6 @@
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-display-demo), var(--font-geist), sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }

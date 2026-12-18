@@ -42,3 +42,8 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# Playwright y Lighthouse
+/test-results/
+/playwright-report/
+/.lighthouseci/

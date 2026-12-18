@@ -1,0 +1,30 @@
+# Créditos de imágenes
+
+Fotos usadas en las Demos con licencias que permiten uso comercial. CC BY exige mencionar al autor: esta tabla y el pie de cada Demo lo hacen. Las ilustraciones de la barbería se generaron con Figma AI.
+
+| Archivo | Título | Autor | Licencia | Fuente |
+|---|---|---|---|---|
+| `demos/brosteria/pollo-crocante.webp` | Fried Chicken | delgaudm | by 2.0 | https://www.flickr.com/photos/51176304@N00/25200172 |
+| `demos/brosteria/canasta.webp` | Sweet Chick Bucket: Fried Chicken, Buttermilk Biscuit, Kohlrabi Slaw Slaw | T.Tseng | by 2.0 | https://www.flickr.com/photos/68147320@N02/35638749852 |
+| `demos/brosteria/balde.webp` | Sweet Chick Bucket: Fried Chicken, Buttermilk Biscuit, Kohlrabi Slaw Slaw | T.Tseng | by 2.0 | https://www.flickr.com/photos/68147320@N02/35675911831 |
+| `demos/brosteria/cuarto.webp` | Classic Fried Chicken | TheCulinaryGeek | by 2.0 | https://www.flickr.com/photos/72949902@N00/4808613736 |
+| `demos/brosteria/piezas.webp` | Basic Fried Chicken | Cooking With Lon | by 2.0 | https://www.flickr.com/photos/47123049@N07/6050446406 |
+| `demos/brosteria/alitas.webp` | Crispy Chicken Wings | Pavel Sigarteu | by 2.0 | https://www.flickr.com/photos/66963465@N00/3120867417 |
+| `demos/brosteria/alitas-bbq.webp` | Fried chicken wings | rick | by 2.0 | https://www.flickr.com/photos/35034361412@N01/2441131691 |
+| `demos/brosteria/papas.webp` | Chips / French Fries / Frites / Pommes / Sglodion / Patatas Fritas | Richard Allaway | by 2.0 | https://www.flickr.com/photos/16287002@N00/7433812616 |
+| `demos/brosteria/salchipapa.webp` | French fries are not from France. | Cristy Valencia | by 2.0 | https://www.flickr.com/photos/24522216@N03/7412082724 |
+| `demos/brosteria/sanguche.webp` | Pièce De Résistance. Fried Chicken Sandwich, Sunchoke Hot Sauce, Chamomile Mayo | loustejskal.com | by 2.0 | https://www.flickr.com/photos/63311602@N08/29401208003 |
+| `demos/brosteria/sanguche-2.webp` | Fried chicken sandwich, spicy b&b pickle slaw, rooster aioli | T.Tseng | by 2.0 | https://www.flickr.com/photos/68147320@N02/8432364906 |
+| `demos/brosteria/chicha.webp` | Chicha Morada 2017 | young shanahan from Bogotá, Colombia | by 2.0 | https://commons.wikimedia.org/w/index.php?curid=74246103 |
+| `demos/discoteca/multitud.webp` | File:Pure Nightclub Las Vegas Dance Floor.jpg | www.bluewaikiki.com | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Pure_Nightclub_Las_Vegas_Dance_Floor.jpg |
+| `demos/discoteca/neon.webp` | File:Charlie Nightclub Munich Dance Floor 1.jpg | PFNKIS | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Charlie_Nightclub_Munich_Dance_Floor_1.jpg |
+| `demos/discoteca/pista.webp` | File:Stoney's Rockin' Country Nightclub Las Vegas Dance Floor 1.jpg | Robcowboy | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Stoney%27s_Rockin%27_Country_Nightclub_Las_Vegas_Dance_Floor_1.jpg |
+| `demos/discoteca/pista-2.webp` | File:Stoney's Rockin' Country Nightclub Las Vegas Dance Floor 2.jpg | Robcowboy | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Stoney%27s_Rockin%27_Country_Nightclub_Las_Vegas_Dance_Floor_2.jpg |
+| `demos/discoteca/bola.webp` | File:Lido Nightclub Berlin Dance Floor.jpg | Uploaded | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Lido_Nightclub_Berlin_Dance_Floor.jpg |
+| `demos/discoteca/pantalla.webp` | File:Weekend Nightclub Berlin Dance Floor.jpg | foldscheap | CC0 | https://commons.wikimedia.org/wiki/File:Weekend_Nightclub_Berlin_Dance_Floor.jpg |
+| `demos/discoteca/coctel.webp` | File:Cafe noah's, Cocktail am Abend (10584430763).jpg | Dirk Vorderstraße | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cafe_noah%27s,_Cocktail_am_Abend_(10584430763).jpg |
+| `demos/discoteca/luces.webp` | File:Stoney's Rockin' Country Nightclub Las Vegas Dance Floor 3.jpg | Robert Riley | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Stoney%27s_Rockin%27_Country_Nightclub_Las_Vegas_Dance_Floor_3.jpg |
+| `demos/barberia/sillon.webp` | File:2026-11-22 Barbershop aboard Gil Eannes.jpg | Alexkom000 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:2026-11-22_Barbershop_aboard_Gil_Eannes.jpg |
+| `demos/barberia/barbero.webp` | Ilustración generada para la Demo | Figma AI (gpt-image-2.5-flare) | Generada por PX Studio | — |
+| `demos/barberia/taper-fade.webp` | Ilustración generada para la Demo | Figma AI (gpt-image-2.5-flare) | Generada por PX Studio | — |
+| `demos/barberia/low-fade.webp` | Ilustración generada para la Demo | Figma AI (gpt-image-2.5-flare) | Generada por PX Studio | — |

@@ -1,24 +1,43 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, LayoutDashboard, Smartphone } from "lucide-react";
 import { waLink } from "@/lib/site";
 
-// Franja superior que aparece en todas las demos: deja claro que es una muestra
-// y lleva al cliente a pedir la suya.
-export function DemoBar({ rubro }: { rubro: string }) {
+// Franja superior de todas las Demos: deja claro que es una muestra, alterna entre la vista
+// del Usuario final y la Vista del dueño, y lleva al Prospecto a pedir la suya.
+export function DemoBar({ rubro, slug, vista }: { rubro: string; slug: string; vista: "cliente" | "dueno" }) {
+  const otra = vista === "cliente" ? { href: `/demos/${slug}/dueno`, label: "Vista del dueño", Icon: LayoutDashboard } : { href: `/demos/${slug}`, label: "Vista del cliente", Icon: Smartphone };
   return (
-    <div className="sticky top-0 z-[70] flex h-10 items-center justify-between gap-3 bg-[#141310] px-4 font-sans text-[12px] text-[#f3efe6]">
-      <Link href="/#trabajo" className="flex items-center gap-1.5 opacity-80 hover:opacity-100">
-        <ArrowLeft className="size-3.5" /> PX Studio
+    <div className="sticky top-0 z-[70] flex h-12 items-center justify-between gap-2 bg-[#141310] px-3 font-sans text-[13px] text-[#f3efe6] sm:px-4">
+      <Link href="/#trabajo" aria-label="Volver a PX Studio" className="flex min-h-11 items-center gap-1.5 px-1 opacity-85 hover:opacity-100">
+        <ArrowLeft className="size-4" aria-hidden /> <span className="hidden sm:inline" aria-hidden>PX Studio</span>
       </Link>
-      <span className="hidden opacity-60 sm:block">Demo · {rubro} · datos de ejemplo</span>
+      <Link
+        href={otra.href}
+        target={vista === "cliente" ? "_blank" : undefined}
+        className="flex min-h-9 items-center gap-1.5 rounded-full border border-white/25 px-3 hover:border-white/60"
+      >
+        <otra.Icon className="size-3.5" aria-hidden /> {otra.label}
+      </Link>
       <a
         href={waLink(`Hola Piers, vi la demo de ${rubro} y quiero una para mi negocio.`)}
         target="_blank"
         rel="noreferrer"
-        className="rounded-full bg-[#ff4a1c] px-3 py-1 font-medium text-[#141310]"
+        className="flex min-h-9 items-center rounded-full bg-[#ff4a1c] px-3 font-semibold text-[#141310]"
       >
         Quiero uno así
       </a>
     </div>
+  );
+}
+
+export function DemoCredits({ dark = false }: { dark?: boolean }) {
+  return (
+    <p className={`px-5 py-8 text-center text-[12px] ${dark ? "text-white/60" : "text-black/60"}`}>
+      Demo de PX Studio con datos de ejemplo. Fotos con licencia Creative Commons:{" "}
+      <a className="underline underline-offset-2" href="https://github.com/pieersx/px-studio/blob/main/CREDITOS.md" target="_blank" rel="noreferrer">
+        ver créditos
+      </a>
+      .
+    </p>
   );
 }
