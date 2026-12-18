@@ -48,16 +48,16 @@ export const demos: Demo[] = [
   {
     slug: "discoteca",
     rubro: "Discoteca · Lounge",
-    nombre: "Órbita · Noche Neón",
+    nombre: "Órbita",
     resumen:
-      "Agenda de eventos, entradas por tipo con cupos y reserva de box sobre el plano del local.",
-    funciones: ["Flyer con cuenta regresiva", "Precio por etapas", "Box para grupos", "Pase con QR"],
+      "Cada Evento con su flyer y su link para WhatsApp, Entradas con cupos en vivo y Boxes que se separan con adelanto sobre el Plano.",
+    funciones: ["Flyer de cada Evento", "Compra en 2 toques", "Plano de Boxes", "Pase con QR"],
     paquete: "Premium",
     desde: 6500,
     semanas: "6–8 semanas",
-    bg: "#07070A",
-    fg: "#F2F2F2",
-    accent: "#C6FF3D",
+    bg: "#000000",
+    fg: "#FFFFFF",
+    accent: "#FF2E93",
   },
 ];
 

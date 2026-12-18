@@ -35,10 +35,11 @@ export function Marquee() {
 }
 
 /* ---------- Catálogo de demos: capturas grandes ---------- */
-const capturas: Record<string, [string, string]> = {
-  brosteria: ["brosteria-carta", "Carta con fotos y carrito"],
-  barberia: ["barberia-menu", "Menú de cortes y reserva"],
-  discoteca: ["discoteca-entradas", "Entradas por etapas"],
+// Celular, navegador y leyenda de cada demo. Se generan con pnpm capturas:portada <demo> (decisión 72).
+const capturas: Record<string, { movil: string; pc: string; leyenda: string }> = {
+  brosteria: { movil: "brosteria-carta", pc: "brosteria-dueno", leyenda: "Carta con fotos y carrito + Vista del dueño" },
+  barberia: { movil: "barberia-menu", pc: "barberia-dueno", leyenda: "Menú de cortes y reserva + Vista del dueño" },
+  discoteca: { movil: "discoteca-plano", pc: "discoteca-pc", leyenda: "Plano de Boxes + versión PC" },
 };
 
 export function Work() {
@@ -73,13 +74,13 @@ export function Work() {
 
               <Cerca className="relative min-h-[380px] overflow-hidden md:min-h-[520px]">
                 <div className="absolute top-10 left-8 w-[150%] transition-transform duration-700 ease-out group-hover:-translate-x-3 md:top-14 md:left-10 md:w-[115%]">
-                  <Browser src={`/home/${d.slug}-dueno.webp`} alt="" />
+                  <Browser src={`/home/${capturas[d.slug].pc}.webp`} alt="" />
                 </div>
                 <div className="absolute right-6 -bottom-16 w-[44%] max-w-[240px] rotate-[4deg] transition-transform duration-700 ease-out group-hover:-translate-y-4 group-hover:rotate-[2deg] md:right-12">
-                  <Phone src={`/home/${capturas[d.slug][0]}.webp`} alt="" />
+                  <Phone src={`/home/${capturas[d.slug].movil}.webp`} alt="" />
                 </div>
                 <span className="absolute bottom-6 left-8 z-10 rounded-full bg-black/70 px-3 py-1.5 text-[13px] text-white backdrop-blur md:left-10">
-                  {capturas[d.slug][1]} + Vista del dueño
+                  {capturas[d.slug].leyenda}
                 </span>
               </Cerca>
             </Link>

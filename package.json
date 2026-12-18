@@ -13,7 +13,8 @@
     "lh": "node scripts/lh.mjs",
     "capturas": "node scripts/capturas.mjs",
     "prepare": "git config core.hooksPath .githooks",
-    "og": "node scripts/orbita-og.mjs"
+    "og": "node scripts/orbita-og.mjs",
+    "capturas:portada": "node scripts/capturas-portada.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

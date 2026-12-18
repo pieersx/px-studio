@@ -11,6 +11,10 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 
 - El cambio cumple las decisiones vigentes de [`docs/decisiones.md`](docs/decisiones.md). Cuando una decisión reemplaza a otra, el mismo cambio borra lo que dejó la anterior: datos, estilos y dependencias sin uso.
 
+## Portada de PX Studio
+
+- Si un cambio altera lo que se ve de una demo, el mismo cambio renueva sus capturas de la portada (`pnpm capturas:portada <demo>`, en `public/home/`) y su texto en `src/lib/catalog.ts`. La portada es lo primero que ve un cliente: una captura vieja vende una demo que ya no existe. `next/image` guarda en caché cada imagen optimizada por su nombre: si una captura nueva reemplaza a una ya publicada y la portada sigue mostrando la vieja, publícala con otro nombre.
+
 ## Pruebas
 
 - Cada prueba nueva se ve **en rojo** una vez antes de confiar en ella: contra el código sin corregir o con la falla forzada en una copia temporal. Una prueba que nunca falló puede no estar revisando nada.

@@ -8,7 +8,7 @@ Portafolio, tarjeta digital y catálogo de demos por rubro para vender webs y si
 | `/card` | Tarjeta digital con QR, WhatsApp y "Guardar contacto" (vCard) |
 | `/demos/brosteria` | Carta, carrito, zonas de delivery y pedido a WhatsApp |
 | `/demos/barberia` | Reserva en 4 pasos: servicio, barbero, fecha y hora |
-| `/demos/discoteca` | Eventos con cuenta regresiva, entradas con cupos y plano de boxes |
+| `/demos/discoteca` | Órbita: flyer y link de cada Evento, Entradas con cupos en vivo, Plano de Boxes y Pase con QR |
 
 ## Empezar
 
