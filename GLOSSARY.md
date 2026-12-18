@@ -40,6 +40,14 @@ _Avoid_: Plan, tier, combo
 La única capacidad que hace valer un Paquete Pro para un Rubro: pedidos, reservas o entradas.
 _Avoid_: Módulo, feature
 
+**Demo insignia**:
+La Demo que se diseña primero y con el máximo nivel, para fijar el estándar visual que después se lleva a las demás.
+_Avoid_: Demo principal, demo premium, showcase
+
+**Dirección visual**:
+Una propuesta de tipografía, color, fotos y movimiento que se prueba como prototipo antes de construir una Demo; el Cliente o Piers elige una.
+_Avoid_: Moodboard, tema, estilo
+
 **Caso**:
 Un proyecto real de un Cliente que se muestra en el portafolio, con su permiso.
 _Avoid_: Proyecto destacado, testimonio
@@ -110,11 +118,23 @@ _Avoid_: Aforo, stock, capacidad
 
 **Entrada**:
 El derecho de una persona a ingresar a un Evento, de un tipo (Free, General o VIP) y con un precio que sube por etapas.
-_Avoid_: Ticket, pase, boleto
+_Avoid_: Ticket, boleto
+
+**Pase**:
+El comprobante con QR que recibe el Usuario final al pagar una o varias Entradas o un Box, y que muestra en la puerta.
+_Avoid_: Ticket, voucher, comprobante
+
+**Modo puerta**:
+La pantalla del portero que valida un Pase escaneando su QR o escribiendo su código, y lo marca como usado.
+_Avoid_: Escáner, check-in, control de acceso
 
 **Box**:
 Un espacio reservable de la discoteca para un grupo, con capacidad y consumo mínimo, que se paga con un adelanto.
 _Avoid_: Beatbox, mesa, reservado, zona
+
+**Plano**:
+El mapa del local donde el Usuario final ve la pista, la barra y la cabina, y elige un Box tocándolo.
+_Avoid_: Mapa de mesas, layout, croquis
 
 **Corte**:
 Un servicio de la barbería con nombre propio (taper fade, low fade…), foto, precio y duración.

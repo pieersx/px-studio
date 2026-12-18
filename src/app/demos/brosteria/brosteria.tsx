@@ -8,6 +8,7 @@ import { ArrowRight, Bike, ChefHat, Clock, MapPin, Minus, PackageCheck, Plus, St
 import { PagoSimulado, type Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
+import { Cerca } from "@/components/cerca";
 import { C, KEY, cats, estados, menu, zonas, type Cat, type Pedido } from "./data";
 
 const pen = (n: number) => `S/ ${n.toFixed(2)}`;
@@ -68,7 +69,7 @@ export function Brosteria() {
       {/* HERO con foto a sangre */}
       <section ref={heroRef} className="relative isolate flex min-h-[88svh] flex-col overflow-hidden">
         <motion.div className="absolute inset-0 -z-10" style={{ y: imgY, scale: imgScale }}>
-          <Image src="/demos/brosteria/pollo-crocante.webp" alt="" fill priority sizes="100vw" className="object-cover" />
+          <Image src="/demos/brosteria/pollo-crocante.webp" alt="" fill fetchPriority="high" loading="eager" quality={55} sizes="100vw" className="object-cover" />
         </motion.div>
         <div className="absolute inset-0 -z-10" style={{ background: `linear-gradient(180deg, ${C.ink}cc 0%, ${C.ink}33 40%, ${C.ink}ee 100%)` }} />
 
@@ -125,7 +126,7 @@ export function Brosteria() {
             </button>
           </div>
           <div className="relative min-h-[260px]">
-            <Image src="/demos/brosteria/alitas-bbq.webp" alt="Alitas BBQ glaseadas" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+            <Cerca className="absolute inset-0"><Image src="/demos/brosteria/alitas-bbq.webp" alt="Alitas BBQ glaseadas" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" /></Cerca>
             <div className="absolute inset-y-0 left-0 w-24 md:w-32" style={{ background: `linear-gradient(90deg, ${C.mustard}, transparent)` }} />
             <span className="absolute top-6 right-6 grid size-24 rotate-12 place-items-center rounded-full text-center text-[13px] leading-tight font-extrabold text-white" style={{ background: C.red }}>
               AHORRA
@@ -157,7 +158,7 @@ export function Brosteria() {
               return (
                 <motion.article key={m.id} layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0, transition: { delay: i * 0.06, duration: 0.5, ease } }} exit={{ opacity: 0, scale: 0.96 }} className="group flex flex-col overflow-hidden rounded-[26px] shadow-[0_20px_40px_-28px_rgba(36,18,10,0.5)]" style={{ background: C.paper }}>
                   <div className="relative aspect-[4/3] overflow-hidden">
-                    <Image src={m.img} alt={m.name} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
+                    <Cerca className="absolute inset-0"><Image src={m.img} alt={m.name} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" /></Cerca>
                     {m.tag && <span className="absolute top-3 left-3 rounded-full px-3 py-1 text-[12px] font-extrabold uppercase" style={{ background: m.tag.includes("2x1") ? C.mustard : C.paper, color: C.ink }}>{m.tag}</span>}
                   </div>
                   <div className="flex flex-1 flex-col p-5">

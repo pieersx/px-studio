@@ -3,6 +3,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { demos, paquetes, soles } from "@/lib/catalog";
 import { site, waLink } from "@/lib/site";
+import { Cerca } from "@/components/cerca";
 import { Browser, Phone } from "./phone";
 
 function SectionLabel({ n, children, dark = false }: { n: string; children: React.ReactNode; dark?: boolean }) {
@@ -70,7 +71,7 @@ export function Work() {
                 </div>
               </div>
 
-              <div className="relative min-h-[380px] overflow-hidden md:min-h-[520px]" aria-hidden>
+              <Cerca className="relative min-h-[380px] overflow-hidden md:min-h-[520px]">
                 <div className="absolute top-10 left-8 w-[150%] transition-transform duration-700 ease-out group-hover:-translate-x-3 md:top-14 md:left-10 md:w-[115%]">
                   <Browser src={`/home/${d.slug}-dueno.webp`} alt="" />
                 </div>
@@ -80,7 +81,7 @@ export function Work() {
                 <span className="absolute bottom-6 left-8 z-10 rounded-full bg-black/70 px-3 py-1.5 text-[13px] text-white backdrop-blur md:left-10">
                   {capturas[d.slug][1]} + Vista del dueño
                 </span>
-              </div>
+              </Cerca>
             </Link>
           </Reveal>
         ))}

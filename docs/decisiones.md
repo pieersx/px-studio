@@ -54,3 +54,25 @@
 | 27 | Imágenes | Fotos con licencia libre para uso comercial, descargadas a `public/demos/` con autor y licencia en `CREDITOS.md` |
 | 28 | IA de respaldo | Máximo 3–4 imágenes con Figma AI, solo si no hay alternativa en stock |
 | 29 | Facturación SUNAT | Fuera de las Demos; agregado del Paquete Premium con un proveedor autorizado elegido con el contador del Cliente |
+
+## Ronda 5: Demo insignia (grill-with-docs)
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 30 | Rendimiento | Primero subir Lighthouse móvil a ≥ 90 en todo el sitio; luego 90 en rendimiento y accesibilidad bloquea el CI |
+| 31 | Demo insignia | Discoteca. Lo aprendido se lleva después a brostería y barbería |
+| 32 | Proceso de diseño | 2 Direcciones visuales como prototipos en `/lab` (A "Flyer vivo", B "Editorial nocturno"); se elige una y recién se construye |
+| 33 | Herramientas | Motion, GSAP (ScrollTrigger, SplitText), Lenis, View Transitions, CSS moderno; 3D (React Three Fiber) solo en la Entrada y cargado al final |
+| 34 | Anti-"hecho por IA" | Checklist en `docs/negocio/calidad-visual.md`, revisada en cada pantalla |
+| 35 | Imágenes de la discoteca | Diseño guiado por tipografía, luz y color generados en código, con 2–3 fotos buenas; fotos reales de Kza cuando dé permiso |
+| 36 | Interacciones clave | Plano interactivo de Boxes, Entrada como objeto 3D que se rompe al pagar, compra en 2 toques en hoja inferior |
+| 37 | Vocabulario | Entrada es lo que se vende; Pase es el comprobante con QR que se muestra en la puerta |
+| 38 | Marca de la Demo insignia | Órbita · Noche Neón (Barranco), ficticia |
+| 39 | Plano | 12 Boxes en 3 zonas: Pista (6 Silver), Mezzanine VIP (4 Gold), Terraza (2 Black); zoom por zona en celular; ocupados en vivo |
+| 40 | Vista del dueño | Rediseñada al mismo nivel, más Modo puerta (cámara o código a mano), después del flujo de compra |
+| 41 | Tipografías | Solo gratuitas con licencia comercial (Google Fonts, Fontshare), alojadas con `next/font/local` |
+| 42 | Tema e idioma | Solo modo oscuro y español de Perú |
+| 43 | Sonido | Ninguno |
+| 44 | Aprobación | Rama `demo-insignia` + PR con vista previa de Vercel; producción cambia solo con aprobación de Piers |
+| 45 | Orden | Lighthouse 90 → checklist anti-IA → 2 Direcciones en `/lab` (pausa para elegir) → discoteca completa → Vista del dueño + Modo puerta → pruebas con 90 obligatorio |
+

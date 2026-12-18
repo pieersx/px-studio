@@ -8,6 +8,7 @@ import { ArrowLeft, Check, Clock, Scissors, Star } from "lucide-react";
 import { PagoSimulado, type Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive, useMounted } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
+import { Cerca } from "@/components/cerca";
 import { CorteDiagrama } from "./corte-diagrama";
 import { C, KEY, barberos, cortes, horas, ocupado, seed, type Cita, type Fade } from "./data";
 
@@ -96,7 +97,7 @@ export function Barberia() {
 
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.2 }} className="relative mx-auto w-full max-w-[420px]">
             <div className="relative aspect-[4/5] overflow-hidden rounded-t-full border-[6px]" style={{ borderColor: C.brass }}>
-              <Image src="/demos/barberia/barbero.webp" alt="Kevin, barbero de Navaja & Co., junto a un sillón clásico" fill priority sizes="(min-width: 768px) 420px, 90vw" className="object-cover" />
+              <Image src="/demos/barberia/barbero.webp" alt="Kevin, barbero de Navaja & Co., junto a un sillón clásico" fill fetchPriority="high" loading="eager" sizes="(min-width: 768px) 420px, 90vw" className="object-cover" />
             </div>
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8, duration: 0.6 }} className="absolute -bottom-5 -left-4 rounded-2xl p-4 shadow-2xl sm:-left-10" style={{ background: C.fg, color: C.bg }}>
               <p className="font-display text-[22px] leading-none">Kevin</p>
@@ -143,7 +144,7 @@ export function Barberia() {
           ["/demos/barberia/low-fade.webp", "Barbero haciendo un low fade con máquina", "Low fade en proceso", "aspect-[4/3] md:aspect-auto"],
         ].map(([src, alt, cap, ratio]) => (
           <motion.figure key={src} initial={{ opacity: 0, clipPath: "inset(8% 8% 8% 8% round 28px)" }} whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 28px)" }} viewport={{ once: true }} transition={{ duration: 1, ease }} className={`relative overflow-hidden rounded-[28px] ${ratio}`}>
-            <Image src={src} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            <Cerca className="absolute inset-0"><Image src={src} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" /></Cerca>
             <figcaption className="absolute bottom-4 left-4 rounded-full px-3 py-1.5 text-[13px] font-semibold" style={{ background: C.bg, color: C.fg }}>{cap}</figcaption>
           </motion.figure>
         ))}
@@ -267,7 +268,7 @@ export function Barberia() {
       </section>
 
       <section className="relative h-[46vh] min-h-[300px]">
-        <Image src="/demos/barberia/sillon.webp" alt="Sillón de barbero clásico junto al espejo" fill sizes="100vw" className="object-cover opacity-70" />
+        <Cerca className="absolute inset-0"><Image src="/demos/barberia/sillon.webp" alt="Sillón de barbero clásico junto al espejo" fill sizes="100vw" className="object-cover opacity-70" /></Cerca>
         <div className="absolute inset-0 grid place-items-center" style={{ background: `linear-gradient(180deg, ${C.bg}, transparent 40%, ${C.bg})` }}>
           <p className="px-5 text-center font-display text-[clamp(2rem,5vw,3.6rem)] leading-tight">Av. Brasil 2450 · Mar–Dom<br /><em style={{ color: C.brass }}>10:00 a 20:00</em></p>
         </div>

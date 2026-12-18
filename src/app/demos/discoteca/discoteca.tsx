@@ -9,6 +9,7 @@ import { Check, Flame, MapPin, Minus, Plus, Ticket, Users, X } from "lucide-reac
 import { PagoSimulado, type Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive, useMounted } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
+import { Cerca } from "@/components/cerca";
 import { C, CUPO_GENERAL, KEY, VENDIDAS_GENERAL, boxes, etapas, proximos, type Venta } from "./data";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -95,7 +96,7 @@ export function Discoteca() {
       {/* FLYER héroe sobre foto duotono */}
       <section className="relative isolate flex min-h-[94svh] flex-col overflow-hidden">
         <motion.div className="absolute inset-0 -z-20" initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease }}>
-          <Image src="/demos/discoteca/multitud.webp" alt="" fill priority sizes="100vw" className="object-cover grayscale" />
+          <Image src="/demos/discoteca/multitud.webp" alt="" fill fetchPriority="high" loading="eager" quality={55} sizes="100vw" className="object-cover grayscale" />
         </motion.div>
         <div className="absolute inset-0 -z-10 mix-blend-multiply" style={{ background: `linear-gradient(160deg, ${C.pink}, #3B0CA8 55%, ${C.bg})` }} />
         <div className="absolute inset-0 -z-10" style={{ background: `linear-gradient(180deg, transparent 40%, ${C.bg})` }} />
@@ -170,7 +171,7 @@ export function Discoteca() {
 
       {/* BOX */}
       <section className="relative isolate overflow-hidden py-20">
-        <Image src="/demos/discoteca/coctel.webp" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
+        <Cerca className="absolute inset-0 -z-20"><Image src="/demos/discoteca/coctel.webp" alt="" fill sizes="100vw" className="object-cover opacity-30" /></Cerca>
         <div className="absolute inset-0 -z-10" style={{ background: `linear-gradient(180deg, ${C.bg}, ${C.bg}cc 30%, ${C.bg}cc 70%, ${C.bg})` }} />
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="font-display text-[clamp(2.2rem,6vw,4.4rem)] leading-none uppercase">Box para tu grupo</h2>
@@ -203,7 +204,7 @@ export function Discoteca() {
       <section className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-5 py-16 md:grid-cols-4" aria-label="Fotos de fiestas anteriores">
         {[["pista-2", "Pista llena con luces láser"], ["neon", "Letrero de neón en la barra"], ["pantalla", "DJ frente a la pantalla de luces"], ["luces", "Luces de colores sobre la multitud"]].map(([f, alt], i) => (
           <motion.div key={f} initial={{ opacity: 0, scale: 0.92 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.7, ease }} className="relative aspect-[3/4] overflow-hidden rounded-[22px]">
-            <Image src={`/demos/discoteca/${f}.webp`} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-700 hover:scale-105" />
+            <Cerca className="absolute inset-0"><Image src={`/demos/discoteca/${f}.webp`} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-700 hover:scale-105" /></Cerca>
           </motion.div>
         ))}
       </section>
@@ -214,7 +215,7 @@ export function Discoteca() {
         <div className="-mx-5 mt-6 flex snap-x gap-4 overflow-x-auto px-5 pb-4" tabIndex={0} role="region" aria-label="Próximas fechas, desliza para ver más">
           {proximos.map((e) => (
             <article key={e.id} className="relative aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-[26px] sm:w-[340px]">
-              <Image src={e.img} alt="" fill sizes="340px" className="object-cover" />
+              <Cerca className="absolute inset-0"><Image src={e.img} alt="" fill sizes="340px" className="object-cover" /></Cerca>
               <div className="absolute inset-0 flex flex-col justify-end p-5" style={{ background: `linear-gradient(180deg, transparent 35%, ${C.bg}f2)` }}>
                 <p className="text-[13px] font-bold" style={{ color: C.lime }}>{e.fecha}</p>
                 <h3 className="mt-1 font-display text-[24px] leading-tight uppercase">{e.name}</h3>

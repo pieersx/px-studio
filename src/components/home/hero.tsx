@@ -81,17 +81,17 @@ function HeroPhone({ i, sx, sy, slug, nombre }: { i: number; sx: MotionValue<num
   const pose = poses[i];
   return (
     <motion.div
-      initial={{ opacity: 0, y: 80, rotate: 0 }}
-      animate={{ opacity: 1, y: 0, rotate: pose.rotate }}
+      initial={{ y: 60, rotate: 0 }}
+      animate={{ y: 0, rotate: pose.rotate }}
       transition={{ duration: 1.1, delay: 0.3 + i * 0.12, ease }}
       style={{ x, y, left: pose.left, top: pose.top, zIndex: pose.z }}
       className="absolute w-[38%]"
     >
-      <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 5 + i, repeat: Infinity, ease: "easeInOut" }} whileHover={{ scale: 1.04 }}>
+      <div className="flotar transition-transform duration-500 hover:scale-[1.04]" style={{ animationDuration: `${5 + i}s` }}>
         <Link href={`/demos/${slug}`} aria-label={`Abrir la demo ${nombre}`} className="block rounded-[2.4rem] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-signal">
-          <Phone src={`/home/${slug}-movil.webp`} alt="" priority />
+          <Phone src={`/home/${slug}-movil.webp`} alt="" eager high={i === 1} />
         </Link>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
