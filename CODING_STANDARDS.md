@@ -1,0 +1,25 @@
+# Estándares de código
+
+Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisar (lint, tipos, pruebas) vive en ESLint, `pnpm verificar` y la CI, no aquí: aquí quedan las reglas que piden criterio.
+
+## Vocabulario
+
+- El código, los textos de la interfaz y las pruebas usan los términos de [`GLOSSARY.md`](GLOSSARY.md). Las palabras de cada _Avoid_ no aparecen en nombres de clases, variables ni textos de la demo que toca ese término.
+- Un término nuevo del dominio entra al glosario en el mismo cambio que lo usa.
+
+## Decisiones
+
+- El cambio cumple las decisiones vigentes de [`docs/decisiones.md`](docs/decisiones.md). Cuando una decisión reemplaza a otra, el mismo cambio borra lo que dejó la anterior: datos, estilos y dependencias sin uso.
+
+## Pruebas
+
+- Cada prueba nueva se ve **en rojo** una vez antes de confiar en ella: contra el código sin corregir o con la falla forzada en una copia temporal. Una prueba que nunca falló puede no estar revisando nada.
+- Las pruebas usan los ayudantes de [`e2e/ayudantes.ts`](e2e/ayudantes.ts) para navegar y pagar.
+
+## Rendimiento de la portada
+
+- Lo que se pinta primero (portada, flyer, fondo) no usa filtros ni mezclas en el navegador (`blur`, `backdrop-blur`, `mix-blend-*`, `grayscale`, transformaciones 3D fijas). El efecto se prepara en la imagen de antemano, como en `scripts/orbita-fotos.mjs`. En celulares lentos esos filtros retrasan la primera pintura y bajan Lighthouse de 90.
+
+## Recursos
+
+- Toda foto, fuente o ícono de terceros tiene su fila en [`CREDITOS.md`](CREDITOS.md) con autor, licencia y enlace. Las versiones modificadas se acreditan como derivadas.

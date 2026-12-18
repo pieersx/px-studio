@@ -123,6 +123,7 @@ _Avoid_: Ticket, boleto
 **Pase**:
 El comprobante con QR que recibe el Usuario final al pagar una o varias Entradas o un Box, y que muestra en la puerta.
 _Avoid_: Ticket, voucher, comprobante
+_Nota_: En el proyecto Kza Lounge, "Entrada" nombra al QR mismo; aquí Entrada y Pase son cosas distintas.
 
 **Modo puerta**:
 La pantalla del portero que valida un Pase escaneando su QR o escribiendo su código, y lo marca como usado.
@@ -131,6 +132,10 @@ _Avoid_: Escáner, check-in, control de acceso
 **Box**:
 Un espacio reservable de la discoteca para un grupo, con capacidad y consumo mínimo, que se paga con un adelanto.
 _Avoid_: Beatbox, mesa, reservado, zona
+
+**Adelanto del Box**:
+La parte del precio de un Box que el Usuario final paga por la web para separarlo; el resto lo paga en el local esa noche. No confundir con un Hito de pago, que es un cobro de PX Studio a su Cliente.
+_Avoid_: Garantía, seña, depósito
 
 **Plano**:
 El mapa del local donde el Usuario final ve la pista, la barra y la cabina, y elige un Box tocándolo.

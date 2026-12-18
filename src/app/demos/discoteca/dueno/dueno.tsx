@@ -3,19 +3,26 @@
 import { AnimatePresence, motion } from "motion/react";
 import { RotateCcw } from "lucide-react";
 import { useLive } from "@/components/demos/live";
-import { C, CUPO_GENERAL, KEY, VENDIDAS_GENERAL, boxes, seed, type Venta } from "../data";
+import { C, KEY, NOCHE_INICIAL, boxes, noches, seed, type Venta } from "../data";
+
+// La Vista del dueño muestra la noche principal: solo cuenta lo vendido para esa noche.
+const principal = noches.find((n) => n.id === NOCHE_INICIAL)!;
+const deLaNoche = (v: Venta) => (v.noche ?? NOCHE_INICIAL) === NOCHE_INICIAL;
 
 export function DuenoDiscoteca() {
   const { items: live, clear } = useLive<Venta>(KEY);
   const ventas = [...live.slice().reverse(), ...seed];
   const ingresos = ventas.reduce((a, v) => a + v.total, 0);
-  const entradas = VENDIDAS_GENERAL + live.filter((v) => v.tipo === "entrada").reduce((a, v) => a + v.cantidad, 0);
+  const entradasLive = (detalle: string) => live.filter((v) => v.tipo === "entrada" && v.detalle === detalle && deLaNoche(v)).reduce((a, v) => a + v.cantidad, 0);
+  const entradas = principal.general.vendidas + entradasLive("General");
+  const entradasVip = principal.vip.vendidas + entradasLive("VIP");
   const boxTotal = boxes.reduce((a, b) => a + b.total, 0);
-  const boxVend = boxes.reduce((a, b) => a + b.vendidos, 0) + live.filter((v) => v.tipo === "box").length;
+  const boxVend = boxes.reduce((a, b) => a + b.vendidos, 0) + live.filter((v) => v.tipo === "box" && deLaNoche(v)).length;
 
   const barras = [
-    { label: "Entradas General", v: entradas, max: CUPO_GENERAL },
-    ...boxes.map((b) => ({ label: `Box ${b.name}`, v: b.vendidos + live.filter((x) => x.detalle === `Box ${b.name}`).length, max: b.total })),
+    { label: "Entradas General", v: entradas, max: principal.general.cupo },
+    { label: "Entradas VIP", v: entradasVip, max: principal.vip.cupo },
+    ...boxes.map((b) => ({ label: `Box ${b.name}`, v: b.vendidos + live.filter((x) => x.detalle === `Box ${b.name}` && deLaNoche(x)).length, max: b.total })),
   ];
 
   return (
@@ -32,7 +39,7 @@ export function DuenoDiscoteca() {
         </div>
 
         <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {[["Ingresos", `S/ ${ingresos.toLocaleString("es-PE")}`], ["Entradas vendidas", `${entradas}/${CUPO_GENERAL}`], ["Boxes reservados", `${boxVend}/${boxTotal}`], ["Ventas web hoy", String(live.length)]].map(([k, v]) => (
+          {[["Ingresos", `S/ ${ingresos.toLocaleString("es-PE")}`], ["Entradas vendidas", `${entradas + entradasVip}/${principal.general.cupo + principal.vip.cupo}`], ["Boxes reservados", `${boxVend}/${boxTotal}`], ["Ventas web hoy", String(live.length)]].map(([k, v]) => (
             <div key={k} className="rounded-3xl border p-5" style={{ borderColor: C.line, background: C.card }}>
               <dt className="text-[13px]" style={{ color: C.mute }}>{k}</dt>
               <motion.dd key={v} initial={{ color: C.lime }} animate={{ color: C.fg }} transition={{ duration: 1.2 }} className="mt-1 font-display text-[30px] tabular-nums">{v}</motion.dd>

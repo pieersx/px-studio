@@ -76,3 +76,55 @@
 | 44 | Aprobación | Rama `demo-insignia` + PR con vista previa de Vercel; producción cambia solo con aprobación de Piers |
 | 45 | Orden | Lighthouse 90 → checklist anti-IA → 2 Direcciones en `/lab` (pausa para elegir) → discoteca completa → Vista del dueño + Modo puerta → pruebas con 90 obligatorio |
 
+
+## Ronda 6: competir en UI/UX (grill-with-docs)
+
+Comparación del 18 de diciembre de 2026: la web de Kza Lounge (repo `kza-disco-lounge`) le gana en UX a las 2 Direcciones del `/lab` y a Hï Ibiza, fabric, DICE y Joinnus en lo principal (sacar la Entrada desde la portada). Lo que falta en todos es la emoción visual del flyer y del Plano.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 46 | Base de la Demo insignia | Los flujos probados de Kza: elegir la noche, flyer, cupos en vivo, botón fijo, Plano y compra en 2 pasos. Las Direcciones solo aportan la capa visual |
+| 47 | Marca | Órbita sigue ficticia. Kza entra al portafolio como caso real solo con permiso del dueño (reemplaza en parte la 38: no cambia la marca, cambia la base) |
+| 48 | Dirección visual | Mezcla: A "Flyer vivo" en flyer y portada (tintas desfasadas, letras que reaccionan, talón que se rompe al pagar); B solo en la sección de la noche (foto que se abre al bajar); estructura de Kza en lo demás (cierra la 32) |
+| 49 | Flyers | 4 flyers de Órbita hechos en código, estilo cartel chicha: esta noche y 3 fechas siguientes, con line-up y animación al entrar |
+| 50 | Plano | Dibujo isométrico en SVG (Pista, Mezzanine VIP, Terraza con volumen y luz), zoom por zona y paquete al tocar un Box; sin 3D real |
+| 51 | Vara para competir | Tabla de puntaje en `docs/negocio/calidad-visual.md` contra Kza, Hï Ibiza, fabric, DICE y Joinnus |
+| 52 | Kza | Lo aprendido se lleva a Kza después de terminar Órbita, en una sesión aparte y en su propio repo |
+| 53 | Vocabulario frente a Kza | PX Studio mantiene Entrada (lo que se compra) y Pase (el QR de la puerta), aunque en Kza la Entrada es el QR |
+
+## Ronda 7: cierre antes de construir Órbita
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 54 | Entrada 3D | CSS 3D + Motion; sin React Three Fiber (reemplaza esa parte de la 33 y la 36) |
+| 55 | Orden de Órbita | Portada (flyer vivo, noches, cupos) → compra en 2 toques con talón → Plano isométrico → sección de la noche → Vista del dueño + Modo puerta. Vista previa al terminar compra y Plano |
+| 56 | Line-up | Artistas ficticios con nombres creíbles de Lima (orquesta de salsa o cumbia y DJ) |
+| 57 | `/lab` | Se borra cuando lo bueno ya esté en la discoteca; queda en el historial de Git |
+
+## Ronda 8: responsive real y flyers con foto
+
+Revisión del 18 de diciembre de 2026 en iPhone, Android y 1920×1080: Kza se veía mejor por su flyer con foto, el fondo teñido por el flyer, el diseño ancho en PC y su logo. Órbita tenía letras que se chocaban en el flyer, una columna angosta en escritorio y ninguna marca.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 58 | Flyers | Foto a sangre con licencia libre por noche y tipografía limpia en columna, sin sombra de dos tintas (reemplaza el estilo de la 49) |
+| 59 | Portada | El fondo es el mismo flyer desenfocado y tiñe la página; al cambiar de noche cambia el color de todo |
+| 60 | Logo | Marca propia en SVG: punto con anillo en órbita más "ÓRBITA / Barranco" |
+| 61 | Escritorio | Ancho máximo 1440 px, flyer de ~560 px a la izquierda, Plano ancho con panel lateral del Box; barra fija de compra solo en celular |
+| 62 | Tipografía | Tanker solo en títulos y precios grandes, General Sans en lo demás, escala fija de 5 tamaños |
+| 63 | Pruebas | iPhone 15 (WebKit), Pixel 7 y PC 1920×1080, con una prueba que falla si un texto se sale o se choca |
+| 64 | Recorrido completo | Repaso de todo el flujo en los 3 dispositivos antes de enviar el link |
+
+## Ronda 9: publicar Órbita y el color de cada Evento
+
+Producción seguía con la discoteca vieja porque `main` iba 7 commits atrás de `demo-insignia`.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 65 | Publicar | Se une la PR #1 a `main` al terminar la ronda, tras borrar `/lab`, `gsap` y `lenis` (cumple la 57) |
+| 66 | Alcance | Solo la discoteca hasta que quede perfecta; brostería y barbería se quedan como están |
+| 67 | Color | El color de la foto de cada Evento pinta toda la página: botones, cupos, Box elegido, hojas, Pase y talón; el texto encima se elige negro o blanco por contraste (amplía la 59) |
+| 68 | Momento wow | Al cambiar de Evento, una ola de color sale del flyer y cubre la página una sola vez (~0,7 s); sin ola con movimiento reducido |
+| 69 | Gestos | Deslizar el flyer cambia de Evento en celular; flechas del teclado en PC; los chips de fecha se quedan |
+| 70 | Link por Evento | Cada Evento tiene su ruta (`/demos/discoteca/ano-nuevo`) con vista previa del flyer al compartir por WhatsApp |
+| 71 | Después | Sección de la noche, Vista del dueño + Modo puerta y lo que quedó a medias van a la spec y los tickets |

@@ -1,0 +1,37 @@
+// Lighthouse en celular, 3 corridas, con lo necesario para encontrar la causa de un LCP lento.
+// Uso: pnpm lh [url]   (por defecto http://localhost:3000/demos/discoteca; el servidor debe estar corriendo)
+import { execSync } from "node:child_process";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const url = process.argv[2] ?? "http://localhost:3000/demos/discoteca";
+const dir = mkdtempSync(join(tmpdir(), "lh-"));
+const corridas = [];
+
+for (let i = 1; i <= 3; i++) {
+  const salida = join(dir, `${i}.json`);
+  execSync(`npx --yes lighthouse@12 "${url}" --chrome-flags="--headless=new" --only-categories=performance,accessibility --output=json --output-path="${salida}" --quiet`, { stdio: "inherit" });
+  const j = JSON.parse(readFileSync(salida, "utf8"));
+  const a = j.audits;
+  const m = a.metrics.details.items[0];
+  const lcp = a["largest-contentful-paint-element"]?.details?.items ?? [];
+  corridas.push({
+    rendimiento: Math.round(j.categories.performance.score * 100),
+    accesibilidad: Math.round(j.categories.accessibility.score * 100),
+    lcp: a["largest-contentful-paint"].displayValue,
+    tbt: a["total-blocking-time"].displayValue,
+    fcpObservado: Math.round(m.observedFirstContentfulPaint),
+    elemento: lcp[0]?.items?.[0]?.node?.snippet?.slice(0, 120) ?? "?",
+    fases: (lcp[1]?.items ?? []).map((f) => `${f.phase} ${Math.round(f.timing)}ms`).join(", "),
+  });
+}
+
+console.table(corridas.map((c) => ({ rendimiento: c.rendimiento, accesibilidad: c.accesibilidad, lcp: c.lcp, tbt: c.tbt, fcpObservado: c.fcpObservado })));
+const orden = [...corridas].sort((a, b) => a.rendimiento - b.rendimiento);
+const mediana = orden[1];
+console.log(`\nMediana de rendimiento: ${mediana.rendimiento} (la CI se queda con la mejor de 3 y exige 90)`);
+console.log(`Elemento LCP: ${mediana.elemento}`);
+console.log(`Fases del LCP: ${mediana.fases}`);
+console.log("Si \"Render Delay\" domina con el hilo principal libre, busca filtros o mezclas caras en la portada (ver CODING_STANDARDS.md).");
+console.log(`JSON completos en ${dir}`);
