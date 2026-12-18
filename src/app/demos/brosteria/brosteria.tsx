@@ -118,8 +118,8 @@ export function Brosteria() {
         >
           <div className="relative z-10 p-8 md:p-12">
             <p className="inline-block rounded-full px-3 py-1 text-[12px] font-extrabold tracking-[0.18em] uppercase" style={{ background: C.ink, color: C.mustard }}>Solo martes</p>
-            <p className="mt-5 text-[clamp(4.5rem,14vw,9rem)] leading-[0.8] font-extrabold tracking-[-0.06em]" style={{ color: C.redDeep }}>2x1</p>
-            <p className="mt-3 text-[clamp(1.6rem,4vw,2.6rem)] leading-none font-extrabold tracking-tight">en Alitas BBQ</p>
+            <p className="mt-7 text-[clamp(4.5rem,14vw,9rem)] leading-[0.8] font-extrabold tracking-[-0.06em]" style={{ color: C.redDeep }}>2x1</p>
+            <p className="mt-6 text-[clamp(1.6rem,4vw,2.6rem)] leading-none font-extrabold tracking-tight">en Alitas BBQ</p>
             <p className="mt-4 max-w-xs text-[15px] font-semibold" style={{ color: C.brown }}>Pide 8, te llevas 16. Solo pidiendo por la web, hasta las 23:00.</p>
             <button onClick={() => { setCat("alitas"); document.getElementById("carta")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-[15px] font-bold" style={{ background: C.ink, color: C.cream }}>
               Quiero la promo <ArrowRight className="size-4" aria-hidden />

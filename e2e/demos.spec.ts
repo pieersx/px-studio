@@ -17,8 +17,13 @@ test.beforeEach(async ({ page }) => {
 
 test("brostería: pedido pagado llega a la Vista del dueño y avanza de estado", async ({ page }) => {
   await page.goto("/demos/brosteria");
-  await page.getByRole("button", { name: "Agregar Combo Familiar" }).click();
-  await page.getByRole("button", { name: "Agregar otro Combo Familiar" }).click();
+  // En WebKit el primer toque puede llegar antes de que la página hidrate: se reintenta.
+  const otro = page.getByRole("button", { name: "Agregar otro Combo Familiar" });
+  await expect(async () => {
+    await page.getByRole("button", { name: "Agregar Combo Familiar" }).click({ timeout: 2000 });
+    await expect(otro).toBeVisible({ timeout: 1500 });
+  }).toPass();
+  await otro.click();
   await page.getByRole("button", { name: /Ver mi pedido/ }).click();
 
   const hoja = page.getByRole("dialog", { name: "Tu pedido" });

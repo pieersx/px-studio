@@ -100,3 +100,17 @@ Comparación del 18 de diciembre de 2026: la web de Kza Lounge (repo `kza-disco-
 | 55 | Orden de Órbita | Portada (flyer vivo, noches, cupos) → compra en 2 toques con talón → Plano isométrico → sección de la noche → Vista del dueño + Modo puerta. Vista previa al terminar compra y Plano |
 | 56 | Line-up | Artistas ficticios con nombres creíbles de Lima (orquesta de salsa o cumbia y DJ) |
 | 57 | `/lab` | Se borra cuando lo bueno ya esté en la discoteca; queda en el historial de Git |
+
+## Ronda 8: responsive real y flyers con foto
+
+Revisión del 18 de diciembre de 2026 en iPhone, Android y 1920×1080: Kza se veía mejor por su flyer con foto, el fondo teñido por el flyer, el diseño ancho en PC y su logo. Órbita tenía letras que se chocaban en el flyer, una columna angosta en escritorio y ninguna marca.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 58 | Flyers | Foto a sangre con licencia libre por noche y tipografía limpia en columna, sin sombra de dos tintas (reemplaza el estilo de la 49) |
+| 59 | Portada | El fondo es el mismo flyer desenfocado y tiñe la página; al cambiar de noche cambia el color de todo |
+| 60 | Logo | Marca propia en SVG: punto con anillo en órbita más "ÓRBITA / Barranco" |
+| 61 | Escritorio | Ancho máximo 1440 px, flyer de ~560 px a la izquierda, Plano ancho con panel lateral del Box; barra fija de compra solo en celular |
+| 62 | Tipografía | Tanker solo en títulos y precios grandes, General Sans en lo demás, escala fija de 5 tamaños |
+| 63 | Pruebas | iPhone 15 (WebKit), Pixel 7 y PC 1920×1080, con una prueba que falla si un texto se sale o se choca |
+| 64 | Recorrido completo | Repaso de todo el flujo en los 3 dispositivos antes de enviar el link |

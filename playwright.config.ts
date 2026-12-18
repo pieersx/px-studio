@@ -9,8 +9,10 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   use: { baseURL: process.env.BASE_URL ?? `http://localhost:${port}`, trace: "retain-on-failure" },
   projects: [
-    { name: "movil", use: { ...devices["Pixel 7"] } },
-    { name: "escritorio", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    // Los 3 dispositivos de la decisión 63: Android, iPhone (motor de Safari) y PC 1920×1080.
+    { name: "android", use: { ...devices["Pixel 7"] } },
+    { name: "iphone", use: { ...devices["iPhone 15"] } },
+    { name: "pc", use: { ...devices["Desktop Chrome"], viewport: { width: 1920, height: 1080 } } },
   ],
   webServer: process.env.BASE_URL
     ? undefined

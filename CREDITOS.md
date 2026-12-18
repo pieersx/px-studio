@@ -28,3 +28,5 @@ Fotos usadas en las Demos con licencias que permiten uso comercial. CC BY exige 
 | `demos/barberia/barbero.webp` | Ilustración generada para la Demo | Figma AI (gpt-image-2.5-flare) | Generada por PX Studio | — |
 | `demos/barberia/taper-fade.webp` | Ilustración generada para la Demo | Figma AI (gpt-image-2.5-flare) | Generada por PX Studio | — |
 | `demos/barberia/low-fade.webp` | Ilustración generada para la Demo | Figma AI (gpt-image-2.5-flare) | Generada por PX Studio | — |
+
+**Derivados en Órbita:** `demos/discoteca/flyer-*.webp` y `fondo-*.webp` son recortes en blanco y negro teñidos (y desenfocados en el caso de los fondos) de `luces`, `neon`, `pantalla` y `bola`, generados con `scripts/orbita-fotos.mjs`. Mantienen la licencia y la autoría de la foto original.

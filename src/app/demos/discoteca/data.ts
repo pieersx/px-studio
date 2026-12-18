@@ -22,6 +22,10 @@ export type Tinta = { titulo: string; sombra: string; banda: string; chips: [str
 
 export type Noche = {
   id: string;
+  /** Foto del flyer ya recortada y teñida (scripts/orbita-fotos.mjs). */
+  foto: string;
+  /** La misma foto en miniatura y desenfocada, para el fondo de la portada. */
+  fondo: string;
   chip: string;
   fecha: string;
   hora: string;
@@ -36,6 +40,8 @@ export type Noche = {
 export const noches: Noche[] = [
   {
     id: "salsa",
+    foto: "/demos/discoteca/flyer-salsa.webp",
+    fondo: "/demos/discoteca/fondo-salsa.webp",
     chip: "Vie 18",
     fecha: "Viernes 18 de diciembre",
     hora: "10 p. m.",
@@ -51,6 +57,8 @@ export const noches: Noche[] = [
   },
   {
     id: "neon",
+    foto: "/demos/discoteca/flyer-neon.webp",
+    fondo: "/demos/discoteca/fondo-neon.webp",
     chip: "Sáb 19",
     fecha: "Sábado 19 de diciembre",
     hora: "11 p. m.",
@@ -66,6 +74,8 @@ export const noches: Noche[] = [
   },
   {
     id: "perreo",
+    foto: "/demos/discoteca/flyer-perreo.webp",
+    fondo: "/demos/discoteca/fondo-perreo.webp",
     chip: "Vie 25",
     fecha: "Viernes 25 de diciembre",
     hora: "11 p. m.",
@@ -81,6 +91,8 @@ export const noches: Noche[] = [
   },
   {
     id: "anio",
+    foto: "/demos/discoteca/flyer-anio.webp",
+    fondo: "/demos/discoteca/fondo-anio.webp",
     chip: "Mié 31",
     fecha: "Miércoles 31 de diciembre",
     hora: "10 p. m.",
