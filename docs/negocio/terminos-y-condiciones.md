@@ -2,7 +2,7 @@
 
 > Para Básico y Pro se usa la [hoja de aceptación de 1 página](hoja-de-aceptacion.md).
 
-> ⚠️ **Borrador de trabajo, no asesoría legal.** Antes de usarla con el primer Cliente Premium, que la revise un abogado o un contador en Lima (una hora basta). Se firma con el mismo orden de la Propuesta: la Propuesta aceptada es el **Anexo A** de este contrato.
+> ⚠️ **Borrador de trabajo, no asesoría legal.** Que la revise un abogado o un contador en Lima (una hora basta) antes del primer Cliente Pro, según la decisión 96; el Premium hereda esa revisión. Se firma con el mismo orden de la Propuesta: la Propuesta aceptada es el **Anexo A** de este contrato.
 >
 > Cómo se envía: PDF exportado desde un doc de Claude (o Notion) y aceptado con firma, o con un "Acepto" por escrito desde el WhatsApp o correo del Cliente más el pago del 50%.
 
@@ -68,7 +68,7 @@ Todo lo que no esté en el Anexo A se cotiza aparte, por escrito, antes de hacer
 
 ### 9. Mantenimiento (opcional)
 
-Mensual, con precio y horas del Anexo A. Incluye: hosting y dominio al día, copias de seguridad diarias, aviso de errores, cambios pequeños (2–4 h al mes) y un reporte mensual. Los costos de terceros (Vercel, Supabase, dominio, pasarela de pago) se trasladan sin margen oculto y con el detalle en el reporte. Se cancela con 30 días de aviso.
+Mensual, con precio y horas del Anexo A. Incluye: hosting y dominio al día, copias de seguridad diarias, aviso de errores, cambios pequeños (2–4 h al mes) y un informe mensual. Los costos de terceros (Vercel, Supabase, dominio, pasarela de pago) se trasladan sin margen oculto y con el detalle en el informe. Se cancela con 30 días de aviso.
 
 ### 10. Pagos con terceros y servicios externos
 

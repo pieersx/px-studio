@@ -70,7 +70,7 @@ Búsqueda web del 18-dic-2026. **Las fuentes son sobre todo comerciales** (una a
 | Tienda virtual básica en Lima | S/ 2,250 – 3,500 | [kom.pe](https://kom.pe/cuanto-cuesta-tienda-virtual-lima/) |
 | Restaurante con reservas en línea y carta | S/ 4,000 – 8,000 | [GoDaddy](https://www.godaddy.com/resources/latam/clientes/conoce-cuanto-cuesta-una-pagina-web) |
 
-**Lectura:** tus paquetes Básico (900–1,500), Pro (2,500–4,500) y Premium (6,000+) están dentro del mercado, y **no recomiendo cambiarlos todavía**. Cotizaciones por debajo de S/ 1,000 suelen dejar fuera cosas necesarias (SEO, accesibilidad, backups): no bajes de ese piso. Sube el precio cuando cierres 3–5 clientes sin negociar. No tengo tu meta de clientes del primer mes, así que no propongo un ajuste con esa base.
+**Lectura:** tus paquetes Básico (900–1,500), Pro (2,500–4,500) y Premium (6,000+) están dentro del mercado, y **no recomiendo cambiarlos todavía**. Precios por debajo de S/ 1,000 suelen dejar fuera cosas necesarias (SEO, accesibilidad, backups): no bajes de ese piso. Sube el precio cuando cierres 3–5 clientes sin negociar. No tengo tu meta de clientes del primer mes, así que no propongo un ajuste con esa base.
 
 ## Retención del impuesto (verifica en SUNAT)
 

@@ -41,7 +41,7 @@ Se envía junto a la Propuesta, en una lista corta (el Cliente la completa en No
 
 - **Brostería / restaurante:** ¿delivery propio o con repartidores? ¿Cuántos pedidos al día? ¿Cobras con Yape en caja?
 - **Barbería:** ¿cuántos barberos y qué horarios? ¿Cuánto dura cada corte? ¿Cobras seña por reserva?
-- **Discoteca / eventos:** ¿cuántas noches a la semana? ¿Mesas o boxes con precio fijo? ¿Promotores con comisión? ¿Aforo máximo?
+- **Discoteca / eventos:** ¿cuántas noches a la semana? ¿Boxes con precio fijo? ¿Promotores con comisión? ¿Cupo máximo por noche?
 
 ## 5. Requisitos técnicos mínimos que ofrece el Estudio
 

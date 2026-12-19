@@ -41,7 +41,7 @@ Lo visual es lo que vende. Todo cabe dentro de las reglas de abajo (Lighthouse �
 | Color | Un acento por Cliente, sacado de su producto (brasa y crema, no un rojo cualquiera) | Contraste AA |
 | Gradientes | De material del Rubro: brasa, luz de neón, humo, madera. Se preparan como imagen con `scripts/`, no con `blur` ni mezclas en el navegador | Regla de `CODING_STANDARDS.md` sobre lo que se pinta primero |
 | Animación | Exactamente 3 momentos con sentido (p. ej. el producto vuela al pedido, el pedido se arma, el estado avanza) | Respeta «reducir movimiento» |
-| 3D | Uno por proyecto. CSS 3D con Motion primero; React Three Fiber solo para un producto girable que lo justifique | ~300 KB de JS como tope, carga al final, imagen fija en celulares lentos o con movimiento reducido (decisión 86) |
+| 3D | Uno por proyecto. CSS 3D con Motion primero; React Three Fiber solo para un producto girable que lo justifique | Va después del primer pantallazo, nunca en lo que se pinta primero (`CODING_STANDARDS.md`). ~300 KB de JS como tope, carga al final, imagen fija en celulares lentos o con movimiento reducido (decisión 86) |
 | Foto | La del Cliente, con el fondo quitado, grande y a sangre, como cartel | WebP y `sizes` correctos |
 | Scroll narrativo | Lenis y GSAP solo en la landing de PX Studio, no en la carta de un Cliente | La carta se usa con el pulgar y tiene que ser rápida |
 
@@ -56,7 +56,7 @@ Una Ficha de producto es lo que el Usuario final ve de un producto (ver `GLOSSAR
 - [ ] **Solo datos reales:** nada de estrellas, descuentos ni tiempos inventados. Se usan señales que el Cliente sí puede dar: «El más pedido», «Combo», «Listo en 20 min».
 - [ ] La jerarquía visual separa nombre, precio y botón sin leer: el precio y el botón destacan; el resto, no.
 
-Las 6 primeras las vigila un revisor automático (ticket de la Ficha de producto); la última depende del ojo.
+Las 5 primeras (que suman 6 reglas medibles) las vigila un revisor automático (ticket #19); la última depende del ojo.
 
 ## Tabla de puntaje para competir (Demo insignia)
 

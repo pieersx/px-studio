@@ -14,7 +14,7 @@ const glosario = leer("GLOSSARY.md");
 const seccion = glosario.split(/^## /m).find((s) => s.startsWith("Contrato")) ?? "";
 const vetadas = [...seccion.matchAll(/^_Avoid_:\s*(.+)$/gm)].flatMap((m) => m[1].split(",").map((p) => p.trim().toLowerCase()));
 // Palabras vetadas que también son comunes con otro sentido (un proveedor de hosting, un formulario, datos de contacto): un chequeo por palabra daría falsos positivos.
-const excepciones = new Set(["reporte", "proveedor", "contacto", "formulario"]);
+const excepciones = new Set(["proveedor", "contacto", "formulario"]);
 const escritos = [
   ...readdirSync(resolve(raiz, "docs/negocio/documentos")).filter((f) => /\.(html|json)$/.test(f)).map((f) => `docs/negocio/documentos/${f}`),
   ...["terminos-y-condiciones", "hoja-de-aceptacion", "materiales-del-cliente", "capacitacion-y-entrega"].map((f) => `docs/negocio/${f}.md`),

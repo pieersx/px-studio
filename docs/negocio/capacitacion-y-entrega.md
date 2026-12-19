@@ -27,8 +27,8 @@ Se graba (Loom o similar) y el video queda en la página del Cliente.
 - [ ] Borrador de **aviso de privacidad** para su web (Ley 29733)
 - [ ] Lista de servicios de terceros con su costo y quién los paga
 - [ ] **QR** de la web (y tarjeta NFC si contrató el paquete)
-- [ ] Reporte inicial: velocidad móvil, accesibilidad y SEO básico
-- [ ] Fecha del primer reporte de Mantenimiento
+- [ ] Informe inicial: velocidad móvil, accesibilidad y SEO básico
+- [ ] Fecha del primer informe de Mantenimiento
 
 ## Las primeras 4 semanas después de publicar
 
