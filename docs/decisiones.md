@@ -13,7 +13,7 @@
 
 ## Pendiente de ti
 
-- [ ] Número de WhatsApp, correo con dominio, enlace de Cal.com e Instagram en `src/lib/site.ts`
+- [ ] Número de WhatsApp y correo en `src/lib/site.ts` (hecho); correo con dominio y Cal.com siguen pendientes; Instagram se quitó hasta que exista la cuenta
 - [ ] Comprar dominio (ej. `pxstudio.pe`) y conectarlo en Vercel
 - [ ] Publicar el repo en GitHub y desplegar en Vercel
 - [ ] Pedir permiso al dueño de la discoteca (caso en curso) para nombrarlo en el portafolio
@@ -140,3 +140,51 @@ La portada seguía con capturas fijas de la discoteca anterior a Órbita y con s
 | 74 | Navegador de la tarjeta | La versión PC de Órbita (vuelve la Vista del dueño cuando se rediseñe) |
 | 75 | Textos y color | "Órbita", etiquetas Flyer de cada Evento, Compra en 2 toques, Plano de Boxes y Pase con QR; fucsia `#FF2E93` |
 | 76 | Que no se repita | Regla en CODING_STANDARDS: si cambia lo que se ve de una demo, se renuevan sus capturas de la portada y su texto del catálogo |
+
+## Ronda 11: configurar Claude Code y vender como freelance (grill-with-docs)
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 77 | Permisos de Claude Code | Auto mode con `"$defaults"`: casi sin preguntas, pero frena lo irreversible. Sin deny rules, hooks restrictivos ni sandbox (aplicado el 18-dic-2026 en `~/.claude/settings.json`) |
+| 78 | CLAUDE.md global | Corto (~25 líneas) en `~/.claude/CLAUDE.md`: stack, estándares de diseño y verificación; lo específico de cada Cliente va en su repo |
+| 79 | Plugins | Instalados: chrome-devtools-mcp, responsive-check, vercel (plugin) y security-guidance; typescript-lsp pendiente. Se mantienen frontend-design, playwright, context7, drawio, mattpocock-skills y la extensión de Chrome. Figma sigue como conector sin autenticar. Supabase descartado: no se verificó un plugin oficial. Se rechazan los que se pisan con mattpocock: Superpowers, feature-dev, code-review, claude-code-setup y ralph-loop |
+| 80 | Skills propias | `verify`, `direccion-de-arte`, `seo-local-lima` y `propuesta` en `~/.claude/skills`, hechas a partir de `docs/negocio/` |
+| 81 | Orden | Primero lo mínimo para vender: dominio, correo, Cal.com, corte del celular de Órbita en el hero y permiso de Kza. Después brostería y barbería al nivel de Órbita (reordena la 66) |
+| 82 | Diferenciación | "Tu sistema funcionando en tu celular antes de pagar": una Demo a la medida por Prospecto, hecha en 1–2 horas, enviada por WhatsApp |
+| 83 | SEO | Primero SEO local de Lima (Google Business, JSON-LD, páginas con contenido real por rubro y distrito); blog con Casos cuando haya Clientes |
+
+## Ronda 12: base de datos, infraestructura y la landing (grill-with-docs)
+
+Medición del 18 de diciembre de 2026 en `px-studio.vercel.app`: Lighthouse móvil 95–96, accesibilidad 100, LCP 2,7–2,9 s, ~237 KB de JS (gzip).
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 84 | Alcance | Negocios locales pequeños y medianos de Lima; empresas grandes quedan fuera por ahora |
+| 85 | Landing | Se queda en Next.js, no Astro: es la demo del propio stack, comparte componentes con las Demos y ya saca 96. Astro solo si un Cliente baja de 90 con Next. El CLAUDE.md global se corrigió para coincidir con el ADR 0001 |
+| 86 | 3D | React Three Fiber solo para un momento "wow" de la landing si se justifica, con `dynamic`, tope de ~300 KB de JS y imagen estática en celulares lentos o con movimiento reducido. La Entrada de Órbita sigue en CSS 3D (54). No se instala hasta tener un uso concreto |
+| 87 | Base de datos e infraestructura | Reglas en el ADR 0004: un Supabase por Cliente, migraciones en el repo, RLS en todo, entorno de prueba aparte, backups diarios y monitoreo con alerta |
+| 88 | `#trabajo` | Rediseño con Demo tocable, QR y una cifra por trabajo, después de `direccion-de-arte` y capturas en 3 dispositivos |
+| 89 | LCP | Sin cambios: el 2,8 s de `pnpm lh` es el LCP simulado de Lighthouse; el observado en tu sitio en vivo es 0,9 s y 1,8–2,0 s con CPU 4x y red 4G lenta. Dos experimentos (grano de papel sin filtro SVG, sin animación de entrada) no movieron la métrica y se revirtieron. Pendiente opcional: CSS que bloquea el pintado (~330 ms simulados) y 10 archivos de fuentes en la portada |
+| 90 | Documentos formales | Contrato, requisitos, capacitación y guía de tecnología en `docs/negocio/`; la Propuesta aceptada es el Anexo A del contrato. Un abogado revisa el contrato antes del primer cobro mayor a S/ 3,000 |
+| 91 | Precios | Se mantienen los paquetes: el contraste con el mercado (fuentes comerciales) los confirma. Sube el precio tras 3–5 clientes sin negociar; piso de S/ 1,000 |
+| 92 | MCP y plugins | Solo lo que falta de verdad; no instalar lo que se pisa con lo que ya hay (ver 79) |
+| 93 | Design System | Por Cliente, dentro de `direccion-de-arte`: tokens como variables y entrega como Design System de Claude más PDF; se crea cuando haya un Cliente o la Demo insignia lo pida |
+| 94 | Congelar documentos | Sin documentos nuevos hasta cerrar lo que bloquea la venta: comprar `pxstudio.pe`, correo con dominio y Cal.com (Instagram se quitó y WhatsApp ya está en `src/lib/site.ts`). Las decisiones 95-100 son la excepción: el contrato y la hoja se hicieron porque sin ellos no se puede firmar al primer Cliente (pasos de Piers) |
+| 95 | Contrato | Hoja de aceptación de 1 página (`hoja-de-aceptacion.md`) para Básico y Pro; el contrato largo solo para Premium (ajusta la 90) |
+| 96 | Revisión legal | Una hora de abogado o contador en Lima antes del primer Cliente Pro, enfocada en datos personales y límite de responsabilidad |
+| 97 | Meta del primer mes | 2 Clientes cerrados; con eso se decide si subir precios (ajusta la 91) |
+| 98 | Design System | Artefacto solo para Órbita ahora; después, solo Clientes Pro y Premium (ajusta la 93). `requerimientos-del-cliente` pasó a `materiales-del-cliente` porque el glosario evita "Requerimientos" |
+| 99 | Documentos para Clientes | Los documentos que ve el Cliente son PDF con diseño propio (la identidad de la landing: papel crema, Instrument Serif y Geist, un acento naranja): contrato Premium con anexos y hoja de aceptación de 1 página, hechos con `pnpm documentos`. Primera página con lo esencial en una mirada. Los PDF con datos de Clientes no se suben a Git |
+| 100 | Propuesta en celular | Una página web por Cliente (`/p/<cliente>`) con el resumen en una pantalla y botón "Acepto" por WhatsApp, con el PDF como descarga formal. Se construye después de cerrar el primer Cliente real; antes, prueba el PDF actual enviándolo por WhatsApp a un conocido y mira si lo lee sin zoom (una A4 en 390 px reduce el texto a ~7 px) |
+
+## Ronda 13: reglas de calidad (grill-with-docs)
+
+Las reglas de 90 son un piso: evitan que una Demo sea lenta o inaccesible, pero no la hacen impresionar. Lo que se puede medir lo revisa una prueba; lo que depende del ojo se compara contra la competencia. Medición de la CI del 18 de diciembre de 2026: SEO y buenas prácticas en 100 en las 4 páginas; rendimiento de la portada 91–92.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 101 | Piso de Lighthouse | Rendimiento, accesibilidad, buenas prácticas y SEO ≥ 90 en celular bloquean la CI (SEO y buenas prácticas antes solo avisaban). El piso se queda en 90, no 95: la portada está en 91–92 y la variación normal de Lighthouse tumbaría la CI |
+| 102 | Revisión visual | Ninguna Demo se le enseña a un Prospecto sin su tabla de puntaje llena y sin perder ninguna fila contra la competencia de su rubro. Por ahora solo Órbita (ver 66); cada Demo tiene su tabla cuando le toque |
+| 103 | Reglas medibles | Cada regla medible de `calidad-visual.md` tiene su prueba: textos encimados (ya existe), escala de 5 tamaños (#11), exactamente 3 momentos de animación (#12) y botones de 44 px en celular (ticket nuevo). En la checklist queda lo que depende del ojo |
+| 104 | Checklist | `calidad-visual.md` sigue a las decisiones vigentes: un color de acento por Evento o por Cliente (67) y exactamente 3 momentos de animación por Demo (tabla de puntaje) |
+| 105 | Dónde va | Estas decisiones y la Ronda 13 las une Piers con sus cambios pendientes; Lighthouse, la checklist y los tickets van en una rama y un PR aparte desde `main`, después de unir la #14 |
