@@ -1,12 +1,9 @@
+import { createHash } from "node:crypto";
 import { defineConfig, devices } from "@playwright/test";
 
-// Un puerto por carpeta: dos sesiones en dos worktrees nunca comparten servidor (reuseExistingServer
-// tomaría el de la otra y probaría su código). Mismo checkout, mismo puerto: ahí sí se reutiliza.
-export function puertoDeLaCarpeta(base: number) {
-  let h = 0;
-  for (const c of process.cwd().toLowerCase()) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
-  return base + (h % 800);
-}
+// Puerto según la carpeta (base + 0..99): cada worktree levanta y reutiliza su propio servidor, nunca el de otra
+// copia del repo que esté corriendo pruebas a la vez (retro del #25). PORT lo fija a mano.
+export const puertoDeLaCarpeta = (base: number) => base + (createHash("sha1").update(process.cwd()).digest().readUInt16BE(0) % 100);
 
 const port = Number(process.env.PORT ?? puertoDeLaCarpeta(3100));
 
@@ -15,7 +12,9 @@ export default defineConfig({
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
-  use: { baseURL: process.env.BASE_URL ?? `http://localhost:${port}`, trace: "retain-on-failure" },
+  // actionTimeout: un toque que no llega falla solo y con su registro («… intercepts pointer events»), no como un
+  // «Test timeout» mudo que obliga a abrir la traza (retro del #25).
+  use: { baseURL: process.env.BASE_URL ?? `http://localhost:${port}`, trace: "retain-on-failure", actionTimeout: 10_000 },
   projects: [
     // Los 3 dispositivos de la decisión 63: Android, iPhone (motor de Safari) y PC 1920×1080.
     { name: "android", use: { ...devices["Pixel 7"] } },

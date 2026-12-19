@@ -28,7 +28,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
 .env*
@@ -48,7 +47,7 @@ next-env.d.ts
 /playwright-report/
 /.lighthouseci/
 
-# Capturas locales de pnpm capturas
+# Capturas locales de bun run capturas
 /capturas
 
 # PDFs de Clientes (llevan datos personales): no se suben
