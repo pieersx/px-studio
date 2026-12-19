@@ -1,6 +1,6 @@
 # Estándares de código
 
-Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisar (lint, tipos, pruebas) vive en ESLint, `pnpm verificar` y la CI, no aquí: aquí quedan las reglas que piden criterio.
+Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisar (lint, tipos, pruebas) vive en `bun lint` (con la config de ESLint), `bun run verificar` y la CI, no aquí: aquí quedan las reglas que piden criterio.
 
 ## Vocabulario
 
@@ -11,9 +11,13 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 
 - El cambio cumple las decisiones vigentes de [`docs/decisiones.md`](docs/decisiones.md). Cuando una decisión reemplaza a otra, el mismo cambio borra lo que dejó la anterior: datos, estilos y dependencias sin uso.
 
+## Commits
+
+- Un cambio que solo da formato (`bun fmt` sobre archivos que no se tocan por otra razón) va en su propio commit y su hash entra en [`.git-blame-ignore-revs`](.git-blame-ignore-revs). Mezclado con un cambio real, el formato esconde el cambio en el diff y en `git blame`.
+
 ## Portada de PX Studio
 
-- Si un cambio altera lo que se ve de una demo, el mismo cambio renueva sus capturas de la portada (`pnpm capturas:portada <demo>`, en `public/home/`) y su texto en `src/lib/catalog.ts`. La portada es lo primero que ve un cliente: una captura vieja vende una demo que ya no existe. `next/image` guarda en caché cada imagen optimizada por su nombre: si una captura nueva reemplaza a una ya publicada y la portada sigue mostrando la vieja, publícala con otro nombre.
+- Si un cambio altera lo que se ve de una demo, el mismo cambio renueva sus capturas de la portada (`bun run capturas:portada <demo>`, en `public/home/`) y su texto en `src/lib/catalog.ts`. La portada es lo primero que ve un cliente: una captura vieja vende una demo que ya no existe. `next/image` guarda en caché cada imagen optimizada por su nombre: si una captura nueva reemplaza a una ya publicada y la portada sigue mostrando la vieja, publícala con otro nombre.
 
 ## Pruebas
 
@@ -31,7 +35,7 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 
 ## Rendimiento de la portada
 
-- Lighthouse da un LCP **simulado** (red lenta calculada) y uno **observado**; lo que ve una persona se parece al observado. Antes de perseguir un LCP alto, mira el observado en el JSON de `pnpm lh` y no cambies código por la simulación sola.
+- Lighthouse da un LCP **simulado** (red lenta calculada) y uno **observado**; lo que ve una persona se parece al observado. Antes de perseguir un LCP alto, mira el observado en el JSON de `bun run lh` y no cambies código por la simulación sola.
 - Lo que se pinta primero (portada, flyer, fondo) no usa filtros ni mezclas en el navegador (`blur`, `backdrop-blur`, `mix-blend-*`, `grayscale`, transformaciones 3D fijas). El efecto se prepara en la imagen de antemano, como en `scripts/orbita-fotos.mjs`. En celulares lentos esos filtros retrasan la primera pintura y bajan Lighthouse de 90.
 
 ## Recursos

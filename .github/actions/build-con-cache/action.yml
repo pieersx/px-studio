@@ -1,0 +1,12 @@
+name: Build con caché
+description: Compila el sitio (bun run build) con la caché de Turbopack entre corridas, que solo recompila lo que cambió.
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v6
+      with:
+        path: .next/cache
+        key: next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ hashFiles('src/**', 'public/**', 'next.config.ts') }}
+        restore-keys: next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-
+    - run: bun run build
+      shell: bash

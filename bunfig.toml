@@ -1,0 +1,15 @@
+# Configuración de Bun: paquetes, lint, formato y tipos. Ver docs/adr/0006-herramientas-bun.md.
+
+[install]
+# Como pnpm: cada paquete ve solo sus dependencias declaradas.
+linker = "isolated"
+# Enlaces duros desde la caché global: en Windows la copia por defecto tarda unas 4 veces más (≈40 s contra ≈12 s).
+backend = "hardlink"
+
+[fmt]
+# El código del estudio usa líneas largas; a 80 columnas el formateador partiría cientos de líneas.
+printWidth = 140
+
+[test]
+# Solo las pruebas unitarias (*.test.ts) bajo src/. Las de e2e/ son de Playwright y corren con `bun run test:e2e`.
+root = "src"

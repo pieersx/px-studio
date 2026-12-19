@@ -1,5 +1,5 @@
 // Lighthouse en celular, 3 corridas, con lo necesario para encontrar la causa de un LCP lento.
-// Uso: pnpm lh [url]   (por defecto http://localhost:3000/demos/discoteca; el servidor debe estar corriendo)
+// Uso: bun run lh [url]   (por defecto http://localhost:3000/demos/discoteca; el servidor debe estar corriendo)
 import { execSync } from "node:child_process";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -11,7 +11,9 @@ const url = process.argv[2] ?? "http://localhost:3000/demos/discoteca";
 try {
   await fetch(url);
 } catch {
-  console.error(`No hay servidor en ${url}. Mide el build, no next dev: pnpm build && pnpm start (en otra terminal) y vuelve a correr pnpm lh.`);
+  console.error(
+    `No hay servidor en ${url}. Mide el build, no next dev: bun run build && bun run start (en otra terminal) y vuelve a correr bun run lh.`,
+  );
   process.exit(1);
 }
 const dir = mkdtempSync(join(tmpdir(), "lh-"));
@@ -19,11 +21,22 @@ const corridas = [];
 
 for (let i = 1; i <= 3; i++) {
   const salida = join(dir, `${i}.json`);
-  execSync(`npx --yes lighthouse@12 "${url}" --chrome-flags="--headless=new" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="${salida}" --quiet`, { stdio: "inherit" });
+  execSync(
+    `bunx --bun lighthouse@13 "${url}" --chrome-flags="--headless=new" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="${salida}" --quiet`,
+    { stdio: "inherit" },
+  );
   const j = JSON.parse(readFileSync(salida, "utf8"));
   const a = j.audits;
   const m = a.metrics.details.items[0];
-  const lcp = a["largest-contentful-paint-element"]?.details?.items ?? [];
+  // Lighthouse 13: el elemento y las fases del LCP viven en la insight lcp-breakdown (una tabla de fases y el nodo).
+  const desglose = a["lcp-breakdown-insight"]?.details?.items ?? [];
+  const tablaDeFases = desglose.find((i) => i.type === "table")?.items ?? [];
+  const nodo = desglose.find((i) => i.type === "node");
+  // Si Lighthouse vuelve a mover estos datos (pasó de la 12 a la 13), mejor fallar que mostrar un LCP vacío.
+  if (!nodo || tablaDeFases.length === 0) {
+    console.error(`No se encontró el elemento ni las fases del LCP en ${salida}: ¿cambió el formato de Lighthouse? Ajusta lh.mjs.`);
+    process.exit(1);
+  }
   corridas.push({
     rendimiento: Math.round(j.categories.performance.score * 100),
     accesibilidad: Math.round(j.categories.accessibility.score * 100),
@@ -32,16 +45,28 @@ for (let i = 1; i <= 3; i++) {
     lcp: a["largest-contentful-paint"].displayValue,
     tbt: a["total-blocking-time"].displayValue,
     fcpObservado: Math.round(m.observedFirstContentfulPaint),
-    elemento: lcp[0]?.items?.[0]?.node?.snippet?.slice(0, 120) ?? "?",
-    fases: (lcp[1]?.items ?? []).map((f) => `${f.phase} ${Math.round(f.timing)}ms`).join(", "),
+    elemento: nodo.snippet?.slice(0, 120) ?? "?",
+    fases: tablaDeFases.map((f) => `${f.label} ${Math.round(f.duration)}ms`).join(", "),
   });
 }
 
-console.table(corridas.map((c) => ({ rendimiento: c.rendimiento, accesibilidad: c.accesibilidad, buenasPracticas: c.buenasPracticas, seo: c.seo, lcp: c.lcp, tbt: c.tbt, fcpObservado: c.fcpObservado })));
+console.table(
+  corridas.map((c) => ({
+    rendimiento: c.rendimiento,
+    accesibilidad: c.accesibilidad,
+    buenasPracticas: c.buenasPracticas,
+    seo: c.seo,
+    lcp: c.lcp,
+    tbt: c.tbt,
+    fcpObservado: c.fcpObservado,
+  })),
+);
 const orden = [...corridas].sort((a, b) => a.rendimiento - b.rendimiento);
 const mediana = orden[1];
 console.log(`\nMediana de rendimiento: ${mediana.rendimiento} (la CI se queda con la mejor de 3 y exige 90)`);
 console.log(`Elemento LCP: ${mediana.elemento}`);
 console.log(`Fases del LCP: ${mediana.fases}`);
-console.log("Si \"Render Delay\" domina con el hilo principal libre, busca filtros o mezclas caras en la portada (ver CODING_STANDARDS.md).");
+console.log(
+  'Si "Element render delay" domina con el hilo principal libre, busca filtros o mezclas caras en la portada (ver CODING_STANDARDS.md).',
+);
 console.log(`JSON completos en ${dir}`);

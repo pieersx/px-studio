@@ -3,7 +3,11 @@ import { expect, type Page } from "@playwright/test";
 // Abre una ruta como la vería alguien con movimiento reducido y espera a que la página termine de cargar.
 // En WebKit, un toque antes de que la página hidrate se pierde: por eso nadie navega con page.goto directo.
 // conMovimiento: para las pruebas que miden una animación (como los números que corren).
-export async function irA(page: Page, ruta: string, { reposo = 0, conMovimiento = false }: { reposo?: number; conMovimiento?: boolean } = {}) {
+export async function irA(
+  page: Page,
+  ruta: string,
+  { reposo = 0, conMovimiento = false }: { reposo?: number; conMovimiento?: boolean } = {},
+) {
   await page.emulateMedia({ reducedMotion: conMovimiento ? "no-preference" : "reduce" });
   await sinToquesAlOverlayDeNext(page);
   await page.goto(ruta);
@@ -11,7 +15,7 @@ export async function irA(page: Page, ruta: string, { reposo = 0, conMovimiento 
   if (reposo) await page.waitForTimeout(reposo);
 }
 
-// Solo con `next dev` (pnpm e2e:dev): la insignia de DevTools crece cuando llega una Insight, en segundo plano y a
+// Solo con `next dev` (bun run e2e:dev): la insignia de DevTools crece cuando llega una Insight, en segundo plano y a
 // veces después del primer toque, y en celular tapa el botón fijo de abajo (#25). Sigue visible en las capturas, pero
 // ya no recibe toques. Va como script de inicio porque `next dev` a veces recarga la página sola tras el primer
 // `goto`. Contra el build no hay `nextjs-portal` y no cambia nada.

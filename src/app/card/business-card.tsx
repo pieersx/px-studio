@@ -39,9 +39,7 @@ export function BusinessCard({ qrSvg }: { qrSvg: string }) {
         {/* Frente */}
         <section className="absolute inset-0 flex flex-col rounded-[28px] bg-ink p-7 text-paper shadow-[0_40px_80px_-30px_rgba(20,19,16,0.6)] [backface-visibility:hidden]">
           <div className="flex items-center justify-between">
-            <span className="grid size-10 place-items-center rounded-full bg-paper font-mono text-[12px] font-semibold text-ink">
-              PX
-            </span>
+            <span className="grid size-10 place-items-center rounded-full bg-paper font-mono text-[12px] font-semibold text-ink">PX</span>
             <button
               onClick={() => setFlipped(true)}
               className="flex items-center gap-1.5 rounded-full border border-paper/20 px-3 py-1.5 text-[12px] text-paper/80 hover:border-paper/60"

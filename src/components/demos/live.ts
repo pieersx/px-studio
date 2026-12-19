@@ -47,7 +47,11 @@ export function useLive<T extends { id: string }>(key: string) {
 
   const add = useCallback((item: T) => write(key, [...read<T>(key), item]), [key]);
   const update = useCallback(
-    (id: string, patch: Partial<T>) => write(key, read<T>(key).map((x) => (x.id === id ? { ...x, ...patch } : x))),
+    (id: string, patch: Partial<T>) =>
+      write(
+        key,
+        read<T>(key).map((x) => (x.id === id ? { ...x, ...patch } : x)),
+      ),
     [key],
   );
   const clear = useCallback(() => write<T>(key, []), [key]);
@@ -57,6 +61,11 @@ export function useLive<T extends { id: string }>(key: string) {
 
 const subscribeNoop = () => () => {};
 /** true solo en el navegador, después de hidratar (sin setState en efectos). */
-export const useMounted = () => useSyncExternalStore(subscribeNoop, () => true, () => false);
+export const useMounted = () =>
+  useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
 export const shortId = () => Math.random().toString(36).slice(2, 7).toUpperCase();

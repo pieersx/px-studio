@@ -1,7 +1,19 @@
 // Las cuentas de un Evento viven aquí y solo aquí: la portada (Cupos y Plano), el Pase
 // y la Vista del dueño leen el mismo resumen, hecho a partir de las ventas.
 
-import { NOCHE_INICIAL, TIPOS_DE_ENTRADA, niveles, nombres, plano, tiposDeEntrada, ventasEjemplo, type Nivel, type Noche, type TipoEntrada, type Venta } from "./data";
+import {
+  NOCHE_INICIAL,
+  TIPOS_DE_ENTRADA,
+  niveles,
+  nombres,
+  plano,
+  tiposDeEntrada,
+  ventasEjemplo,
+  type Nivel,
+  type Noche,
+  type TipoEntrada,
+  type Venta,
+} from "./data";
 
 /** El código del Pase: el mismo para el QR y para el texto impreso, así en la puerta se puede escanear o escribir a mano. */
 export const codigoPase = (venta: Venta) => `ORB-${venta.id}`;
@@ -41,7 +53,10 @@ export function ventaSimulada(noche: Noche, enVivo: Venta[], ahora = new Date(),
 
   const elegida = opciones[Math.floor(azar() * opciones.length)];
   const comun = {
-    id: Math.floor(azar() * 36 ** 5).toString(36).toUpperCase().padStart(5, "0"),
+    id: Math.floor(azar() * 36 ** 5)
+      .toString(36)
+      .toUpperCase()
+      .padStart(5, "0"),
     hora: horaDeVenta(ahora),
     metodo: azar() < 0.65 ? "Yape" : "Tarjeta",
     cliente: nombres[Math.floor(azar() * nombres.length)],

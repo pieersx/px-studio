@@ -1,5 +1,5 @@
 // Capturas de una demo para la portada de PX Studio (public/home), sacadas de la demo real (decisión 72).
-// Uso: con el servidor corriendo, pnpm capturas:portada <demo> [base]   (por defecto discoteca en http://localhost:3000)
+// Uso: con el servidor corriendo, bun run capturas:portada <demo> [base]   (por defecto discoteca en http://localhost:3000)
 // Celular 390×844 a 2x (780×1688) y navegador 1280×800, en webp. La barra de la demo se oculta: la portada pone su propio marco.
 import { chromium, devices } from "@playwright/test";
 import sharp from "sharp";
@@ -11,11 +11,15 @@ const base = process.argv[3] ?? "http://localhost:3000";
 const tomas = {
   discoteca: [
     ["discoteca-inicio", "movil", async () => {}],
-    ["discoteca-plano", "movil", async (p) => {
-      await p.getByRole("button", { name: "Pista", exact: true }).click();
-      // El Plano queda al centro de la pantalla, con el título del bloque arriba.
-      await p.locator("#boxes").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 170));
-    }],
+    [
+      "discoteca-plano",
+      "movil",
+      async (p) => {
+        await p.getByRole("button", { name: "Pista", exact: true }).click();
+        // El Plano queda al centro de la pantalla, con el título del bloque arriba.
+        await p.locator("#boxes").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 170));
+      },
+    ],
     ["discoteca-pc", "pc", async () => {}],
   ],
 };
@@ -38,7 +42,10 @@ for (const [archivo, equipo, preparar] of tomas[demo]) {
   await preparar(pagina);
   await pagina.waitForTimeout(900);
   const [w, h] = salida[equipo];
-  await sharp(await pagina.screenshot()).resize(w, h, { fit: "cover", position: "top" }).webp({ quality: 80 }).toFile(`public/home/${archivo}.webp`);
+  await sharp(await pagina.screenshot())
+    .resize(w, h, { fit: "cover", position: "top" })
+    .webp({ quality: 80 })
+    .toFile(`public/home/${archivo}.webp`);
   await pagina.close();
   console.log(`public/home/${archivo}.webp`);
 }

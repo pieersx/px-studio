@@ -13,16 +13,16 @@ Portafolio, tarjeta digital y catálogo de demos por rubro para vender webs y si
 ## Empezar
 
 ```bash
-pnpm install
-pnpm dev        # http://localhost:3000
-pnpm build      # compila para producción
+bun install
+bun run dev        # http://localhost:3000
+bun run build      # compila para producción
 ```
 
 **Antes de publicar:** completa tus datos (WhatsApp, correo, dominio, Cal.com) en `src/lib/site.ts`. Precios y demos en `src/lib/catalog.ts`.
 
 ## Stack
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion · Lucide · qrcode. Despliegue en Vercel.
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion · Lucide · qrcode. Despliegue en Vercel. Herramientas: todo con Bun 1.5 (paquetes, runtime, lint, tipos, formato y `bun test`; ADR 0006) y Playwright para las e2e.
 
 ## Documentos del negocio
 

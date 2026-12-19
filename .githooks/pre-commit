@@ -1,6 +1,6 @@
 #!/bin/sh
-# Revisión rápida antes de cada commit: lint y tipos (unos segundos). Lo completo lo corre la CI.
-# Se activa solo con `pnpm install` (script prepare). Para saltarlo en una urgencia: git commit --no-verify.
+# Revisión rápida antes de cada commit: formato, lint y tipos (unos segundos). Lo completo lo corre la CI.
+# Se activa solo con `bun install` (script prepare). Para saltarlo en una urgencia: git commit --no-verify.
 
 # main cambia solo por el merge de una PR (decisión 44): cada cambio va en su propia rama.
 if [ "$(git branch --show-current)" = "main" ]; then
@@ -8,4 +8,4 @@ if [ "$(git branch --show-current)" = "main" ]; then
   exit 1
 fi
 
-pnpm lint && pnpm typecheck
+bun fmt --check && bun run lint && bun run typecheck

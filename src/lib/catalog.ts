@@ -21,8 +21,7 @@ export const demos: Demo[] = [
     slug: "brosteria",
     rubro: "Brostería · Pollería",
     nombre: "Don Lucho Broaster",
-    resumen:
-      "Carta con fotos, carrito, pago con Yape o tarjeta y seguimiento del pedido.",
+    resumen: "Carta con fotos, carrito, pago con Yape o tarjeta y seguimiento del pedido.",
     funciones: ["Carta con fotos", "Pago con Yape", "Seguimiento del pedido", "Pedidos en vivo"],
     paquete: "Pro",
     desde: 2500,
@@ -35,8 +34,7 @@ export const demos: Demo[] = [
     slug: "barberia",
     rubro: "Barbería · Salón",
     nombre: "Navaja & Co.",
-    resumen:
-      "Reserva en 4 pasos: servicio, barbero, día y hora. El cliente recibe la confirmación y el recordatorio.",
+    resumen: "Reserva en 4 pasos: servicio, barbero, día y hora. El cliente recibe la confirmación y el recordatorio.",
     funciones: ["Menú de cortes", "Reserva por barbero", "Adelanto con Yape", "Agenda del día"],
     paquete: "Pro",
     desde: 2800,

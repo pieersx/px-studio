@@ -17,7 +17,14 @@ export function metadataDe(n: Noche): Metadata {
   return {
     title: titulo,
     description: descripcion,
-    openGraph: { title: titulo, description: descripcion, url: `/demos/discoteca/${n.slug}`, type: "website", locale: "es_PE", images: [imagen] },
+    openGraph: {
+      title: titulo,
+      description: descripcion,
+      url: `/demos/discoteca/${n.slug}`,
+      type: "website",
+      locale: "es_PE",
+      images: [imagen],
+    },
     twitter: { card: "summary_large_image", title: titulo, description: descripcion, images: [imagen.url] },
   };
 }
@@ -32,4 +39,3 @@ export function PaginaDiscoteca({ noche }: { noche: Noche }) {
     </div>
   );
 }
-

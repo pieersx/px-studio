@@ -5,33 +5,81 @@ on:
     branches: [main]
   pull_request:
 
+# Un push nuevo a la misma PR cancela la corrida anterior.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
 jobs:
-  pruebas:
+  # Lo rápido (segundos) en su propio trabajo: falla antes que el build y las e2e.
+  revisar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/preparar-bun
+      - run: bun fmt --check
+      - run: bun test
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun run comprobar:docs
+
+  # Las e2e corren un trabajo por dispositivo, en paralelo, y Lighthouse en el suyo: el build con caché tarda
+  # segundos, así que cada trabajo compila el suyo en vez de pasarse el resultado.
+  e2e:
+    name: e2e (${{ matrix.proyecto }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        proyecto: [android, iphone, pc]
+    env:
+      # iPhone usa el motor de Safari; Android y PC, Chromium.
+      NAVEGADOR: ${{ matrix.proyecto == 'iphone' && 'webkit' || 'chromium' }}
+    steps:
+      - uses: actions/checkout@v7
+      # Sin setup-node: Next, Playwright y Lighthouse corren sobre Bun, igual que en Vercel (ADR 0006).
+      - uses: ./.github/actions/preparar-bun
+      - uses: ./.github/actions/build-con-cache
+      # Los navegadores de Playwright cambian solo con su versión: se guardan en caché por versión y navegador.
+      - id: playwright
+        run: echo "version=$(bunx --bun playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - id: navegadores
+        uses: actions/cache@v6
         with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm comprobar:docs
-      - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium webkit
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.NAVEGADOR }}-${{ steps.playwright.outputs.version }}
+      - if: steps.navegadores.outputs.cache-hit != 'true'
+        run: bunx --bun playwright install --with-deps ${{ env.NAVEGADOR }}
+      - if: steps.navegadores.outputs.cache-hit == 'true'
+        run: bunx --bun playwright install-deps ${{ env.NAVEGADOR }}
       - name: E2E y accesibilidad (Playwright + axe)
-        run: pnpm exec playwright test
-      - uses: actions/upload-artifact@v4
+        run: bun run test:e2e --project=${{ matrix.proyecto }}
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.proyecto }}
           path: test-results
           retention-days: 7
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/preparar-bun
+      - uses: ./.github/actions/build-con-cache
+      # El CLI de Lighthouse CI sobre Bun (la action de treosh trae su propio Node). Lee lighthouserc.json y usa el
+      # Chrome que ya trae el runner.
       - name: "Lighthouse (móvil: rendimiento, accesibilidad, buenas prácticas y SEO ≥ 90 obligatorios)"
-        uses: treosh/lighthouse-ci-action@v12
+        run: bunx --bun @lhci/cli@0.18.0 autorun
+      - uses: actions/upload-artifact@v7
+        if: always()
         with:
-          configPath: ./lighthouserc.json
-          uploadArtifacts: true
+          name: lighthouse
+          path: .lighthouseci
+          retention-days: 7

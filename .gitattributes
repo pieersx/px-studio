@@ -1,2 +1,3 @@
-# Los hooks corren con sh: siempre con finales de línea LF, aunque core.autocrlf esté activo.
-.githooks/* text eol=lf
+# Finales de línea LF en todo el repo, también en Windows con core.autocrlf: bun fmt escribe LF y su --check
+# fallaría con archivos CRLF. Los hooks corren con sh y necesitan LF de todos modos.
+* text=auto eol=lf

@@ -25,7 +25,12 @@ export function Hero() {
       }}
     >
       <div>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="mb-8 flex items-center gap-2 font-mono text-[12px] tracking-wide text-ink-2 uppercase">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          className="mb-8 flex items-center gap-2 font-mono text-[12px] tracking-wide text-ink-2 uppercase"
+        >
           <span className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-60" />
             <span className="relative inline-flex size-2 rounded-full bg-signal" />
@@ -36,23 +41,46 @@ export function Hero() {
         <h1 className="font-serif text-[clamp(3rem,8.2vw,7.4rem)] leading-[0.92] tracking-[-0.02em]">
           {["Webs que venden", "mientras tú", "atiendes."].map((line, i) => (
             <span key={line} className="block overflow-hidden pb-1">
-              <motion.span className={`block ${i === 1 ? "text-ink-2 italic" : ""}`} initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.1 + i * 0.09, ease }}>
+              <motion.span
+                className={`block ${i === 1 ? "text-ink-2 italic" : ""}`}
+                initial={{ y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.9, delay: 0.1 + i * 0.09, ease }}
+              >
                 {line}
               </motion.span>
             </span>
           ))}
         </h1>
 
-        <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.5, ease }} className="mt-8 max-w-[30rem] text-[18px] leading-relaxed text-ink-2">
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.5, ease }}
+          className="mt-8 max-w-[30rem] text-[18px] leading-relaxed text-ink-2"
+        >
           Pedidos, reservas y entradas con pago, para tu negocio.
         </motion.p>
 
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.62, ease }} className="mt-10 flex flex-wrap items-center gap-3">
-          <a href="#trabajo" className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-paper">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.62, ease }}
+          className="mt-10 flex flex-wrap items-center gap-3"
+        >
+          <a
+            href="#trabajo"
+            className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-paper"
+          >
             Probar las demos
             <ArrowDownRight className="size-4 transition-transform group-hover:rotate-[-45deg]" aria-hidden />
           </a>
-          <a href={waLink("Hola Piers, vi tu portafolio y quiero conversar sobre mi negocio.")} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center rounded-full border border-ink/25 px-6 text-[15px] font-medium transition-colors hover:border-ink">
+          <a
+            href={waLink("Hola Piers, vi tu portafolio y quiero conversar sobre mi negocio.")}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-12 items-center rounded-full border border-ink/25 px-6 text-[15px] font-medium transition-colors hover:border-ink"
+          >
             WhatsApp
           </a>
         </motion.div>
@@ -74,7 +102,19 @@ const poses = [
   { left: "62%", top: 70, rotate: 8, z: 2 },
 ];
 
-function HeroPhone({ i, sx, sy, slug, nombre }: { i: number; sx: MotionValue<number>; sy: MotionValue<number>; slug: string; nombre: string }) {
+function HeroPhone({
+  i,
+  sx,
+  sy,
+  slug,
+  nombre,
+}: {
+  i: number;
+  sx: MotionValue<number>;
+  sy: MotionValue<number>;
+  slug: string;
+  nombre: string;
+}) {
   const depth = [10, 22, 14][i];
   const x = useTransform(sx, (v) => v * depth);
   const y = useTransform(sy, (v) => v * depth);
@@ -88,7 +128,11 @@ function HeroPhone({ i, sx, sy, slug, nombre }: { i: number; sx: MotionValue<num
       className="absolute w-[38%]"
     >
       <div className="flotar transition-transform duration-500 hover:scale-[1.04]" style={{ animationDuration: `${5 + i}s` }}>
-        <Link href={`/demos/${slug}`} aria-label={`Abrir la demo ${nombre}`} className="block rounded-[2.4rem] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-signal">
+        <Link
+          href={`/demos/${slug}`}
+          aria-label={`Abrir la demo ${nombre}`}
+          className="block rounded-[2.4rem] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-signal"
+        >
           <Phone src={`/home/${slug}-inicio.webp`} alt="" eager high={i === 1} />
         </Link>
       </div>

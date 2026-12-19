@@ -55,13 +55,13 @@ export function CorteDiagrama({ fade, className }: { fade: Fade; className?: str
       {/* pelo de los lados y la nuca */}
       <g clipPath={`url(#head-${uid})`}>
         <g clipPath={`url(#zona-${uid})`}>
-        {fade === "buzz" ? (
-          <rect x="0" y="0" width="84" height="64" fill={HAIR} opacity="0.55" />
-        ) : burst ? (
-          <rect x="0" y="0" width="82" height="120" fill={`url(#burst-${uid})`} />
-        ) : (
-          <rect x="0" y="0" width="82" height="120" fill={`url(#fade-${uid})`} />
-        )}
+          {fade === "buzz" ? (
+            <rect x="0" y="0" width="84" height="64" fill={HAIR} opacity="0.55" />
+          ) : burst ? (
+            <rect x="0" y="0" width="82" height="120" fill={`url(#burst-${uid})`} />
+          ) : (
+            <rect x="0" y="0" width="82" height="120" fill={`url(#fade-${uid})`} />
+          )}
         </g>
       </g>
 
@@ -77,7 +77,9 @@ export function CorteDiagrama({ fade, className }: { fade: Fade; className?: str
       {/* oreja */}
       <ellipse cx="55" cy="62" rx="5.5" ry="8.5" fill={SKIN_D} />
 
-      {fade === "diseno" && <path d="M34 58 L46 50 L60 52 M36 66 L50 60" stroke={SKIN} strokeWidth="1.6" fill="none" strokeLinecap="round" />}
+      {fade === "diseno" && (
+        <path d="M34 58 L46 50 L60 52 M36 66 L50 60" stroke={SKIN} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      )}
       {fade === "barba" && <path d="M62 74 Q70 96 86 80 Q90 74 89 68 L84 70 Q76 82 66 72 Z" fill={HAIR} />}
     </svg>
   );

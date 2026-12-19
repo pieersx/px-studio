@@ -8,7 +8,23 @@ import { Minus, Plus, Share2, X } from "lucide-react";
 import type { Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
-import { C, KEY, NOCHE_INICIAL, TIPOS_DE_ENTRADA, niveles, noches, plano, textoSobre, tiposDeEntrada, zonas, type Box, type Noche, type TipoEntrada, type Venta, type Zona } from "./data";
+import {
+  C,
+  KEY,
+  NOCHE_INICIAL,
+  TIPOS_DE_ENTRADA,
+  niveles,
+  noches,
+  plano,
+  textoSobre,
+  tiposDeEntrada,
+  zonas,
+  type Box,
+  type Noche,
+  type TipoEntrada,
+  type Venta,
+  type Zona,
+} from "./data";
 import { ChipsDeEvento } from "./chips";
 import { codigoPase, horaDeVenta, resumenDelEvento, restoPorCobrar } from "./cuentas";
 import { Flyer } from "./flyer";
@@ -52,7 +68,17 @@ const nombreZona = (z: Zona) => zonas.find((x) => x.id === z)!.nombre;
 
 // ---------- Hoja: sube desde abajo en celular, aparece centrada en PC ----------
 
-function Hoja({ abierta, titulo, onCerrar, children }: { abierta: boolean; titulo: string; onCerrar: () => void; children: React.ReactNode }) {
+function Hoja({
+  abierta,
+  titulo,
+  onCerrar,
+  children,
+}: {
+  abierta: boolean;
+  titulo: string;
+  onCerrar: () => void;
+  children: React.ReactNode;
+}) {
   const id = useId();
   const ref = useRef<HTMLDivElement>(null);
   const escritorio = useEscritorio();
@@ -75,7 +101,13 @@ function Hoja({ abierta, titulo, onCerrar, children }: { abierta: boolean; titul
     <AnimatePresence>
       {abierta && (
         <>
-          <motion.div className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onCerrar} />
+          <motion.div
+            className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onCerrar}
+          />
           <div className="pointer-events-none fixed inset-0 z-50 flex items-end justify-center lg:items-center lg:p-6">
             <motion.div
               ref={ref}
@@ -93,7 +125,12 @@ function Hoja({ abierta, titulo, onCerrar, children }: { abierta: boolean; titul
                 <h2 id={id} className="font-display text-[36px] leading-none">
                   {titulo}
                 </h2>
-                <button type="button" aria-label="Cerrar" onClick={onCerrar} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20">
+                <button
+                  type="button"
+                  aria-label="Cerrar"
+                  onClick={onCerrar}
+                  className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+                >
                   <X className="size-5" aria-hidden />
                 </button>
               </div>
@@ -118,8 +155,18 @@ function Cupo({ nombre, libres, total, color, nota }: { nombre: string; libres: 
           {agotado ? "AGOTADA" : `QUEDAN ${libres}`}
         </span>
       </div>
-      <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label={`Entradas ${nombre} vendidas`} aria-valuenow={total - libres} aria-valuemin={0} aria-valuemax={total}>
-        <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${((total - Math.max(0, libres)) / total) * 100}%`, background: color }} />
+      <div
+        className="mt-2 h-2 overflow-hidden rounded-full bg-white/10"
+        role="progressbar"
+        aria-label={`Entradas ${nombre} vendidas`}
+        aria-valuenow={total - libres}
+        aria-valuemin={0}
+        aria-valuemax={total}
+      >
+        <div
+          className="h-full rounded-full transition-[width] duration-700"
+          style={{ width: `${((total - Math.max(0, libres)) / total) * 100}%`, background: color }}
+        />
       </div>
       <p className={`mt-1.5 ${T.chico} text-white/70`}>{agotado ? "Se acabaron en la web." : `Quedan ${libres} de ${total}. ${nota}`}</p>
     </div>
@@ -148,7 +195,11 @@ function DetalleBox({ box, onSeparar }: { box: Box; onSeparar: () => void }) {
           </li>
         ))}
       </ul>
-      <button type="button" onClick={onSeparar} className={`mt-6 min-h-14 w-full rounded-full text-[17px] font-semibold transition-transform active:scale-[0.98] ${ACENTO}`}>
+      <button
+        type="button"
+        onClick={onSeparar}
+        className={`mt-6 min-h-14 w-full rounded-full text-[17px] font-semibold transition-transform active:scale-[0.98] ${ACENTO}`}
+      >
         Separar Box {box.id} con S/ {n.adelanto}
       </button>
     </div>
@@ -174,7 +225,11 @@ function PaseDialog({ pase, onCerrar }: { pase: Pase | null; onCerrar: () => voi
     <Hoja abierta={!!pase} titulo="Tu pase" onCerrar={onCerrar}>
       {pase && t && (
         <div className="mt-6 [perspective:900px]">
-          <motion.div initial={{ rotateX: 28, y: 40, opacity: 0 }} animate={{ rotateX: 0, y: 0, opacity: 1 }} transition={{ duration: 0.7, ease }}>
+          <motion.div
+            initial={{ rotateX: 28, y: 40, opacity: 0 }}
+            animate={{ rotateX: 0, y: 0, opacity: 1 }}
+            transition={{ duration: 0.7, ease }}
+          >
             <div className="entrada-corte relative overflow-hidden rounded-t-[16px] p-6 text-white">
               <Image src={pase.noche.foto} alt="" fill sizes="512px" className="-z-20 object-cover" />
               <div className="absolute inset-0 -z-10 bg-black/55" aria-hidden />
@@ -183,7 +238,9 @@ function PaseDialog({ pase, onCerrar }: { pase: Pase | null; onCerrar: () => voi
               </p>
               <p className="mt-1 font-display text-[52px] leading-[0.86] text-balance">{pase.noche.titulo.join(" ")}</p>
               <p className="mt-2 text-[16px] font-semibold">
-                {pase.venta.tipo === "box" ? `${pase.venta.detalle}, hasta ${pase.venta.cantidad} personas` : `${pase.venta.cantidad} Entrada${pase.venta.cantidad > 1 ? "s" : ""} ${pase.venta.detalle}`}
+                {pase.venta.tipo === "box"
+                  ? `${pase.venta.detalle}, hasta ${pase.venta.cantidad} personas`
+                  : `${pase.venta.cantidad} Entrada${pase.venta.cantidad > 1 ? "s" : ""} ${pase.venta.detalle}`}
               </p>
               {pase.resto > 0 && (
                 <p className="mt-1 text-[15px] text-white/85">
@@ -192,9 +249,19 @@ function PaseDialog({ pase, onCerrar }: { pase: Pase | null; onCerrar: () => voi
               )}
               <AnimatePresence>
                 {roto && (
-                  <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, ease }} className="mt-5 flex items-center gap-4" role="status">
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, ease }}
+                    className="mt-5 flex items-center gap-4"
+                    role="status"
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={pase.qr} alt={`Código QR del pase ${pase.venta.id}`} className="size-36 shrink-0 rounded-[10px] bg-white p-1.5" />
+                    <img
+                      src={pase.qr}
+                      alt={`Código QR del pase ${pase.venta.id}`}
+                      className="size-36 shrink-0 rounded-[10px] bg-white p-1.5"
+                    />
                     <div>
                       <p className="font-mono text-[15px] font-semibold">{codigoPase(pase.venta)}</p>
                       <p className="mt-1 text-[15px] leading-snug text-white/85">Muéstralo en la puerta. También te llegó a WhatsApp.</p>
@@ -290,7 +357,11 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
   const maxCantidad = Math.max(0, Math.min(10, libres(tipoEntrada)));
   const cantidadReal = Math.min(cantidad, maxCantidad);
 
-  const monto = !pedido ? 0 : pedido.tipo === "entrada" ? pedido.cantidad * pedido.noche[pedido.tipoEntrada].precio : niveles[pedido.box.nivel].adelanto;
+  const monto = !pedido
+    ? 0
+    : pedido.tipo === "entrada"
+      ? pedido.cantidad * pedido.noche[pedido.tipoEntrada].precio
+      : niveles[pedido.box.nivel].adelanto;
   const concepto = !pedido
     ? ""
     : pedido.tipo === "entrada"
@@ -363,12 +434,23 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
   }
 
   const desde = Math.min(noche.general.precio, noche.vip.precio);
-  const libresPorNivel = (Object.keys(niveles) as (keyof typeof niveles)[]).map((k) => ({ k, n: niveles[k], libres: plano.filter((b) => b.nivel === k && estados[b.id] === "libre").length }));
+  const libresPorNivel = (Object.keys(niveles) as (keyof typeof niveles)[]).map((k) => ({
+    k,
+    n: niveles[k],
+    libres: plano.filter((b) => b.nivel === k && estados[b.id] === "libre").length,
+  }));
 
   return (
     <div
       className="acento relative isolate min-h-screen overflow-x-clip pb-28 font-[family-name:var(--font-general)] lg:pb-0"
-      style={{ background: C.bg, color: C.fg, "--acento": noche.tinta.titulo, "--acento-fg": textoSobre(noche.tinta.titulo) } as React.CSSProperties}
+      style={
+        {
+          background: C.bg,
+          color: C.fg,
+          "--acento": noche.tinta.titulo,
+          "--acento-fg": textoSobre(noche.tinta.titulo),
+        } as React.CSSProperties
+      }
     >
       {/* La ola: el color del Evento nuevo sale del flyer y cruza la página una sola vez */}
       <AnimatePresence>
@@ -377,7 +459,13 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
             key={ola.id}
             aria-hidden
             className="pointer-events-none fixed z-[35] size-[300vmax] rounded-full"
-            style={{ left: ola.x, top: ola.y, x: "-50%", y: "-50%", background: `radial-gradient(circle, transparent 38%, ${ola.color} 52%, transparent 70%)` }}
+            style={{
+              left: ola.x,
+              top: ola.y,
+              x: "-50%",
+              y: "-50%",
+              background: `radial-gradient(circle, transparent 38%, ${ola.color} 52%, transparent 70%)`,
+            }}
             initial={{ scale: 0, opacity: 0.55 }}
             animate={{ scale: 1, opacity: 0 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
@@ -389,34 +477,65 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
       {/* El fondo de la portada es el mismo flyer desenfocado (decisión 59) */}
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[120svh] overflow-hidden lg:h-[1100px]" aria-hidden>
         <AnimatePresence initial={false}>
-          <motion.div key={noche.id} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.9 }}>
+          <motion.div
+            key={noche.id}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.9 }}
+          >
             {/* Miniatura ya desenfocada: el navegador solo la estira, sin filtros caros */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={noche.fondo} alt="" className="size-full scale-110 object-cover opacity-80" />
           </motion.div>
         </AnimatePresence>
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.55) 55%, #000 100%)" }} />
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.55) 55%, #000 100%)" }}
+        />
       </div>
 
-      <header className="mx-auto flex max-w-[1440px] items-center justify-between px-5 pt-5 lg:px-10 lg:pt-8" style={{ "--logo-acento": noche.tinta.banda } as React.CSSProperties}>
+      <header
+        className="mx-auto flex max-w-[1440px] items-center justify-between px-5 pt-5 lg:px-10 lg:pt-8"
+        style={{ "--logo-acento": noche.tinta.banda } as React.CSSProperties}
+      >
         <LogoOrbita />
-        <a href="#boxes" className="hidden min-h-11 items-center rounded-full border border-white/25 px-5 text-[15px] font-semibold transition-colors hover:bg-white/10 lg:inline-flex">
+        <a
+          href="#boxes"
+          className="hidden min-h-11 items-center rounded-full border border-white/25 px-5 text-[15px] font-semibold transition-colors hover:bg-white/10 lg:inline-flex"
+        >
           Ver el Plano
         </a>
       </header>
 
       {/* ---------- Portada: el flyer es la portada ---------- */}
-      <section className="mx-auto grid max-w-[1440px] gap-8 px-5 pt-6 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-20 lg:px-10 lg:pt-10" aria-labelledby="titulo-noche">
+      <section
+        className="mx-auto grid max-w-[1440px] gap-8 px-5 pt-6 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-20 lg:px-10 lg:pt-10"
+        aria-labelledby="titulo-noche"
+      >
         <div>
           <ChipsDeEvento elegida={noche} onElegir={cambiarNoche} />
 
           <div ref={flyerRef} className="mx-auto mt-5 w-full max-w-[460px] lg:mx-0 lg:max-w-none">
-            <motion.div drag="x" dragSnapToOrigin dragElastic={0.3} dragConstraints={{ left: 0, right: 0 }} onDragEnd={soltar} style={{ touchAction: "pan-y" }} className="cursor-grab active:cursor-grabbing">
+            <motion.div
+              drag="x"
+              dragSnapToOrigin
+              dragElastic={0.3}
+              dragConstraints={{ left: 0, right: 0 }}
+              onDragEnd={soltar}
+              style={{ touchAction: "pan-y" }}
+              className="cursor-grab active:cursor-grabbing"
+            >
               <AnimatePresence mode="popLayout" initial={false} custom={sentido}>
                 <motion.div
                   key={noche.id}
                   custom={sentido}
-                  variants={{ fuera: (s: number) => ({ x: 60 * s, opacity: 0, rotate: 2 * s }), dentro: { x: 0, opacity: 1, rotate: 0 }, sale: (s: number) => ({ x: -60 * s, opacity: 0, rotate: -2 * s }) }}
+                  variants={{
+                    fuera: (s: number) => ({ x: 60 * s, opacity: 0, rotate: 2 * s }),
+                    dentro: { x: 0, opacity: 1, rotate: 0 },
+                    sale: (s: number) => ({ x: -60 * s, opacity: 0, rotate: -2 * s }),
+                  }}
                   initial="fuera"
                   animate="dentro"
                   exit="sale"
@@ -438,7 +557,11 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
           </h1>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <p className={`${T.cuerpo} text-white/80`}>{noche.genero}</p>
-            <button type="button" onClick={compartir} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-[15px] font-semibold transition-colors hover:bg-white/10">
+            <button
+              type="button"
+              onClick={compartir}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-[15px] font-semibold transition-colors hover:bg-white/10"
+            >
               <Share2 className="size-4" aria-hidden />
               Compartir
             </button>
@@ -455,15 +578,29 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-8">
             {TIPOS_DE_ENTRADA.map((t) => (
-              <Cupo key={t} nombre={tiposDeEntrada[t].nombre} libres={libres(t)} total={noche[t].cupo} color={noche.tinta[tiposDeEntrada[t].tinta]} nota={tiposDeEntrada[t].nota} />
+              <Cupo
+                key={t}
+                nombre={tiposDeEntrada[t].nombre}
+                libres={libres(t)}
+                total={noche[t].cupo}
+                color={noche.tinta[tiposDeEntrada[t].tinta]}
+                nota={tiposDeEntrada[t].nota}
+              />
             ))}
           </div>
 
           <div className="mt-10 hidden gap-3 lg:flex">
-            <button type="button" onClick={() => setHojaEntrada(true)} className={`min-h-14 rounded-full px-8 text-[17px] font-semibold transition-transform hover:-translate-y-0.5 ${ACENTO}`}>
+            <button
+              type="button"
+              onClick={() => setHojaEntrada(true)}
+              className={`min-h-14 rounded-full px-8 text-[17px] font-semibold transition-transform hover:-translate-y-0.5 ${ACENTO}`}
+            >
               Comprar Entrada desde S/{desde}
             </button>
-            <a href="#boxes" className="inline-flex min-h-14 items-center rounded-full border border-white/25 px-8 text-[17px] font-semibold transition-colors hover:bg-white/10">
+            <a
+              href="#boxes"
+              className="inline-flex min-h-14 items-center rounded-full border border-white/25 px-8 text-[17px] font-semibold transition-colors hover:bg-white/10"
+            >
               Separar un Box
             </a>
           </div>
@@ -480,7 +617,10 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
           <Plano estados={estados} elegido={boxElegido?.id ?? null} zona={zona} onZona={setZona} onElegir={elegirBox} />
 
           {/* Panel lateral solo en PC (decisión 61) */}
-          <aside className="hidden rounded-[18px] border border-white/10 bg-white/[0.04] p-6 lg:sticky lg:top-8 lg:block" aria-live="polite">
+          <aside
+            className="hidden rounded-[18px] border border-white/10 bg-white/[0.04] p-6 lg:sticky lg:top-8 lg:block"
+            aria-live="polite"
+          >
             {boxElegido ? (
               <>
                 <h3 className="font-display text-[40px] leading-none">BOX {boxElegido.id}</h3>
@@ -514,7 +654,11 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
       {/* ---------- Barra fija: solo en celular ---------- */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-black/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <div className="mx-auto flex max-w-lg gap-3">
-          <button type="button" onClick={() => setHojaEntrada(true)} className={`min-h-14 flex-1 rounded-full text-[17px] font-semibold focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white ${ACENTO}`}>
+          <button
+            type="button"
+            onClick={() => setHojaEntrada(true)}
+            className={`min-h-14 flex-1 rounded-full text-[17px] font-semibold focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white ${ACENTO}`}
+          >
             Comprar Entrada desde S/{desde}
           </button>
           <a href="#boxes" className="grid min-h-14 place-items-center rounded-full border border-white/25 px-6 text-[17px] font-semibold">
@@ -539,7 +683,10 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
                 disabled={quedan <= 0}
                 onClick={() => setTipoEntrada(t)}
                 className="rounded-[12px] border-2 p-4 text-left transition-colors disabled:opacity-50"
-                style={{ borderColor: activo ? "var(--acento)" : C.line, background: activo ? `color-mix(in srgb, var(--acento) 10%, transparent)` : "transparent" }}
+                style={{
+                  borderColor: activo ? "var(--acento)" : C.line,
+                  background: activo ? `color-mix(in srgb, var(--acento) 10%, transparent)` : "transparent",
+                }}
               >
                 <span className="block font-display text-[26px] leading-none">{tiposDeEntrada[t].nombre.toUpperCase()}</span>
                 <span className="mt-2 block font-display text-[34px] leading-none" style={{ color: activo ? "var(--acento)" : C.fg }}>
@@ -551,13 +698,23 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
           })}
         </div>
         <div className="mt-5 flex items-center gap-4">
-          <button type="button" aria-label="Una Entrada menos" onClick={() => setCantidad(Math.max(1, cantidad - 1))} className="grid size-12 place-items-center rounded-full border border-white/20">
+          <button
+            type="button"
+            aria-label="Una Entrada menos"
+            onClick={() => setCantidad(Math.max(1, cantidad - 1))}
+            className="grid size-12 place-items-center rounded-full border border-white/20"
+          >
             <Minus className="size-4" aria-hidden />
           </button>
           <span className="w-10 text-center font-display text-[36px] tabular-nums" aria-live="polite">
             {cantidadReal}
           </span>
-          <button type="button" aria-label="Una Entrada más" onClick={() => setCantidad(Math.min(maxCantidad, cantidad + 1))} className="grid size-12 place-items-center rounded-full border border-white/20">
+          <button
+            type="button"
+            aria-label="Una Entrada más"
+            onClick={() => setCantidad(Math.min(maxCantidad, cantidad + 1))}
+            className="grid size-12 place-items-center rounded-full border border-white/20"
+          >
             <Plus className="size-4" aria-hidden />
           </button>
           <span className="text-[16px] text-white/70">personas</span>
@@ -576,7 +733,11 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
       </Hoja>
 
       {/* ---------- Hoja del Box elegido: solo en celular ---------- */}
-      <Hoja abierta={!escritorio && !!boxElegido && !pedido} titulo={boxElegido ? `BOX ${boxElegido.id}` : ""} onCerrar={() => setBoxElegido(null)}>
+      <Hoja
+        abierta={!escritorio && !!boxElegido && !pedido}
+        titulo={boxElegido ? `BOX ${boxElegido.id}` : ""}
+        onCerrar={() => setBoxElegido(null)}
+      >
         {boxElegido && <DetalleBox box={boxElegido} onSeparar={() => setPedido({ tipo: "box", noche, box: boxElegido })} />}
       </Hoja>
 

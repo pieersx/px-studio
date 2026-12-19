@@ -36,7 +36,12 @@ export function Flyer({ noche, desde, prioridad = false }: { noche: Noche; desde
   }
 
   return (
-    <div ref={ref} onPointerMove={mover} onPointerLeave={() => ref.current?.style.removeProperty("--tilt")} className="[perspective:1200px]">
+    <div
+      ref={ref}
+      onPointerMove={mover}
+      onPointerLeave={() => ref.current?.style.removeProperty("--tilt")}
+      className="[perspective:1200px]"
+    >
       <article
         aria-label={`Flyer de ${noche.titulo.join(" ")}, ${noche.fecha}`}
         className="relative isolate aspect-[4/5] overflow-hidden rounded-[10px] bg-black shadow-[0_50px_100px_-40px_rgba(0,0,0,0.95)] transition-transform duration-300 ease-out [container-type:inline-size] [transform:var(--tilt,none)]"
@@ -52,7 +57,14 @@ export function Flyer({ noche, desde, prioridad = false }: { noche: Noche; desde
           className="-z-30 object-cover"
         />
         {/* La foto ya viene teñida con el color de la noche; el degradado hace legible el texto */}
-        <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.88) 72%, #000 100%)" }} aria-hidden />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.88) 72%, #000 100%)",
+          }}
+          aria-hidden
+        />
         <span className="destello pointer-events-none absolute inset-0" aria-hidden />
 
         <div className="flex h-full flex-col px-[6cqi] pt-[5cqi] pb-[5.5cqi] text-white">
@@ -84,13 +96,19 @@ export function Flyer({ noche, desde, prioridad = false }: { noche: Noche; desde
                 </li>
               ))}
             </ul>
-            <div className="mt-[4cqi] flex items-end justify-between gap-[3cqi] border-t pt-[3cqi]" style={{ borderColor: "rgba(255,255,255,0.25)" }}>
+            <div
+              className="mt-[4cqi] flex items-end justify-between gap-[3cqi] border-t pt-[3cqi]"
+              style={{ borderColor: "rgba(255,255,255,0.25)" }}
+            >
               <span className="text-[3.6cqi] leading-snug text-white/85">
                 {noche.fecha}
                 <br />
                 Desde las {noche.hora}, Barranco
               </span>
-              <span className="shrink-0 rounded-[6px] px-[2.6cqi] py-[1.4cqi] font-display text-[6cqi] leading-none text-black" style={{ background: t.banda }}>
+              <span
+                className="shrink-0 rounded-[6px] px-[2.6cqi] py-[1.4cqi] font-display text-[6cqi] leading-none text-black"
+                style={{ background: t.banda }}
+              >
                 DESDE S/{desde}
               </span>
             </div>

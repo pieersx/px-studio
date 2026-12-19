@@ -8,7 +8,9 @@ import { Browser, Phone } from "./phone";
 
 function SectionLabel({ n, children, dark = false }: { n: string; children: React.ReactNode; dark?: boolean }) {
   return (
-    <div className={`mb-10 flex items-baseline gap-4 border-t pt-5 font-mono text-[12px] tracking-wide uppercase ${dark ? "border-paper/15 text-paper/70" : "border-line text-ink-2"}`}>
+    <div
+      className={`mb-10 flex items-baseline gap-4 border-t pt-5 font-mono text-[12px] tracking-wide uppercase ${dark ? "border-paper/15 text-paper/70" : "border-line text-ink-2"}`}
+    >
       <span className={dark ? "text-signal" : "text-ink"}>{n}</span>
       <span>{children}</span>
     </div>
@@ -35,7 +37,7 @@ export function Marquee() {
 }
 
 /* ---------- Catálogo de demos: capturas grandes ---------- */
-// Celular, navegador y leyenda de cada demo. Se generan con pnpm capturas:portada <demo> (decisión 72).
+// Celular, navegador y leyenda de cada demo. Se generan con bun run capturas:portada <demo> (decisión 72).
 const capturas: Record<string, { movil: string; pc: string; leyenda: string }> = {
   brosteria: { movil: "brosteria-carta", pc: "brosteria-dueno", leyenda: "Carta con fotos y carrito + Vista del dueño" },
   barberia: { movil: "barberia-menu", pc: "barberia-dueno", leyenda: "Menú de cortes y reserva + Vista del dueño" },
@@ -53,20 +55,39 @@ export function Work() {
       <div className="space-y-6">
         {demos.map((d, i) => (
           <Reveal key={d.slug}>
-            <Link href={`/demos/${d.slug}`} className="group relative grid overflow-hidden rounded-[32px] md:grid-cols-[0.9fr_1.1fr]" style={{ background: d.bg, color: d.fg }}>
+            <Link
+              href={`/demos/${d.slug}`}
+              className="group relative grid overflow-hidden rounded-[32px] md:grid-cols-[0.9fr_1.1fr]"
+              style={{ background: d.bg, color: d.fg }}
+            >
               <div className="flex flex-col p-8 md:p-12">
-                <p className="font-mono text-[12px] tracking-[0.14em] uppercase opacity-70">{String(i + 1).padStart(2, "0")} · {d.rubro}</p>
+                <p className="font-mono text-[12px] tracking-[0.14em] uppercase opacity-70">
+                  {String(i + 1).padStart(2, "0")} · {d.rubro}
+                </p>
                 <h3 className="mt-6 text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[0.95] font-semibold tracking-tight">{d.nombre}</h3>
                 <ul className="mt-8 flex flex-wrap gap-2">
                   {d.funciones.map((f, j) => (
-                    <li key={f} className="rounded-full px-3.5 py-1.5 text-[14px] font-medium" style={j === 0 ? { background: d.accent, color: d.bg } : { background: "color-mix(in srgb, currentColor 10%, transparent)" }}>
+                    <li
+                      key={f}
+                      className="rounded-full px-3.5 py-1.5 text-[14px] font-medium"
+                      style={
+                        j === 0
+                          ? { background: d.accent, color: d.bg }
+                          : { background: "color-mix(in srgb, currentColor 10%, transparent)" }
+                      }
+                    >
                       {f}
                     </li>
                   ))}
                 </ul>
                 <div className="mt-auto flex items-center justify-between gap-4 pt-12">
-                  <p className="font-mono text-[12px] uppercase opacity-75">{d.paquete} · desde {soles(d.desde)}</p>
-                  <span className="inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-[15px] font-semibold transition-transform group-hover:-translate-y-0.5" style={{ background: d.accent, color: d.bg }}>
+                  <p className="font-mono text-[12px] uppercase opacity-75">
+                    {d.paquete} · desde {soles(d.desde)}
+                  </p>
+                  <span
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-[15px] font-semibold transition-transform group-hover:-translate-y-0.5"
+                    style={{ background: d.accent, color: d.bg }}
+                  >
                     Probar demo <ArrowUpRight className="size-4" aria-hidden />
                   </span>
                 </div>
@@ -101,7 +122,9 @@ export function CaseStudy() {
   return (
     <section className="bg-ink py-28 text-paper">
       <div className={wrap}>
-        <SectionLabel n="02" dark>Caso en curso · Discoteca en Lima</SectionLabel>
+        <SectionLabel n="02" dark>
+          Caso en curso · Discoteca en Lima
+        </SectionLabel>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-end">
           <Reveal>
             <h2 className="font-serif text-[clamp(2.4rem,5vw,4.4rem)] leading-[0.95] tracking-tight">
@@ -135,10 +158,14 @@ export function Services() {
           const featured = p.nombre === "Pro";
           return (
             <Reveal key={p.nombre} delay={i * 0.08}>
-              <article className={`flex h-full flex-col rounded-[26px] border p-7 ${featured ? "border-ink bg-ink text-paper" : "border-line"}`}>
+              <article
+                className={`flex h-full flex-col rounded-[26px] border p-7 ${featured ? "border-ink bg-ink text-paper" : "border-line"}`}
+              >
                 <div className="flex items-center justify-between">
                   <h3 className="text-[22px] font-medium tracking-tight">{p.nombre}</h3>
-                  {featured && <span className="rounded-full bg-signal px-2.5 py-1 font-mono text-[11px] text-ink uppercase">El más pedido</span>}
+                  {featured && (
+                    <span className="rounded-full bg-signal px-2.5 py-1 font-mono text-[11px] text-ink uppercase">El más pedido</span>
+                  )}
                 </div>
                 <p className={`mt-2 text-[15px] ${featured ? "text-paper/75" : "text-ink-2"}`}>{p.para}</p>
                 <p className="mt-8 font-serif text-[44px] leading-none tracking-tight">{p.rango}</p>
@@ -151,7 +178,12 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
-                <a href={waLink(`Hola Piers, me interesa el paquete ${p.nombre}.`)} target="_blank" rel="noreferrer" className={`mt-10 inline-flex min-h-12 items-center justify-center rounded-full px-5 text-[15px] font-medium ${featured ? "bg-paper text-ink" : "border border-ink/25 hover:border-ink"}`}>
+                <a
+                  href={waLink(`Hola Piers, me interesa el paquete ${p.nombre}.`)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`mt-10 inline-flex min-h-12 items-center justify-center rounded-full px-5 text-[15px] font-medium ${featured ? "bg-paper text-ink" : "border border-ink/25 hover:border-ink"}`}
+                >
                   Pedir propuesta
                 </a>
               </article>
@@ -201,13 +233,31 @@ export function Process() {
 
 /* ---------- Stack ---------- */
 export function Stack() {
-  const items = ["Next.js", "React", "TypeScript", "Tailwind", "Motion", "Figma", "Supabase", "PostgreSQL", "Mercado Pago", "Culqi", "Yape", "WhatsApp API", "Vercel", "GitHub Actions", "Playwright"];
+  const items = [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind",
+    "Motion",
+    "Figma",
+    "Supabase",
+    "PostgreSQL",
+    "Mercado Pago",
+    "Culqi",
+    "Yape",
+    "WhatsApp API",
+    "Vercel",
+    "GitHub Actions",
+    "Playwright",
+  ];
   return (
     <section className={`${wrap} py-24`}>
       <SectionLabel n="05">Con qué lo construyo</SectionLabel>
       <ul className="flex flex-wrap gap-2.5">
         {items.map((t) => (
-          <li key={t} className="rounded-full border border-line px-4 py-2 text-[15px]">{t}</li>
+          <li key={t} className="rounded-full border border-line px-4 py-2 text-[15px]">
+            {t}
+          </li>
         ))}
       </ul>
     </section>
@@ -224,10 +274,20 @@ export function Contact() {
           ¿Tu negocio <em>es el siguiente?</em>
         </h2>
         <div className="mt-14 flex flex-wrap gap-3">
-          <a href={waLink("Hola Piers, quiero una web o sistema para mi negocio.")} target="_blank" rel="noreferrer" className="inline-flex min-h-14 items-center rounded-full bg-ink px-7 text-[16px] font-medium text-paper transition-transform hover:-translate-y-0.5">
+          <a
+            href={waLink("Hola Piers, quiero una web o sistema para mi negocio.")}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-14 items-center rounded-full bg-ink px-7 text-[16px] font-medium text-paper transition-transform hover:-translate-y-0.5"
+          >
             WhatsApp: respuesta en el día
           </a>
-          <a href={site.calendar} target="_blank" rel="noreferrer" className="inline-flex min-h-14 items-center rounded-full border border-ink/40 px-7 text-[16px] font-medium hover:border-ink">
+          <a
+            href={site.calendar}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-14 items-center rounded-full border border-ink/40 px-7 text-[16px] font-medium hover:border-ink"
+          >
             Agendar 30 min
           </a>
         </div>
@@ -243,9 +303,15 @@ export function Footer() {
         © 2026 {site.brand} · {site.owner} · {site.city}
       </span>
       <span className="flex gap-6">
-        <a href={site.github} className="hover:text-ink">GitHub</a>
-        <Link href="/card" className="hover:text-ink">Tarjeta</Link>
-        <a href={`mailto:${site.email}`} className="hover:text-ink">{site.email}</a>
+        <a href={site.github} className="hover:text-ink">
+          GitHub
+        </a>
+        <Link href="/card" className="hover:text-ink">
+          Tarjeta
+        </Link>
+        <a href={`mailto:${site.email}`} className="hover:text-ink">
+          {site.email}
+        </a>
       </span>
     </footer>
   );

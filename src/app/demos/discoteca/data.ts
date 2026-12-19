@@ -151,10 +151,34 @@ export type Zona = "pista" | "mezzanine" | "terraza";
 
 // El Box se separa pagando el adelanto por la web; el resto del precio se paga en el local.
 // color: el del nivel en el Plano. Ninguno repite el color de un Evento: el Box elegido se pinta con ese (decisión 67).
-export const niveles: Record<Nivel, { nombre: string; precio: number; adelanto: number; personas: number; incluye: string[]; color: string }> = {
-  silver: { nombre: "Silver", precio: 350, adelanto: 100, personas: 6, incluye: ["1 botella de ron", "6 Entradas", "Mixers sin límite"], color: "#E6E6E6" },
-  gold: { nombre: "Gold", precio: 600, adelanto: 150, personas: 10, incluye: ["2 botellas premium", "10 Entradas", "Vista a la cabina"], color: "#D4AF37" },
-  black: { nombre: "Black", precio: 1100, adelanto: 300, personas: 15, incluye: ["Champagne y 2 premium", "15 Entradas", "Ingreso por puerta VIP"], color: "#8B5CF6" },
+export const niveles: Record<
+  Nivel,
+  { nombre: string; precio: number; adelanto: number; personas: number; incluye: string[]; color: string }
+> = {
+  silver: {
+    nombre: "Silver",
+    precio: 350,
+    adelanto: 100,
+    personas: 6,
+    incluye: ["1 botella de ron", "6 Entradas", "Mixers sin límite"],
+    color: "#E6E6E6",
+  },
+  gold: {
+    nombre: "Gold",
+    precio: 600,
+    adelanto: 150,
+    personas: 10,
+    incluye: ["2 botellas premium", "10 Entradas", "Vista a la cabina"],
+    color: "#D4AF37",
+  },
+  black: {
+    nombre: "Black",
+    precio: 1100,
+    adelanto: 300,
+    personas: 15,
+    incluye: ["Champagne y 2 premium", "15 Entradas", "Ingreso por puerta VIP"],
+    color: "#8B5CF6",
+  },
 };
 
 export const zonas: { id: Zona; nombre: string }[] = [
@@ -218,7 +242,20 @@ const ejemplo: Record<string, { general: number[]; vip: number[]; boxes: string[
 };
 
 // Nombres de Usuarios finales de ejemplo.
-export const nombres = ["Camila R.", "Luis F.", "Andrea P.", "Grupo Sebas", "Diego M.", "Fiorella T.", "Renzo Q.", "Mariana L.", "Kevin H.", "Lucía V.", "Jhon C.", "Valeria S."];
+export const nombres = [
+  "Camila R.",
+  "Luis F.",
+  "Andrea P.",
+  "Grupo Sebas",
+  "Diego M.",
+  "Fiorella T.",
+  "Renzo Q.",
+  "Mariana L.",
+  "Kevin H.",
+  "Lucía V.",
+  "Jhon C.",
+  "Valeria S.",
+];
 
 function ventasDeEjemplo(n: Noche): Venta[] {
   const { general, vip, boxes } = ejemplo[n.id];
@@ -240,7 +277,13 @@ function ventasDeEjemplo(n: Noche): Venta[] {
       const nivel = niveles[plano.find((b) => b.id === p.box)!.nivel];
       return { ...comun, tipo: "box", detalle: `Box ${nivel.nombre}`, cantidad: nivel.personas, total: nivel.adelanto, box: p.box };
     }
-    return { ...comun, tipo: "entrada", detalle: tiposDeEntrada[p.tipo].nombre, cantidad: p.cantidad, total: p.cantidad * n[p.tipo].precio };
+    return {
+      ...comun,
+      tipo: "entrada",
+      detalle: tiposDeEntrada[p.tipo].nombre,
+      cantidad: p.cantidad,
+      total: p.cantidad * n[p.tipo].precio,
+    };
   });
 }
 
