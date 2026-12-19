@@ -1,9 +1,10 @@
 import { defineConfig } from "@playwright/test";
-import base from "./playwright.config";
+import base, { puertoDeLaCarpeta } from "./playwright.config";
 
-// Para iterar una prueba sin build: usa `next dev` en el puerto 3200 (lo levanta si no está corriendo).
+// Para iterar una prueba sin build: usa `next dev` en un puerto 3300–3399 propio de esta carpeta (lo levanta si no
+// está corriendo). Fuera del 3200, que usa Lighthouse en lighthouserc.json.
 // Uso: pnpm e2e:dev <archivo> --project=pc. Lo completo (con build) sigue siendo pnpm verificar.
-const port = 3200;
+const port = puertoDeLaCarpeta(3300);
 
 export default defineConfig({
   ...base,

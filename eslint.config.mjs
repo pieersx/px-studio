@@ -19,6 +19,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Archivos de herramientas externas que git ignora con su propio .gitignore (ESLint no lo lee).
+    ".github/modernize/**",
   ]),
 ]);
 
