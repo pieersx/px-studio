@@ -3,7 +3,7 @@
 
 import { describe, expect, test } from "bun:test";
 import { resumenDelEvento, restoPorCobrar, ventaSimulada } from "./cuentas";
-import { niveles, noches, plano, type Venta } from "./data";
+import { niveles, noches, plano, tiposDeEntrada, type Venta } from "./data";
 
 const noche = noches[0];
 
@@ -11,7 +11,7 @@ const venta = (v: Partial<Venta>): Venta => ({
   id: "PRUEBA",
   hora: "22:00",
   tipo: "entrada",
-  detalle: "General",
+  detalle: tiposDeEntrada.general.nombre,
   cantidad: 1,
   total: noche.general.precio,
   metodo: "Yape",
@@ -22,8 +22,11 @@ const venta = (v: Partial<Venta>): Venta => ({
   ...v,
 });
 
-/** Un azar fijo: siempre devuelve el mismo número, para que la venta simulada sea repetible. */
-const azarFijo = (n: number) => () => n;
+/** Un azar repetible: la misma semilla da siempre la misma serie de números entre 0 y 1. */
+const azarConSemilla = (semilla: number) => () => {
+  semilla = (Math.imul(semilla, 1_103_515_245) + 12_345) >>> 0;
+  return semilla / 2 ** 32;
+};
 
 describe("restoPorCobrar", () => {
   test("un Box deja por cobrar en el local su precio menos el Adelanto pagado", () => {
@@ -60,24 +63,28 @@ describe("resumenDelEvento", () => {
 });
 
 describe("ventaSimulada", () => {
-  test("nunca pasa un Cupo ni toma un Box ya separado, y devuelve null cuando el Evento está lleno", () => {
-    const enVivo: Venta[] = [];
-    let momento = 0;
-    // Con el azar siempre arriba elige la última opción libre y compra lo más que puede: llena el Evento rápido.
-    for (let i = 0; i < 500; i++) {
-      const nueva = ventaSimulada(noche, enVivo, new Date(2026, 11, 18, 22, 0, i), azarFijo(0.99));
-      if (!nueva) break;
-      enVivo.push({ ...nueva, momento: ++momento });
+  // Varias series de azar distintas: cada una llena el Evento por otro camino (otras opciones, otras cantidades).
+  test.each([1, 7, 42, 2026, 31_415])(
+    "con la semilla %i nunca pasa un Cupo ni toma un Box ya separado, y al llenarse devuelve null",
+    (semilla) => {
+      const azar = azarConSemilla(semilla);
+      const enVivo: Venta[] = [];
+      for (let i = 0; i < 5_000; i++) {
+        const nueva = ventaSimulada(noche, enVivo, new Date(2026, 11, 18, 22, 0, i), azar);
+        if (!nueva) break;
+        enVivo.push({ ...nueva, momento: i + 1 });
 
-      const { entradas, ventas } = resumenDelEvento(noche, enVivo);
-      for (const e of entradas) expect(e.vendidas).toBeLessThanOrEqual(e.cupo);
-      const boxes = ventas.flatMap((v) => (v.box ? [v.box] : []));
-      expect(new Set(boxes).size).toBe(boxes.length);
-    }
+        const { entradas, ventas } = resumenDelEvento(noche, enVivo);
+        for (const e of entradas) expect(e.vendidas).toBeLessThanOrEqual(e.cupo);
+        // A propósito no se usa resumen.ocupados: se cuentan los Boxes de nuevo, por fuera de cuentas.ts.
+        const boxes = ventas.flatMap((v) => (v.tipo === "box" && v.box ? [v.box] : []));
+        expect(new Set(boxes).size).toBe(boxes.length);
+      }
 
-    const lleno = resumenDelEvento(noche, enVivo);
-    for (const e of lleno.entradas) expect(e.vendidas).toBe(e.cupo);
-    expect(lleno.ocupados.size).toBe(plano.length);
-    expect(ventaSimulada(noche, enVivo, new Date(), azarFijo(0.5))).toBeNull();
-  });
+      const lleno = resumenDelEvento(noche, enVivo);
+      for (const e of lleno.entradas) expect(e.vendidas).toBe(e.cupo);
+      expect(lleno.ocupados.size).toBe(plano.length);
+      expect(ventaSimulada(noche, enVivo, new Date(), azar)).toBeNull();
+    },
+  );
 });

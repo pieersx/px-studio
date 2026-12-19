@@ -18,7 +18,9 @@ Medido en esta máquina (Windows, mismo código):
 
 - La CI usa `oven-sh/setup-bun` con la versión de `packageManager`, sin `setup-node`, y se divide en dos trabajos en paralelo: `revisar` (formato, `bun test`, lint, tipos y documentos, en segundos) y `pruebas` (build, e2e y Lighthouse), con caché de Bun, de `.next/cache` y de los navegadores de Playwright.
 - `bun fmt --check` bloquea la CI y el hook `pre-commit`. Markdown y las plantillas HTML de los PDF quedan fuera (`.prettierignore`). Todo el repo usa finales de línea LF (`.gitattributes`).
-- `eslint`, `eslint-config-next` y `typescript` siguen en `devDependencies`: `bun lint` carga los plugins desde `node_modules`, y `next build` usa `typescript`. Las actions de GitHub (como la de Lighthouse) traen su propio Node: eso es de GitHub, no del proyecto.
+- `eslint`, `eslint-config-next` y `typescript` siguen en `devDependencies`: `bun lint` carga los plugins desde `node_modules`, y `next build` revisa los tipos con el paquete `typescript` (5). Por eso hay dos revisiones de tipos: `bun check` (como TypeScript 7.1) en lint y CI, y la de `next build` (5); un error que solo vea una de las dos se arregla igual.
+- Lighthouse corre con el CLI de Lighthouse CI (`bunx --bun @lhci/cli`, Lighthouse 13), no con la action de treosh, que trae su propio Node. Medido en la discoteca, servir con Bun o con Node da el mismo puntaje (0,95–1). Las actions de GitHub que quedan (`checkout`, `cache`, `setup-bun`) corren sobre el Node del propio GitHub: eso no es del proyecto.
+- La preparación de Bun en la CI vive en una sola action local (`.github/actions/preparar-bun`), para que los dos trabajos usen la misma versión y la misma caché.
 - Si una función de Next falla sobre Bun en Vercel, la salida es quitar `bunVersion` de `vercel.ts`: vuelve a Node sin tocar el código.
 - Para los Clientes (ADR 0002), un repo con Bun pide instalar Bun para trabajar en él. Se adopta en sus proyectos después de probarlo aquí.
 - No se reescribe nada en Rust ni en Go (ADR 0004): la velocidad viene de herramientas ya escritas en Rust o Zig, no de cambiar el lenguaje del código.

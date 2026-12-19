@@ -22,13 +22,16 @@ const corridas = [];
 for (let i = 1; i <= 3; i++) {
   const salida = join(dir, `${i}.json`);
   execSync(
-    `bunx --bun lighthouse@12 "${url}" --chrome-flags="--headless=new" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="${salida}" --quiet`,
+    `bunx --bun lighthouse@13 "${url}" --chrome-flags="--headless=new" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="${salida}" --quiet`,
     { stdio: "inherit" },
   );
   const j = JSON.parse(readFileSync(salida, "utf8"));
   const a = j.audits;
   const m = a.metrics.details.items[0];
-  const lcp = a["largest-contentful-paint-element"]?.details?.items ?? [];
+  // Lighthouse 13: el elemento y las fases del LCP viven en la insight lcp-breakdown (una tabla de fases y el nodo).
+  const desglose = a["lcp-breakdown-insight"]?.details?.items ?? [];
+  const tablaDeFases = desglose.find((i) => i.type === "table")?.items ?? [];
+  const nodo = desglose.find((i) => i.type === "node");
   corridas.push({
     rendimiento: Math.round(j.categories.performance.score * 100),
     accesibilidad: Math.round(j.categories.accessibility.score * 100),
@@ -37,8 +40,8 @@ for (let i = 1; i <= 3; i++) {
     lcp: a["largest-contentful-paint"].displayValue,
     tbt: a["total-blocking-time"].displayValue,
     fcpObservado: Math.round(m.observedFirstContentfulPaint),
-    elemento: lcp[0]?.items?.[0]?.node?.snippet?.slice(0, 120) ?? "?",
-    fases: (lcp[1]?.items ?? []).map((f) => `${f.phase} ${Math.round(f.timing)}ms`).join(", "),
+    elemento: nodo?.snippet?.slice(0, 120) ?? "?",
+    fases: tablaDeFases.map((f) => `${f.label} ${Math.round(f.duration)}ms`).join(", "),
   });
 }
 

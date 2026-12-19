@@ -20,15 +20,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
-      - uses: actions/cache@v6
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-          restore-keys: bun-${{ runner.os }}-
-      - run: bun install --frozen-lockfile
+      - uses: ./.github/actions/preparar-bun
       - run: bun fmt --check
       - run: bun test
       - run: bun run lint
@@ -40,16 +32,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
       # Sin setup-node: Next, Playwright y Lighthouse corren sobre Bun, igual que en Vercel (ADR 0006).
-      - uses: actions/cache@v6
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-          restore-keys: bun-${{ runner.os }}-
-      - run: bun install --frozen-lockfile
+      - uses: ./.github/actions/preparar-bun
       # Caché de Turbopack entre corridas: solo recompila lo que cambió.
       - uses: actions/cache@v6
         with:
@@ -77,8 +61,12 @@ jobs:
           name: playwright-report
           path: test-results
           retention-days: 7
+      # El CLI de Lighthouse CI sobre Bun (la action de treosh trae su propio Node). Lee lighthouserc.json.
       - name: "Lighthouse (móvil: rendimiento, accesibilidad, buenas prácticas y SEO ≥ 90 obligatorios)"
-        uses: treosh/lighthouse-ci-action@v12
+        run: bunx --bun @lhci/cli@0.18.0 autorun
+      - uses: actions/upload-artifact@v7
+        if: always()
         with:
-          configPath: ./lighthouserc.json
-          uploadArtifacts: true
+          name: lighthouse
+          path: .lighthouseci
+          retention-days: 7

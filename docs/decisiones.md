@@ -234,4 +234,4 @@ El 18 de diciembre de 2026 se midió el ciclo de pruebas con pnpm, ESLint y `tsc
 
 | # | Decisión | Elegido |
 |---|---|---|
-| 125 | Herramientas | Todo con Bun 1.5, nada con Node ni pnpm: instalar, lint (`bun lint` con la config de ESLint), tipos (`bun check`), formato (`bun fmt`), pruebas unitarias (`bun test`), scripts, Next (`bun --bun`), Playwright, Lighthouse y el runtime de producción en Vercel (`bunVersion`). Lint y tipos bajan de ~13 s a ~2 s. CI en dos trabajos en paralelo con cachés. Sin Rust ni Go (ADR 0004). Ver ADR 0006 |
+| 125 | Herramientas | Todo con Bun 1.5, nada con Node ni pnpm: instalar, lint (`bun lint` con la config de ESLint), tipos (`bun check`), formato (`bun fmt`), pruebas unitarias (`bun test`), scripts, Next (`bun --bun`), Playwright, Lighthouse (CLI de Lighthouse CI, versión 13) y el runtime de producción en Vercel (`bunVersion`). Lint y tipos bajan de ~13 s a ~2 s. CI en dos trabajos en paralelo con cachés. Sin Rust ni Go (ADR 0004). Ver ADR 0006 |
