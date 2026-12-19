@@ -11,7 +11,7 @@ Regla: **un lugar para el negocio, un lugar para el código, un lugar para el di
 | Código y portafolio | **GitHub** (`pieersx`) | Tu vitrina técnica | Gratis |
 | Publicar webs y avances | **Vercel** | Cada rama genera un link de prueba para el cliente | Gratis (Hobby) |
 | Base de datos, login, archivos | **Supabase** | PostgreSQL gestionado, autenticación y tiempo real | Gratis |
-| Diseño de pantallas | **Figma** | Prototipos que el cliente prueba en su celular | Gratis / Pro |
+| Diseño: pantallas, logos y flyers | **Figma** | Prototipos que el cliente prueba en su celular; Claude Code lo lee y lo edita con su conector | Gratis / Pro |
 | Diagramas para el cliente | **FigJam** o **draw.io** | Mapas de recorrido y cronogramas | Gratis |
 | Reuniones | **Cal.com** + Google Meet | El cliente agenda solo | Gratis |
 | Videos de avance | **Loom** | Videos de 2 min en lugar de reuniones | Gratis (límite de minutos) |
@@ -28,6 +28,24 @@ Regla: **un lugar para el negocio, un lugar para el código, un lugar para el di
 | Integración con GitHub | Básica | Excelente |
 
 **⭐ Recomendación:** empieza con **Notion + GitHub Projects**. Agrega Linear solo si llegas a 3 o más proyectos a la vez o trabajas con otra persona. Dos gestores de tareas desde el día uno es duplicar trabajo.
+
+## Diseño gráfico: qué va en Figma y qué en código (decisión 106)
+
+Regla: **si es único y el Cliente lo tiene que aprobar, Figma; si cambia seguido o se repite, código.** Siempre se entrega un archivo estándar.
+
+| Pieza | Dónde se hace | Qué entregas |
+|---|---|---|
+| Logo | Figma | SVG, PNG y favicon |
+| Flyer de un Evento con datos que cambian | Código (HTML a PNG con Playwright, `pnpm og`) | PNG en cada medida |
+| Flyer o post único | Figma | PNG |
+| Tarjeta de presentación | Figma o HTML a PDF | PDF con sangrado |
+| Foto de producto | La del Cliente, con el fondo quitado (`sharp`, `rembg`) | WebP para la web |
+| Fondos y ambientes | IA de imágenes, con aviso de créditos y licencia en `CREDITOS.md` | WebP |
+| Piezas que el Cliente edita solo | Canva, en la cuenta del Cliente | 3 plantillas |
+
+- **No se usan** Midjourney, Illustrator ni Photoshop: Claude Code no los controla. Si un Cliente exige `.ai` o `.psd`, se abre el SVG en Illustrator o Affinity y se guarda ahí.
+- **Impresión seria** (CMYK, gigantografías): se exporta SVG o PDF y la imprenta lo convierte.
+- **Figma:** el conector crea y edita archivos aunque el asiento diga «View». Un equipo o proyecto por Cliente antes de trabajar con uno real.
 
 ## Estructura en Notion (créala una vez)
 

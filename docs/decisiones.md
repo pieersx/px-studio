@@ -35,7 +35,7 @@
 
 | # | Decisión | Elegido |
 |---|---|---|
-| 16 | Imágenes | Fotos de stock reales (Unsplash/Pexels, licencia comercial libre) + Flyers diseñados en código; IA solo como último recurso. Con Clientes reales, sus propias fotos |
+| 16 | Imágenes | Fotos de stock reales (Unsplash/Pexels, licencia comercial libre) + Flyers diseñados en código; IA solo como último recurso. Con Clientes reales, sus propias fotos (la 106 ajusta lo de la IA y los Flyers solo en código) |
 | 17 | Landing | Mostrar en lugar de explicar: hero con 3 celulares con las Demos en movimiento, Catálogo con capturas grandes, Paquetes en una franja y Contacto. ~60% menos texto |
 | 18 | Datos de las Demos | Sin base de datos: el ciclo completo se simula en el navegador y la Vista del dueño recibe en vivo lo que hace el Usuario final. La base de datos real va en el kit para Clientes |
 | 19 | Discoteca | Flyer grande, Cupos que bajan, precio por etapas, combos de Box y pago en 2 toques. En Clientes reales, los Cupos siempre verdaderos |
@@ -52,7 +52,7 @@
 | 25 | WhatsApp | Pro: enlaces `wa.me`. Premium: WhatsApp Cloud API con plantillas utility, costo en el Mantenimiento. Correos con Resend |
 | 26 | Kit base | Se extrae del primer Cliente que pague; mientras tanto, `docs/arquitectura-referencia.md` |
 | 27 | Imágenes | Fotos con licencia libre para uso comercial, descargadas a `public/demos/` con autor y licencia en `CREDITOS.md` |
-| 28 | IA de respaldo | Máximo 3–4 imágenes con Figma AI, solo si no hay alternativa en stock |
+| 28 | IA de respaldo | Máximo 3–4 imágenes con Figma AI, solo si no hay alternativa en stock (la 106 quita ese tope para fondos y ambientes; los créditos de Figma AI son pocos, así que sigue el aviso antes de usarlos) |
 | 29 | Facturación SUNAT | Fuera de las Demos; agregado del Paquete Premium con un proveedor autorizado elegido con el contador del Cliente |
 
 ## Ronda 5: Demo insignia (grill-with-docs)
@@ -188,3 +188,15 @@ Las reglas de 90 son un piso: evitan que una Demo sea lenta o inaccesible, pero 
 | 103 | Reglas medibles | Cada regla medible de `calidad-visual.md` tiene su prueba: textos encimados (ya existe), escala de 5 tamaños (#11), exactamente 3 momentos de animación (#12) y botones de 44 px en celular (ticket nuevo). En la checklist queda lo que depende del ojo |
 | 104 | Checklist | `calidad-visual.md` sigue a las decisiones vigentes: un color de acento por Evento o por Cliente (67) y exactamente 3 momentos de animación por Demo (tabla de puntaje) |
 | 105 | Dónde va | Estas decisiones y la Ronda 13 las une Piers con sus cambios pendientes; Lighthouse, la checklist y los tickets van en una rama y un PR aparte desde `main`, después de unir la #14 |
+
+## Ronda 14: herramientas de diseño, Ficha de producto y kit visual (grill-with-docs)
+
+El 18 de diciembre de 2026 Piers preguntó qué usar para logos, flyers, imágenes y fichas de producto como freelance, con Claude Code. Se probó el conector de Figma: crea y edita diseños aunque el asiento diga «View» (archivo de prueba «Demo PX Studio»). Lo visual entra por los ojos y es lo que vende; lo que no se puede medir se compara, y lo que sí, tiene prueba (103).
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 106 | Herramientas de diseño | **Figma** es la herramienta principal para logos, flyers únicos y prototipos que el Cliente aprueba. El **código** (HTML a PNG con Playwright, SVG) se usa para piezas que se repiten (Flyers de Eventos, vistas previas). Se entrega siempre un archivo estándar: SVG, PNG o PDF. **Canva** solo como regalo al Cliente (3 plantillas editables en su cuenta). No se usan Midjourney ni Adobe: Claude Code no los controla. La IA de imágenes sirve para fondos y ambientes, con aviso de créditos y su licencia anotada en `CREDITOS.md`; las fotos de producto son siempre reales. Ajusta la 16 y la 28 |
+| 107 | Ficha de producto | Piso obligatorio de toda Ficha de producto (término nuevo del glosario, no «tarjeta de producto»): título `h3`, foto con `alt` del producto, nombre de 2 o más palabras, precio en soles con números tabulares, botón de agregar de 44 px con nombre accesible. Nada de estrellas, descuentos ni tiempos inventados: solo datos que el Cliente real pueda llenar («El más pedido», «Combo», «Listo en 20 min»), como la 19 con los Cupos. Un revisor automático lo vigila (ticket nuevo) |
+| 108 | Qué vende | Se vende con la Demo a la medida en su celular, cifras que se comprueban (Lighthouse ≥ 90, ≤ 3 toques para comprar) y la Vista del dueño con pedidos en vivo. La teoría de UX se aplica sin nombrarla |
+| 109 | Kit visual | Sección nueva en `calidad-visual.md`: tipografía como imagen con una display por Rubro, un acento por Cliente sacado de su producto, gradientes de material del Rubro preparados como imagen (los genéricos siguen prohibidos), exactamente 3 momentos de animación, un solo 3D por proyecto (CSS 3D primero; React Three Fiber solo para un producto girable, con tope de ~300 KB e imagen fija de respaldo, como la 86) y foto real a sangre |
+| 110 | Brostería | Idea visual candidata: **«Brasa»** (fondo oscuro con calor de parrilla, titulares enormes en crema, combo girable como único 3D) con los precios como sticker. Se decide en la sesión de la brostería con prototipo en el celular (como la 32). Esta sesión solo deja reglas y tickets, no toca su código (respeta la 66 y el orden de las Demos) |

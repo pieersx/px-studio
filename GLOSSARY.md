@@ -120,6 +120,10 @@ Palabras que comparten las Demos de los tres Rubros. Cada proyecto de Cliente te
 La parte de una Demo donde el Cliente ve llegar en vivo los pedidos, reservas o ventas que hace el Usuario final.
 _Avoid_: Admin, backoffice, dashboard
 
+**Ficha de producto**:
+Lo que el Usuario final ve de un producto en la carta o el catálogo del Cliente: foto, nombre, precio, etiqueta y botón de agregar.
+_Avoid_: Tarjeta de producto, card, item
+
 **Flyer**:
 La pieza gráfica de un Evento o promoción, con foto, fecha y precio, pensada para compartirse.
 _Avoid_: Banner, afiche, poster
