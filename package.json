@@ -8,13 +8,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
-    "verificar": "pnpm lint && pnpm typecheck && pnpm build && pnpm test:e2e",
+    "typecheck": "next typegen && tsc --noEmit",
+    "verificar": "pnpm lint && pnpm typecheck && pnpm comprobar:docs && pnpm build && pnpm test:e2e",
     "lh": "node scripts/lh.mjs",
     "capturas": "node scripts/capturas.mjs",
     "prepare": "git config core.hooksPath .githooks",
     "og": "node scripts/orbita-og.mjs",
-    "capturas:portada": "node scripts/capturas-portada.mjs"
+    "capturas:portada": "node scripts/capturas-portada.mjs",
+    "documentos": "node scripts/documentos.mjs",
+    "comprobar:docs": "node scripts/comprobar-docs.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

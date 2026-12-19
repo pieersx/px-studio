@@ -18,6 +18,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm comprobar:docs
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium webkit
       - name: E2E y accesibilidad (Playwright + axe)

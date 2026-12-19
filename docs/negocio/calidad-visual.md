@@ -4,7 +4,7 @@ Lo que delata a una web generada en serie: degradados morados, tarjetas de vidri
 
 ## Prohibido (si aparece, se rehace)
 
-- Degradados morado-azul genéricos y "manchas" de color difuminadas detrás del hero.
+- Degradados genéricos (morado-azul) y "manchas" de color difuminadas detrás del hero. Sí se permiten los **gradientes de material del Rubro** (brasa, luz de neón, madera), preparados como imagen (ver «Kit visual»).
 - Tarjetas de vidrio (glassmorphism) con un icono arriba y dos líneas de texto.
 - La grilla de "3 beneficios" con iconos, y secciones que repiten el mismo molde.
 - Hero centrado con titular genérico + subtítulo largo + dos botones.
@@ -30,6 +30,33 @@ Antes de dar por terminada una pantalla:
 3. Captura en celular junto a otra web del rubro: ¿la nuestra se ve más cuidada y más propia?
 4. Con "reducir movimiento" activado, ¿sigue funcionando y se ve bien?
 5. Lighthouse móvil ≥ 90 en rendimiento, accesibilidad, buenas prácticas y SEO, y axe sin errores graves.
+
+## Kit visual: lo que hace que se vea innovadora y propia
+
+Lo visual es lo que vende. Todo cabe dentro de las reglas de abajo (Lighthouse ≥ 90, exactamente 3 momentos de animación, 3D con imagen fija de respaldo).
+
+| Elemento | Qué se hace | Límite |
+|---|---|---|
+| Tipografía | Una display con carácter para titulares, tratada como imagen (gigante, recortada, letras que reaccionan al toque), y una neutra para el texto. Una display distinta por Rubro | Máximo 2 familias, subconjunto latino. La licencia de las de Fontshare se verifica antes de venderlas (ticket #18) |
+| Color | Un acento por Cliente, sacado de su producto (brasa y crema, no un rojo cualquiera) | Contraste AA |
+| Gradientes | De material del Rubro: brasa, luz de neón, humo, madera. Se preparan como imagen con `scripts/`, no con `blur` ni mezclas en el navegador | Regla de `CODING_STANDARDS.md` sobre lo que se pinta primero |
+| Animación | Exactamente 3 momentos con sentido (p. ej. el producto vuela al pedido, el pedido se arma, el estado avanza) | Respeta «reducir movimiento» |
+| 3D | Uno por proyecto. CSS 3D con Motion primero; React Three Fiber solo para un producto girable que lo justifique | Va después del primer pantallazo, nunca en lo que se pinta primero (`CODING_STANDARDS.md`). ~300 KB de JS como tope, carga al final, imagen fija en celulares lentos o con movimiento reducido (decisión 86) |
+| Foto | La del Cliente, con el fondo quitado, grande y a sangre, como cartel | WebP y `sizes` correctos |
+| Scroll narrativo | Lenis y GSAP solo en la landing de PX Studio, no en la carta de un Cliente | La carta se usa con el pulgar y tiene que ser rápida |
+
+## Ficha de producto: el piso (no es lo que te diferencia)
+
+Una Ficha de producto es lo que el Usuario final ve de un producto (ver `GLOSSARY.md`). Estas reglas evitan perder puntos; lo que impresiona es el kit visual.
+
+- [ ] **Título `h3`** con el nombre descriptivo del producto, de 2 o más palabras («Combo Brasa 1/4 con papas», no «Combo»).
+- [ ] **Foto con `alt`** que nombra el producto.
+- [ ] **Precio en soles** con números tabulares; si hay precio anterior, se muestra junto al actual.
+- [ ] **Botón de agregar** de 44 px como mínimo y con nombre accesible («Agregar Combo Brasa»).
+- [ ] **Solo datos reales:** nada de estrellas, descuentos ni tiempos inventados. Se usan señales que el Cliente sí puede dar: «El más pedido», «Combo», «Listo en 20 min».
+- [ ] La jerarquía visual separa nombre, precio y botón sin leer: el precio y el botón destacan; el resto, no.
+
+Las 5 primeras (que suman 6 reglas medibles) las vigila un revisor automático (ticket #19); la última depende del ojo.
 
 ## Tabla de puntaje para competir (Demo insignia)
 
@@ -86,6 +113,6 @@ Fuente: revisión en el navegador del 18 de diciembre de 2026. Las celdas "Sin m
 | Scroll suave | **Lenis** | Landings editoriales (no en paneles) |
 | Iconos | **Lucide** | Siempre, en lugar de emojis |
 | Gráficos del panel | **Recharts** o **Tremor** | Reportes de ventas |
-| 3D (opcional) | **React Three Fiber** | Solo si el cliente lo justifica (discoteca, producto) |
+| 3D (opcional) | CSS 3D con Motion; **React Three Fiber** solo para un producto girable | Solo si el cliente lo justifica (discoteca, producto), con tope y respaldo estático (decisión 86) |
 
 > ⚠️ Más librerías no es más calidad. La calidad viene de la tipografía, el espacio y los textos reales.

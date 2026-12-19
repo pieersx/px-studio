@@ -244,7 +244,6 @@ export function Footer() {
       </span>
       <span className="flex gap-6">
         <a href={site.github} className="hover:text-ink">GitHub</a>
-        <a href={site.instagram} className="hover:text-ink">Instagram</a>
         <Link href="/card" className="hover:text-ink">Tarjeta</Link>
         <a href={`mailto:${site.email}`} className="hover:text-ink">{site.email}</a>
       </span>

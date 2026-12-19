@@ -50,3 +50,6 @@ next-env.d.ts
 
 # Capturas locales de pnpm capturas
 /capturas
+
+# PDFs de Clientes (llevan datos personales): no se suben
+/documentos-generados

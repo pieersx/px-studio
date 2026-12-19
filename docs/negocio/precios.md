@@ -58,3 +58,27 @@ Precio = (horas estimadas × tarifa por hora) × 1.25 de margen por imprevistos
 | Correo con tu dominio (Google Workspace o Zoho) | Desde unos pocos dólares al mes por usuario |
 
 Traslada estos costos al cliente dentro del mantenimiento.
+
+## Contraste con el mercado (18-dic-2026)
+
+Búsqueda web del 18-dic-2026. **Las fuentes son sobre todo comerciales** (una agencia de Lima y GoDaddy), no un estudio independiente: úsalas como orientación, no como verdad.
+
+| Referencia | Rango | Fuente |
+|---|---|---|
+| Web informativa de 1 página (hasta 5 secciones) | S/ 600 – 2,500 | [kom.pe](https://kom.pe/cuanto-cuesta-una-pagina-web-en-lima-precios-reales-por-tipo/) |
+| Web corporativa 5–10 páginas con freelance | S/ 1,500 – 6,000 (agencia: 5,000 – 20,000) | [kom.pe](https://kom.pe/freelance-vs-agencia-web-lima/) |
+| Tienda virtual básica en Lima | S/ 2,250 – 3,500 | [kom.pe](https://kom.pe/cuanto-cuesta-tienda-virtual-lima/) |
+| Restaurante con reservas en línea y carta | S/ 4,000 – 8,000 | [GoDaddy](https://www.godaddy.com/resources/latam/clientes/conoce-cuanto-cuesta-una-pagina-web) |
+
+**Lectura:** tus paquetes Básico (900–1,500), Pro (2,500–4,500) y Premium (6,000+) están dentro del mercado, y **no recomiendo cambiarlos todavía**. Precios por debajo de S/ 1,000 suelen dejar fuera cosas necesarias (SEO, accesibilidad, backups): no bajes de ese piso. Sube el precio cuando cierres 3–5 clientes sin negociar. No tengo tu meta de clientes del primer mes, así que no propongo un ajuste con esa base.
+
+## Retención del impuesto (verifica en SUNAT)
+
+- Si el Cliente es **agente de retención** y el recibo supera **S/ 1,500**, se retiene el **8%** del importe. Cotiza siempre el monto **bruto** (el contrato lo dice).
+- Hay **suspensión de retenciones** para independientes con ingresos de cuarta categoría hasta **S/ 4,010 al mes** (S/ 48,125 al año, según medios; confirma el tope en SUNAT). Se solicita en SUNAT Virtual y no elimina la obligación de emitir el recibo.
+- Fuentes: [SUNAT](https://personas.sunat.gob.pe/trabajador-independiente/suspension-retenciones), [Infobae](https://www.infobae.com/peru/2026/06/21/suspension-de-cuarta-categoria-quienes-pueden-pedirla-y-como-hacerlo/), [Modelo.pe](https://modelo.pe/blog/retencion-cuarta-categoria-2026-cuando-aplica-8-por-ciento/).
+- 📌 Confírmalo con un contador antes de tu primer cobro grande.
+
+## Documentos del Cliente
+
+Contrato: [terminos-y-condiciones.md](terminos-y-condiciones.md) · Materiales: [materiales-del-cliente.md](materiales-del-cliente.md) · Entrega: [capacitacion-y-entrega.md](capacitacion-y-entrega.md) · Tecnología: [tecnologia-segun-necesidad.md](tecnologia-segun-necesidad.md)
