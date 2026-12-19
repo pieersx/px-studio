@@ -15,6 +15,28 @@ test("el color del flyer pinta el botón de compra y cambia con el Evento", asyn
   await expect(page).toHaveURL(/\/demos\/discoteca\/ano-nuevo$/);
 });
 
+// El color de cada Evento según el spec de la Ronda 9; ningún nivel de Box puede repetirlo.
+const colorDelEvento = [
+  { slug: "salsa-brava", color: "rgb(255, 106, 19)" },
+  { slug: "noche-neon", color: "rgb(255, 46, 147)" },
+  { slug: "perreo-navideno", color: "rgb(25, 224, 122)" },
+  { slug: "ano-nuevo", color: "rgb(255, 230, 0)" },
+];
+
+for (const { slug, color } of colorDelEvento) {
+  test(`el Box elegido se pinta con el color del Evento y ningún nivel lo repite: ${slug}`, async ({ page }) => {
+    await irA(page, `/demos/discoteca/${slug}`);
+    await page.getByRole("button", { name: /^Box P1, Silver/ }).click();
+    const techo = page.locator('[role=button][aria-pressed=true] polygon.borde');
+    await expect.poll(() => techo.evaluate((el) => getComputedStyle(el).fill)).toBe(color);
+
+    const leyenda = page.getByRole("listitem").filter({ hasText: /^(Silver|Gold|Black), S\// });
+    await expect(leyenda).toHaveCount(3);
+    const colores = await leyenda.locator("span").evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
+    expect(colores).not.toContain(color);
+  });
+}
+
 test("deslizar el flyer pasa al Evento siguiente", async ({ page }) => {
   await irA(page, "/demos/discoteca");
   const caja = (await page.getByRole("article", { name: /^Flyer de NOCHE NEÓN/ }).boundingBox())!;

@@ -21,6 +21,20 @@ export const C = {
 /** titulo: color que tiñe la foto del flyer y pinta la página (botones, cupos, hojas, Pase). banda: segundo color (fecha, precio del flyer, VIP). */
 export type Tinta = { titulo: string; banda: string };
 
+/** El tipo de una Entrada. No confundir con TipoVenta: lo que se vendió, una Entrada o un Box. */
+export type TipoEntrada = "general" | "vip";
+
+/** Precio y Cupo de un tipo de Entrada en un Evento. */
+export type CupoEntrada = { precio: number; cupo: number; vendidas: number };
+
+/** Lo que cambia entre General y VIP: nombre en pantalla y en la Venta, color de su Cupo y su nota. */
+export const tiposDeEntrada: Record<TipoEntrada, { nombre: string; tinta: keyof Tinta; nota: string }> = {
+  general: { nombre: "General", tinta: "titulo", nota: "Entras hasta la 1 a. m." },
+  vip: { nombre: "VIP", tinta: "banda", nota: "Con pulsera y zona elevada." },
+};
+
+export const TIPOS_DE_ENTRADA = Object.keys(tiposDeEntrada) as TipoEntrada[];
+
 export type Noche = {
   id: string;
   /** Parte final del link del Evento: /demos/discoteca/<slug>. */
@@ -36,9 +50,7 @@ export type Noche = {
   genero: string;
   lineup: { rol: string; quien: string }[];
   tinta: Tinta;
-  general: { precio: number; cupo: number; vendidas: number };
-  vip: { precio: number; cupo: number; vendidas: number };
-};
+} & Record<TipoEntrada, CupoEntrada>;
 
 export const noches: Noche[] = [
   {
@@ -140,10 +152,11 @@ export type Nivel = "silver" | "gold" | "black";
 export type Zona = "pista" | "mezzanine" | "terraza";
 
 // El Box se separa pagando el adelanto por la web; el resto del precio se paga en el local.
+// color: el del nivel en el Plano. Ninguno repite el color de un Evento: el Box elegido se pinta con ese (decisión 67).
 export const niveles: Record<Nivel, { nombre: string; precio: number; adelanto: number; personas: number; incluye: string[]; color: string }> = {
   silver: { nombre: "Silver", precio: 350, adelanto: 100, personas: 6, incluye: ["1 botella de ron", "6 Entradas", "Mixers sin límite"], color: "#E6E6E6" },
-  gold: { nombre: "Gold", precio: 600, adelanto: 150, personas: 10, incluye: ["2 botellas premium", "10 Entradas", "Vista a la cabina"], color: "#FFE600" },
-  black: { nombre: "Black", precio: 1100, adelanto: 300, personas: 15, incluye: ["Champagne y 2 premium", "15 Entradas", "Ingreso por puerta VIP"], color: "#FF2E93" },
+  gold: { nombre: "Gold", precio: 600, adelanto: 150, personas: 10, incluye: ["2 botellas premium", "10 Entradas", "Vista a la cabina"], color: "#D4AF37" },
+  black: { nombre: "Black", precio: 1100, adelanto: 300, personas: 15, incluye: ["Champagne y 2 premium", "15 Entradas", "Ingreso por puerta VIP"], color: "#8B5CF6" },
 };
 
 export const zonas: { id: Zona; nombre: string }[] = [
@@ -184,10 +197,13 @@ export const boxes = (Object.keys(niveles) as Nivel[]).map((id) => ({
 
 // ---------- Ventas en vivo ----------
 
+/** Lo que se vendió: una o varias Entradas, o un Box. */
+export type TipoVenta = "entrada" | "box";
+
 export type Venta = {
   id: string;
   hora: string;
-  tipo: "entrada" | "box";
+  tipo: TipoVenta;
   detalle: string;
   cantidad: number;
   total: number;
