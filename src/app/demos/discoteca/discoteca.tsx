@@ -10,7 +10,7 @@ import { shortId, useLive } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
 import { C, KEY, NOCHE_INICIAL, TIPOS_DE_ENTRADA, niveles, noches, plano, textoSobre, tiposDeEntrada, zonas, type Box, type Noche, type TipoEntrada, type Venta, type Zona } from "./data";
 import { ChipsDeEvento } from "./chips";
-import { codigoPase, resumenDelEvento, restoPorCobrar } from "./cuentas";
+import { codigoPase, horaDeVenta, resumenDelEvento, restoPorCobrar } from "./cuentas";
 import { Flyer } from "./flyer";
 import { LogoOrbita } from "./logo";
 import { Plano, type EstadoBox } from "./plano";
@@ -301,7 +301,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
     if (!pedido) return;
     const venta: Venta = {
       id: shortId(),
-      hora: new Date().toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" }),
+      hora: horaDeVenta(new Date()),
       tipo: pedido.tipo,
       detalle: pedido.tipo === "entrada" ? tiposDeEntrada[pedido.tipoEntrada].nombre : `Box ${niveles[pedido.box.nivel].nombre}`,
       cantidad: pedido.tipo === "entrada" ? pedido.cantidad : niveles[pedido.box.nivel].personas,
@@ -309,6 +309,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
       metodo,
       cliente: "Cliente web",
       live: true,
+      momento: Date.now(),
       noche: pedido.noche.id,
       box: pedido.tipo === "box" ? pedido.box.id : undefined,
     };

@@ -197,7 +197,12 @@ export type Venta = {
   metodo: string;
   cliente: string;
   noche: string;
+  /** Hecha por el Usuario final en la web de la Demo. */
   live?: boolean;
+  /** Simulada en vivo en la Vista del dueño para que la Demo se vea con movimiento (decisión 113). */
+  simulada?: boolean;
+  /** Cuándo llegó (ms), para ordenar juntas las ventas de la web y las simuladas. */
+  momento?: number;
   box?: string;
 };
 
@@ -213,7 +218,7 @@ const ejemplo: Record<string, { general: number[]; vip: number[]; boxes: string[
 };
 
 // Nombres de Usuarios finales de ejemplo.
-const nombres = ["Camila R.", "Luis F.", "Andrea P.", "Grupo Sebas", "Diego M.", "Fiorella T.", "Renzo Q.", "Mariana L.", "Kevin H.", "Lucía V.", "Jhon C.", "Valeria S."];
+export const nombres = ["Camila R.", "Luis F.", "Andrea P.", "Grupo Sebas", "Diego M.", "Fiorella T.", "Renzo Q.", "Mariana L.", "Kevin H.", "Lucía V.", "Jhon C.", "Valeria S."];
 
 function ventasDeEjemplo(n: Noche): Venta[] {
   const { general, vip, boxes } = ejemplo[n.id];

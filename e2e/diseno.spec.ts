@@ -56,6 +56,31 @@ for (const ruta of rutas) {
   });
 }
 
+// Ticket #23: los dígitos de la Vista del dueño son contenido generado y el revisor de textos no los ve.
+// Aquí se mide la cifra dibujada mientras rueda: una sola línea y dentro de su tarjeta.
+test("las cifras de la Vista del dueño no se parten ni se salen mientras ruedan", async ({ page }) => {
+  await page.clock.install();
+  await irA(page, "/demos/discoteca/dueno", { conMovimiento: true });
+  // Llega una venta de ejemplo y se mide apenas aparece: la vuelta de los dígitos es una transición CSS de 0,9 s
+  // en tiempo real (el reloj falso solo adelanta los temporizadores de la página).
+  await page.clock.fastForward(10_400);
+  await expect(page.getByRole("region", { name: "Últimas ventas" }).getByText("Ejemplo")).toBeVisible();
+  const problemas = await page.evaluate(() =>
+    [...document.querySelectorAll("dl .cifra")].flatMap((cifra) => {
+      const r = cifra.getBoundingClientRect();
+      // El espacio del texto es el de su <dd>, ya sin el relleno de la tarjeta.
+      const tarjeta = cifra.closest("dd")!.getBoundingClientRect();
+      const letra = parseFloat(getComputedStyle(cifra).fontSize);
+      const texto = cifra.previousElementSibling!.textContent;
+      return [
+        ...(r.height > letra * 1.5 ? [`se parte: ${texto}`] : []),
+        ...(r.right > tarjeta.right || r.left < tarjeta.left ? [`se sale de su tarjeta: ${texto}`] : []),
+      ];
+    }),
+  );
+  expect(problemas).toEqual([]);
+});
+
 test("sin textos encimados en las hojas de la discoteca: compra, Box y Pase", async ({ page }) => {
   // Recorre cuatro pantallas y un pago: en WebKit, con todas las pruebas en paralelo, pasa de 30 s.
   test.setTimeout(60_000);

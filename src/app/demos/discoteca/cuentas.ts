@@ -1,10 +1,13 @@
 // Las cuentas de un Evento viven aquí y solo aquí: la portada (Cupos y Plano), el Pase
 // y la Vista del dueño leen el mismo resumen, hecho a partir de las ventas.
 
-import { NOCHE_INICIAL, TIPOS_DE_ENTRADA, niveles, plano, tiposDeEntrada, ventasEjemplo, type Nivel, type Noche, type TipoEntrada, type Venta } from "./data";
+import { NOCHE_INICIAL, TIPOS_DE_ENTRADA, niveles, nombres, plano, tiposDeEntrada, ventasEjemplo, type Nivel, type Noche, type TipoEntrada, type Venta } from "./data";
 
 /** El código del Pase: el mismo para el QR y para el texto impreso, así en la puerta se puede escanear o escribir a mano. */
 export const codigoPase = (venta: Venta) => `ORB-${venta.id}`;
+
+/** La hora de una Venta como la muestran todas las listas: 24 horas, "20:17". */
+export const horaDeVenta = (momento: Date) => momento.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 /** Lo que falta cobrar en el local: en un Box, su precio menos el Adelanto pagado; una Entrada se paga completa. */
 export function restoPorCobrar(venta: Venta) {
@@ -13,11 +16,46 @@ export function restoPorCobrar(venta: Venta) {
   return box ? niveles[box.nivel].precio - venta.total : 0;
 }
 
-/** Las ventas de un Evento, de la más reciente a la más antigua: primero las de la web (en vivo), luego las de ejemplo. */
+/**
+ * Las ventas de un Evento, de la más reciente a la más antigua: primero las en vivo (de la web y
+ * las simuladas, por orden de llegada), luego las de ejemplo de antes de abrir la Demo.
+ */
 export function ventasDelEvento(noche: Noche, enVivo: Venta[]): Venta[] {
   // Las ventas guardadas antes de que cada venta tuviera su Evento cuentan para el Evento inicial.
   const delEvento = (v: Venta) => (v.noche ?? NOCHE_INICIAL) === noche.id;
-  return [...enVivo.filter(delEvento).reverse(), ...ventasEjemplo.filter(delEvento).reverse()];
+  const porLlegada = enVivo.filter(delEvento).sort((a, b) => (a.momento ?? 0) - (b.momento ?? 0));
+  return [...porLlegada.reverse(), ...ventasEjemplo.filter(delEvento).reverse()];
+}
+
+/**
+ * Una venta de ejemplo nueva para un Evento (decisión 113): una Entrada General o VIP, o el Adelanto
+ * de un Box libre. Nunca pasa un Cupo ni toma un Box ya separado; null si el Evento ya está lleno.
+ */
+export function ventaSimulada(noche: Noche, enVivo: Venta[], ahora = new Date(), azar = Math.random): Venta | null {
+  const { entradas, ocupados } = resumenDelEvento(noche, enVivo);
+  const opciones = [
+    ...entradas.filter((e) => e.vendidas < e.cupo).map((e) => ({ tipo: "entrada" as const, entrada: e })),
+    ...plano.filter((b) => !ocupados.has(b.id)).map((box) => ({ tipo: "box" as const, box })),
+  ];
+  if (opciones.length === 0) return null;
+
+  const elegida = opciones[Math.floor(azar() * opciones.length)];
+  const comun = {
+    id: Math.floor(azar() * 36 ** 5).toString(36).toUpperCase().padStart(5, "0"),
+    hora: horaDeVenta(ahora),
+    metodo: azar() < 0.65 ? "Yape" : "Tarjeta",
+    cliente: nombres[Math.floor(azar() * nombres.length)],
+    noche: noche.id,
+    simulada: true,
+    momento: ahora.getTime(),
+  };
+  if (elegida.tipo === "box") {
+    const nivel = niveles[elegida.box.nivel];
+    return { ...comun, tipo: "box", detalle: `Box ${nivel.nombre}`, cantidad: nivel.personas, total: nivel.adelanto, box: elegida.box.id };
+  }
+  const { tipo, vendidas, cupo } = elegida.entrada;
+  const cantidad = 1 + Math.floor(azar() * Math.min(4, cupo - vendidas));
+  return { ...comun, tipo: "entrada", detalle: tiposDeEntrada[tipo].nombre, cantidad, total: cantidad * noche[tipo].precio };
 }
 
 export type Resumen = {

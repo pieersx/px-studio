@@ -1,20 +1,70 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { RotateCcw } from "lucide-react";
 import { useLive } from "@/components/demos/live";
-import { C, KEY, NOCHE_INICIAL, niveles, nombreDelEvento, noches, tiposDeEntrada, type Venta } from "../data";
+import { C, KEY, NOCHE_INICIAL, niveles, nombreDelEvento, noches, tiposDeEntrada, type Noche, type Venta } from "../data";
 import { ChipsDeEvento } from "../chips";
-import { resumenDelEvento } from "../cuentas";
+import { resumenDelEvento, ventaSimulada } from "../cuentas";
+import "./cifra.css";
 
 const soles = (n: number) => `S/ ${n.toLocaleString("es-PE")}`;
+
+/** Una cifra cuyos dígitos ruedan (cifra.css). Cada columna se identifica desde la derecha, así una cifra que gana un dígito no reinicia las demás. */
+function Cifra({ texto }: { texto: string }) {
+  const letras = [...texto];
+  return (
+    <>
+      <span className="sr-only">{texto}</span>
+      <span className="cifra" aria-hidden style={{ "--n": letras.length } as CSSProperties}>
+        {letras.map((c, i) => (
+          <span key={letras.length - i}>
+            {/\d/.test(c) ? <span className="cifra-rueda" style={{ "--d": c } as CSSProperties} /> : <span className="cifra-signo" data-c={c} />}
+          </span>
+        ))}
+      </span>
+    </>
+  );
+}
+
+/** La primera venta simulada llega a los 10 s de abrir un Evento; las siguientes, cada 8–15 s. */
+const PRIMERA_VENTA_MS = 10_000;
+const siguienteVenta = () => 8_000 + Math.random() * 7_000;
+
+/**
+ * Ventas de ejemplo que llegan solas al Evento abierto (decisión 113). Viven solo en esta pantalla:
+ * no se guardan, así que la portada y las otras pestañas no las ven y se borran al recargar.
+ */
+function useVentasSimuladas(noche: Noche, web: Venta[]) {
+  const [simuladas, setSimuladas] = useState<Venta[]>([]);
+  useEffect(() => {
+    let espera: ReturnType<typeof setTimeout>;
+    const programar = (ms: number) => {
+      espera = setTimeout(() => {
+        setSimuladas((s) => {
+          const venta = ventaSimulada(noche, [...web, ...s]);
+          return venta ? [...s, venta] : s;
+        });
+        programar(siguienteVenta());
+      }, ms);
+    };
+    programar(PRIMERA_VENTA_MS);
+    return () => clearTimeout(espera);
+  }, [noche, web]);
+  return { simuladas, borrar: () => setSimuladas([]) };
+}
 
 // La Vista del dueño muestra un Evento a la vez, elegido con sus chips; por defecto, el inicial.
 export function DuenoDiscoteca() {
   const { items: live, clear } = useLive<Venta>(KEY);
   const [noche, setNoche] = useState(() => noches.find((n) => n.id === NOCHE_INICIAL)!);
-  const { ventas, ventasWeb, ingresos, resto, entradas, boxes } = resumenDelEvento(noche, live);
+  const { simuladas, borrar } = useVentasSimuladas(noche, live);
+  const reiniciar = () => {
+    clear();
+    borrar();
+  };
+  const { ventas, ventasWeb, ingresos, resto, entradas, boxes } = resumenDelEvento(noche, [...live, ...simuladas]);
 
   const porTipo = entradas.map((e) => ({ label: `Entradas ${tiposDeEntrada[e.tipo].nombre}`, v: e.vendidas, max: e.cupo }));
   const entradasVendidas = porTipo.reduce((a, x) => a + x.v, 0);
@@ -32,7 +82,7 @@ export function DuenoDiscoteca() {
             <p className="text-[12px] tracking-[0.2em] uppercase" style={{ color: C.lime }}>Vista del dueño · {nombreDelEvento(noche)}</p>
             <h1 className="mt-1 font-display text-[clamp(2rem,5vw,3.2rem)] leading-none uppercase">Ventas en vivo</h1>
           </div>
-          <button onClick={clear} className="flex min-h-11 items-center gap-2 rounded-full border px-4 text-[14px]" style={{ borderColor: C.line }}>
+          <button onClick={reiniciar} className="flex min-h-11 items-center gap-2 rounded-full border px-4 text-[14px]" style={{ borderColor: C.line }}>
             <RotateCcw className="size-4" aria-hidden /> Reiniciar demo
           </button>
         </div>
@@ -45,7 +95,7 @@ export function DuenoDiscoteca() {
           {[["Ingresos", soles(ingresos)], ["Resto por cobrar en el local", soles(resto)], ["Entradas vendidas", `${entradasVendidas}/${cupoEntradas}`], ["Boxes separados", `${boxVend}/${boxTotal}`], ["Ventas web hoy", String(ventasWeb)]].map(([k, v]) => (
             <div key={k} className="rounded-3xl border p-5" style={{ borderColor: C.line, background: C.card }}>
               <dt className="text-[13px]" style={{ color: C.mute }}>{k}</dt>
-              <motion.dd key={v} initial={{ color: C.lime }} animate={{ color: C.fg }} transition={{ duration: 1.2 }} className="mt-1 font-display text-[30px] tabular-nums">{v}</motion.dd>
+              <dd className="cifra-caja mt-1 font-display text-[30px] tabular-nums"><Cifra texto={v} /></dd>
             </div>
           ))}
         </dl>
@@ -83,6 +133,7 @@ export function DuenoDiscoteca() {
                     </span>
                     <span className="flex items-center gap-2">
                       {v.live && <span className="rounded-full px-2 py-0.5 text-[11px] font-bold uppercase" style={{ background: C.lime, color: C.bg }}>Web</span>}
+                      {v.simulada && <span className="rounded-full border px-2 py-0.5 text-[11px] font-bold uppercase" style={{ borderColor: C.line, color: C.mute }}>Ejemplo</span>}
                       <span className="font-display text-[18px] tabular-nums">{soles(v.total)}</span>
                     </span>
                   </motion.li>
