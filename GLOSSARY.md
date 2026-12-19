@@ -126,6 +126,7 @@ _Avoid_: Admin, backoffice, dashboard
 
 **Venta simulada**:
 Una venta inventada que llega sola a la Vista del dueño de una Demo para que se vea con movimiento; en pantalla lleva la marca «Ejemplo». Con un Cliente real no existe: todas las ventas son verdaderas.
+_Nota_: La marca «Ejemplo» es la excepción permitida al _Avoid_ de Demo (decisión 113): ahí nombra una Venta simulada, no la Demo.
 _Avoid_: Venta falsa, venta de prueba, venta fake
 
 **Ficha de producto**:

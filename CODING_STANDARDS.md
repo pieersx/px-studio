@@ -21,6 +21,7 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 - La PR dice cómo se vio en rojo cada prueba nueva: contra qué código o con qué falla forzada. Sin eso, el revisor no puede comprobar la regla anterior.
 - Las pruebas usan los ayudantes de [`e2e/ayudantes.ts`](e2e/ayudantes.ts) para navegar y pagar.
 - Una prueba que espera una animación (el zoom del Plano, un panel que se abre) reintenta con `expect.poll` o `expect(...).toHaveCount(...)`; no usa `waitForTimeout` con un número fijo, porque en la CI (más lenta, y con WebKit) ese número falla a veces.
+- Con `page.clock.install()` el tiempo sigue corriendo después de un `fastForward`: mientras la prueba hace algo lento (pagar en otra pestaña), puede llegar otro temporizador. La prueba busca lo que espera por su marca o su texto, no por su posición en una lista. El reloj falso adelanta los temporizadores de JS, no las transiciones CSS (que corren en tiempo real), y deja a medias las animaciones de Motion: lo que se mide con reloj falso se limita a lo que no anima Motion.
 - Cuando una prueba deja algo fuera de la regla que mide (como `data-fuera-44px`), la misma prueba comprueba que la excepción no crece: un conteo exacto de lo que queda fuera.
 
 ## Material para Clientes
