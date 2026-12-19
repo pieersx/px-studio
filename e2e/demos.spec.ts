@@ -118,6 +118,80 @@ test("discoteca: un Box de otra noche no cuenta en la Vista del dueño", async (
   await expect(page.getByRole("region", { name: "Cupos" }).getByRole("listitem").filter({ hasText: "Box Silver" })).toContainText("2/6");
 });
 
+// Ticket #6: la Vista del dueño muestra cualquier Evento, elegido con los mismos chips de la portada.
+const cupo = (page: Page, nombre: string) => page.getByRole("region", { name: "Cupos" }).getByRole("listitem").filter({ hasText: nombre });
+
+test("discoteca: una Entrada VIP de otro Evento sube su Cupo solo en la Vista del dueño de ese Evento", async ({ page }) => {
+  await irA(page, "/demos/discoteca/ano-nuevo");
+  await page.getByRole("button", { name: /Comprar Entrada/ }).filter({ visible: true }).first().click();
+  await page.getByRole("radio", { name: /VIP/ }).click();
+  await page.getByRole("button", { name: "Pagar S/ 280" }).click();
+  await pagarConYape(page);
+  await expect(page.getByRole("dialog", { name: "Tu pase" }).getByRole("img", { name: /Código QR/ })).toBeVisible({ timeout: 10_000 });
+
+  await irA(page, "/demos/discoteca/dueno");
+  // Por defecto, el Evento inicial (Noche Neón): no cambia nada.
+  await expect(page.getByRole("button", { name: "Sáb 19" })).toHaveAttribute("aria-pressed", "true");
+  await expect(cupo(page, "Entradas VIP")).toContainText("14/20");
+
+  await page.getByRole("button", { name: "Mié 31" }).click();
+  await expect(cupo(page, "Entradas VIP")).toContainText("11/30");
+  await expect(cupo(page, "Entradas General")).toContainText("38/120");
+});
+
+const cifra = async (page: Page, nombre: string) =>
+  Number((await page.locator("dl > div").filter({ has: page.getByRole("term").getByText(nombre, { exact: true }) }).getByRole("definition").innerText()).replace(/[^\d]/g, ""));
+
+test("discoteca: un Box suma a los Ingresos solo su Adelanto y el resto queda por cobrar en el local", async ({ page }) => {
+  await irA(page, "/demos/discoteca/dueno");
+  const ingresosAntes = await cifra(page, "Ingresos");
+  const restoAntes = await cifra(page, "Resto por cobrar en el local");
+
+  await irA(page, "/demos/discoteca");
+  await page.getByRole("button", { name: "Mezzanine VIP", exact: true }).click();
+  await page.getByRole("button", { name: /^Box M2, Gold/ }).click();
+  await page.getByRole("button", { name: "Separar Box M2 con S/ 150" }).click();
+  await pagarConYape(page);
+  await expect(page.getByRole("dialog", { name: "Tu pase" }).getByRole("img", { name: /Código QR/ })).toBeVisible({ timeout: 10_000 });
+
+  await irA(page, "/demos/discoteca/dueno");
+  // Box Gold: S/ 600, se separa con S/ 150 y quedan S/ 450 por cobrar en el local.
+  await expect.poll(() => cifra(page, "Ingresos")).toBe(ingresosAntes + 150);
+  await expect.poll(() => cifra(page, "Resto por cobrar en el local")).toBe(restoAntes + 450);
+});
+
+// Lo vendido de ejemplo en cada Evento antes de que llegue el Usuario final (General contra su Cupo).
+const generalDeEjemplo = [
+  { chip: "Vie 18", general: "51/60" },
+  { chip: "Sáb 19", general: "42/60" },
+  { chip: "Vie 25", general: "20/60" },
+  { chip: "Mié 31", general: "38/120" },
+];
+const ventasDeLaLista = (page: Page) => page.getByRole("region", { name: "Últimas ventas" }).getByRole("listitem");
+
+test("discoteca: cada Evento muestra sus propias ventas de ejemplo en la Vista del dueño", async ({ page }) => {
+  await irA(page, "/demos/discoteca/dueno");
+  const listas: string[] = [];
+  for (const { chip, general } of generalDeEjemplo) {
+    await page.getByRole("button", { name: chip }).click();
+    await expect(cupo(page, "Entradas General")).toContainText(general);
+    await expect(ventasDeLaLista(page).first()).toBeVisible();
+    listas.push((await ventasDeLaLista(page).allInnerTexts()).join("|"));
+  }
+  expect(new Set(listas).size).toBe(4);
+});
+
+test("discoteca: las ventas de ejemplo de Box suman su Adelanto, no el precio completo", async ({ page }) => {
+  await irA(page, "/demos/discoteca/dueno");
+  for (const { chip } of generalDeEjemplo) {
+    await page.getByRole("button", { name: chip }).click();
+    const boxes = ventasDeLaLista(page).filter({ hasText: /^Box / });
+    await expect(boxes.first()).toBeVisible();
+    // Adelantos: Silver S/ 100, Gold S/ 150, Black S/ 300 (precios completos: 350, 600, 1100).
+    for (const texto of await boxes.allInnerTexts()) expect(texto).toMatch(/S\/ (100|150|300)$/);
+  }
+});
+
 test("discoteca: el código impreso en el Pase es el mismo que lee el QR", async ({ page }) => {
   await irA(page, "/demos/discoteca");
   await page.getByRole("button", { name: /Comprar Entrada/ }).click();

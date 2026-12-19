@@ -8,7 +8,9 @@ import { Minus, Plus, Share2, X } from "lucide-react";
 import type { Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
-import { C, KEY, NOCHE_INICIAL, OCUPADOS_INICIALES, TIPOS_DE_ENTRADA, niveles, noches, plano, textoSobre, tiposDeEntrada, zonas, type Box, type Noche, type TipoEntrada, type Venta, type Zona } from "./data";
+import { C, KEY, NOCHE_INICIAL, TIPOS_DE_ENTRADA, niveles, noches, plano, textoSobre, tiposDeEntrada, zonas, type Box, type Noche, type TipoEntrada, type Venta, type Zona } from "./data";
+import { ChipsDeEvento } from "./chips";
+import { codigoPase, resumenDelEvento, restoPorCobrar } from "./cuentas";
 import { Flyer } from "./flyer";
 import { LogoOrbita } from "./logo";
 import { Plano, type EstadoBox } from "./plano";
@@ -32,9 +34,6 @@ const T = {
 
 type Pedido = { tipo: "entrada"; noche: Noche; tipoEntrada: TipoEntrada; cantidad: number } | { tipo: "box"; noche: Noche; box: Box };
 type Pase = { venta: Venta; qr: string; noche: Noche; resto: number };
-
-// Un solo código para el QR y para el texto impreso: en la puerta se puede escanear o escribir a mano.
-const codigoPase = (venta: Venta) => `ORB-${venta.id}`;
 
 const consulta = "(min-width: 1024px)";
 function useEscritorio() {
@@ -246,16 +245,17 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
   const [pase, setPase] = useState<Pase | null>(null);
   const [simulados, setSimulados] = useState<Record<string, EstadoBox>>({});
 
-  const vendidasLive = (n: Noche, t: TipoEntrada) =>
-    ventas.items.filter((v) => v.tipo === "entrada" && (v.noche ?? NOCHE_INICIAL) === n.id && v.detalle === tiposDeEntrada[t].nombre).reduce((a, v) => a + v.cantidad, 0);
-  const libres = (n: Noche, t: TipoEntrada) => n[t].cupo - n[t].vendidas - vendidasLive(n, t);
+  // Cupos y Boxes ocupados salen del mismo resumen que lee la Vista del dueño.
+  const resumen = resumenDelEvento(noche, ventas.items);
+  const libres = (t: TipoEntrada) => {
+    const e = resumen.entradas.find((x) => x.tipo === t)!;
+    return e.cupo - e.vendidas;
+  };
 
-  // Estado de cada Box: separados de base (solo en la noche principal), ventas en vivo y la simulación.
+  // Estado de cada Box: separados en las ventas (de ejemplo o en vivo) y la simulación.
   const estados: Record<string, EstadoBox> = {};
   for (const b of plano) {
-    const base = noche.id === NOCHE_INICIAL && OCUPADOS_INICIALES.includes(b.id);
-    const vendido = ventas.items.some((v) => v.box === b.id && (v.noche ?? NOCHE_INICIAL) === noche.id);
-    estados[b.id] = base || vendido ? "ocupado" : (simulados[`${noche.id}:${b.id}`] ?? "libre");
+    estados[b.id] = resumen.ocupados.has(b.id) ? "ocupado" : (simulados[`${noche.id}:${b.id}`] ?? "libre");
   }
 
   // Ocupados en vivo: cada tanto alguien separa un Box (decisión 39).
@@ -287,7 +287,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
   }, [nocheId]);
 
   const precioEntrada = noche[tipoEntrada].precio;
-  const maxCantidad = Math.max(0, Math.min(10, libres(noche, tipoEntrada)));
+  const maxCantidad = Math.max(0, Math.min(10, libres(tipoEntrada)));
   const cantidadReal = Math.min(cantidad, maxCantidad);
 
   const monto = !pedido ? 0 : pedido.tipo === "entrada" ? pedido.cantidad * pedido.noche[pedido.tipoEntrada].precio : niveles[pedido.box.nivel].adelanto;
@@ -317,8 +317,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
     const qr = await QRCode.toDataURL(codigoPase(venta), { margin: 1, width: 320, color: { dark: "#000000", light: "#FFFFFF" } });
     setPedido(null);
     setBoxElegido(null);
-    const resto = pedido.tipo === "box" ? niveles[pedido.box.nivel].precio - niveles[pedido.box.nivel].adelanto : 0;
-    setPase({ venta, qr, noche: pedido.noche, resto });
+    setPase({ venta, qr, noche: pedido.noche, resto: restoPorCobrar(venta) });
   }
 
   function elegirBox(b: Box) {
@@ -408,21 +407,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
       {/* ---------- Portada: el flyer es la portada ---------- */}
       <section className="mx-auto grid max-w-[1440px] gap-8 px-5 pt-6 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-20 lg:px-10 lg:pt-10" aria-labelledby="titulo-noche">
         <div>
-          <div className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-white/15 bg-black/50 p-1" role="group" aria-label="Elige la noche">
-            {noches.map((n) => (
-              <button
-                key={n.id}
-                type="button"
-                aria-pressed={n.id === noche.id}
-                onClick={() => cambiarNoche(n)}
-                className="relative min-h-11 shrink-0 rounded-full px-4 text-[15px] font-semibold transition-colors"
-                style={{ color: n.id === noche.id ? textoSobre(n.tinta.titulo) : C.fg }}
-              >
-                {n.id === noche.id && <motion.span layoutId="noche-activa" className="absolute inset-0 -z-0 rounded-full" style={{ background: n.tinta.titulo }} transition={{ duration: 0.4, ease }} />}
-                <span className="relative">{n.chip}</span>
-              </button>
-            ))}
-          </div>
+          <ChipsDeEvento elegida={noche} onElegir={cambiarNoche} />
 
           <div ref={flyerRef} className="mx-auto mt-5 w-full max-w-[460px] lg:mx-0 lg:max-w-none">
             <motion.div drag="x" dragSnapToOrigin dragElastic={0.3} dragConstraints={{ left: 0, right: 0 }} onDragEnd={soltar} style={{ touchAction: "pan-y" }} className="cursor-grab active:cursor-grabbing">
@@ -469,7 +454,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-8">
             {TIPOS_DE_ENTRADA.map((t) => (
-              <Cupo key={t} nombre={tiposDeEntrada[t].nombre} libres={libres(noche, t)} total={noche[t].cupo} color={noche.tinta[tiposDeEntrada[t].tinta]} nota={tiposDeEntrada[t].nota} />
+              <Cupo key={t} nombre={tiposDeEntrada[t].nombre} libres={libres(t)} total={noche[t].cupo} color={noche.tinta[tiposDeEntrada[t].tinta]} nota={tiposDeEntrada[t].nota} />
             ))}
           </div>
 
@@ -542,7 +527,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
         <p className="mt-1 text-[15px] text-white/70">{noche.fecha}</p>
         <div className="mt-5 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Tipo de Entrada">
           {TIPOS_DE_ENTRADA.map((t) => {
-            const quedan = libres(noche, t);
+            const quedan = libres(t);
             const activo = tipoEntrada === t;
             return (
               <button
