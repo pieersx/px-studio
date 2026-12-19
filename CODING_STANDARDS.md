@@ -20,8 +20,14 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 - Cada prueba nueva se ve **en rojo** una vez antes de confiar en ella: contra el código sin corregir o con la falla forzada en una copia temporal. Una prueba que nunca falló puede no estar revisando nada.
 - Las pruebas usan los ayudantes de [`e2e/ayudantes.ts`](e2e/ayudantes.ts) para navegar y pagar.
 
+## Material para Clientes
+
+- Todo documento o pantalla para un Cliente usa la identidad de la landing (`src/app/globals.css`: papel, tinta y señal; Geist e Instrument Serif). Se compara contra ella antes de darlo por bueno.
+- Los PDF se revisan abiertos, página por página, no solo con el comando que los genera.
+
 ## Rendimiento de la portada
 
+- Lighthouse da un LCP **simulado** (red lenta calculada) y uno **observado**; lo que ve una persona se parece al observado. Antes de perseguir un LCP alto, mira el observado en el JSON de `pnpm lh` y no cambies código por la simulación sola.
 - Lo que se pinta primero (portada, flyer, fondo) no usa filtros ni mezclas en el navegador (`blur`, `backdrop-blur`, `mix-blend-*`, `grayscale`, transformaciones 3D fijas). El efecto se prepara en la imagen de antemano, como en `scripts/orbita-fotos.mjs`. En celulares lentos esos filtros retrasan la primera pintura y bajan Lighthouse de 90.
 
 ## Recursos

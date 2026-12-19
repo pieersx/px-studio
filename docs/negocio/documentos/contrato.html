@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Contrato de servicios web · PX Studio</title><style>/*ESTILO*/</style></head>
+<body>
+
+<!-- ===== Página 1: lo esencial ===== -->
+<section class="pagina">
+  <div class="marca"><strong>PX Studio</strong><span>Contrato de servicios web · {{fecha}}</span></div>
+  <h1>Contrato de servicios <em>web</em></h1>
+  <p class="sub">Entre PX Studio y {{cliente_nombre}}. En la primera página está lo esencial; el resto es el detalle.</p>
+
+  <div class="mirada">
+    <div><small>Precio total</small><b>{{precio}}</b><span>en soles, antes de impuestos retenidos</span></div>
+    <div><small>Plazo</small><b>{{plazo_semanas}} semanas</b><span>desde el primer pago y los materiales</span></div>
+    <div><small>Cambios de diseño</small><b>2 rondas</b><span>la tercera se cotiza</span></div>
+    <div><small>Pagos</small><b>{{porcentajes}}</b><span>{{hito_1}} · {{hito_2}} · {{hito_3}}</span></div>
+    <div><small>Garantía</small><b>30 días</b><span>corrección de errores, sin costo</span></div>
+    <div><small>Accesos</small><b>A tu nombre</b><span>dominio, hosting, datos y código</span></div>
+  </div>
+
+  <h3>Las partes</h3>
+  <table>
+    <tr><th></th><th>El Estudio</th><th>El Cliente</th></tr>
+    <tr><td class="etq">Nombre</td><td>{{estudio_nombre}}</td><td>{{cliente_representante}}</td></tr>
+    <tr><td class="etq">Negocio</td><td>PX Studio</td><td>{{cliente_nombre}}</td></tr>
+    <tr><td class="etq">DNI o RUC</td><td>{{estudio_documento}}</td><td>{{cliente_documento}}</td></tr>
+    <tr><td class="etq">Domicilio</td><td>Lima, Perú</td><td>{{cliente_domicilio}}</td></tr>
+    <tr><td class="etq">Correo</td><td>{{estudio_correo}}</td><td>{{cliente_correo}}</td></tr>
+    <tr><td class="etq">WhatsApp</td><td>{{estudio_whatsapp}}</td><td>{{cliente_whatsapp}}</td></tr>
+  </table>
+
+  <h3>Qué se hace</h3>
+  <p>El Estudio diseña, desarrolla y publica para el Cliente <strong>{{servicio}}</strong>, según la Propuesta aceptada (Anexo A). Lo que la Propuesta incluye es el <strong>Alcance</strong>; todo lo demás es un <strong>Cambio de alcance</strong> y se cotiza por escrito antes de hacerse.</p>
+  <p class="nota">Ejemplos fuera del Alcance: aplicación en tiendas, facturación electrónica, fotografía profesional, publicidad y redacción masiva de textos.</p>
+</section>
+
+<!-- ===== Páginas 2-3: cláusulas ===== -->
+<section class="pagina">
+  <div class="marca"><strong>PX Studio</strong><span>Contrato de servicios web · {{cliente_nombre}}</span></div>
+
+  <div class="grupo">Precio, plazos y cambios</div>
+  <div class="clausula"><b>1</b><div><h4>Pagos</h4>
+    <table class="pagos">
+      <tr><th>Momento</th><th>Monto</th><th>Condición</th></tr>
+      <tr><td>Al firmar (50%)</td><td>{{hito_1}}</td><td>Sin este pago no empieza el trabajo</td></tr>
+      <tr><td>Al aprobar el diseño (30%)</td><td>{{hito_2}}</td><td>Basta un "apruebo" por WhatsApp</td></tr>
+      <tr><td>Al publicar (20%)</td><td>{{hito_3}}</td><td>Con este pago se entregan los accesos</td></tr>
+    </table>
+    <p>Se paga por transferencia, Yape o Plin. El Estudio emite <strong>recibo por honorarios electrónico</strong>. Si el Cliente es agente de retención, la retención del impuesto a la renta se aplica según la ley vigente. Un pago atrasado más de 10 días permite al Estudio pausar el trabajo, y el plazo se corre los mismos días.</p></div></div>
+  <div class="clausula"><b>2</b><div><h4>Plazos y avances</h4>
+    <p>El plazo corre desde el primer pago y desde que el Cliente entrega los materiales del Anexo B. Cada viernes el Estudio envía un avance con un enlace de prueba. Si el Cliente tarda más de 7 días en responder, el plazo se pausa. Si pasan 30 días sin respuesta, el Estudio puede suspender el proyecto: lo pagado no se devuelve y retomarlo se reprograma.</p></div></div>
+  <div class="clausula"><b>3</b><div><h4>Cambios</h4>
+    <p>El diseño incluye 2 rondas de cambios. La tercera ronda y todo Cambio de alcance se cotizan por hora, por escrito y con su nuevo plazo. Aprobado el diseño, los cambios grandes de estructura se cotizan aparte.</p></div></div>
+
+  <div class="grupo">Responsabilidades y propiedad</div>
+  <div class="clausula"><b>4</b><div><h4>Qué hace el Cliente</h4>
+    <p>Entrega a tiempo los materiales del Anexo B y nombra <strong>una sola persona</strong> que aprueba por él: {{aprobador}}. Garantiza que puede usar todo lo que entrega (fotos, marcas, textos); el Estudio no responde por contenido del Cliente que infrinja derechos de terceros. Cumple las obligaciones legales de su negocio: libro de reclamaciones, comprobantes, permisos municipales y políticas de venta y devolución.</p></div></div>
+  </section>
+<section class="pagina">
+  <div class="marca"><strong>PX Studio</strong><span>Contrato de servicios web · {{cliente_nombre}}</span></div>
+  <div class="clausula larga"><b>5</b><div><h4>Propiedad y accesos</h4>
+    <ul>
+      <li>El dominio, el hosting, la base de datos y el repositorio se crean <strong>a nombre del Cliente</strong>, con el Estudio como colaborador técnico. Se entregan completos <strong>al pagar el último Hito de pago</strong>.</li>
+      <li>El Cliente recibe el código desarrollado para su proyecto y puede usarlo siempre.</li>
+      <li>El Estudio conserva sus componentes y herramientas reutilizables y puede usarlos en otros proyectos; no usa los datos, la marca ni los textos del Cliente.</li>
+      <li>Fotos, fuentes e íconos de terceros se usan con su licencia, que el Estudio lista en la entrega. Un material con licencia de pago lo asume el Cliente.</li>
+      <li>El Estudio muestra el proyecto en su portafolio solo con permiso escrito del Cliente.</li>
+    </ul></div></div>
+  <div class="clausula"><b>6</b><div><h4>Garantía</h4>
+    <p>Durante <strong>30 días</strong> desde la publicación, el Estudio corrige sin costo los <strong>errores</strong>: algo que no funciona como dice la Propuesta. No son errores, y se cotizan: funciones nuevas, cambios de diseño, cambios por decisiones del negocio y fallas por tocar el código o la configuración sin el Estudio.</p></div></div>
+  <div class="clausula"><b>7</b><div><h4>Mantenimiento (opcional)</h4>
+    <p>Cuesta <strong>{{mantenimiento}} al mes</strong> e incluye hosting y dominio al día, copias de seguridad diarias, aviso de errores, de 2 a 4 horas de cambios pequeños y un reporte mensual. Los costos de terceros (hosting, base de datos, dominio, pasarela de pago) se trasladan al costo, con detalle en el reporte. Se cancela con 30 días de aviso.</p></div></div>
+  <div class="clausula"><b>8</b><div><h4>Servicios de terceros</h4>
+    <p>La pasarela de pago, WhatsApp, el correo y otros servicios tienen sus propios términos y comisiones, a cargo del Cliente. El Estudio no responde por sus caídas, bloqueos o cambios.</p></div></div>
+
+  <div class="grupo">Datos, riesgos y cierre</div>
+  <div class="clausula"><b>9</b><div><h4>Datos personales</h4>
+    <p>El Cliente es el <strong>titular del banco de datos</strong> de sus usuarios y clientes. El Estudio actúa como <strong>encargado</strong> solo para construir y mantener el sistema: aplica medidas razonables de seguridad (accesos por roles, datos cifrados en tránsito, copias de seguridad) y no usa esos datos para otros fines. El Cliente publica el aviso de privacidad del Anexo C y obtiene el consentimiento de sus usuarios, conforme a la Ley N.º 29733 y su reglamento. Al terminar, el Estudio entrega una copia de los datos y los borra de sus equipos.</p></div></div>
+  </section>
+<section class="pagina">
+  <div class="marca"><strong>PX Studio</strong><span>Contrato de servicios web · {{cliente_nombre}}</span></div>
+  <div class="clausula"><b>10</b><div><h4>Confidencialidad</h4>
+    <p>Cada parte guarda reserva de la información no pública de la otra (precios, clientes, accesos, ventas). Los accesos se comparten por canales seguros, nunca por capturas ni chats abiertos.</p></div></div>
+  <div class="clausula"><b>11</b><div><h4>Límite de responsabilidad</h4>
+    <p>El Estudio responde por los daños directos hasta el <strong>monto efectivamente pagado</strong> por el Cliente en el último Hito de pago cobrado. No responde por lucro cesante, pérdida de ventas ni fallas de terceros (hosting, pasarelas, proveedores de internet).</p></div></div>
+  <div class="clausula"><b>12</b><div><h4>Terminar antes</h4>
+    <p>Cualquiera puede terminar con 7 días de aviso por escrito. Si termina el Cliente, paga el trabajo hecho hasta esa fecha (como mínimo el 50% inicial) y recibe lo desarrollado. Si termina el Estudio sin causa, devuelve la parte del pago que no corresponda a trabajo entregado.</p></div></div>
+  <div class="clausula"><b>13</b><div><h4>Ley y conflictos</h4>
+    <p>Rige la ley peruana. Primero se busca un acuerdo directo por escrito. Si no se logra, las partes se someten a los jueces de Lima, o a conciliación o arbitraje si ambas lo acuerdan por escrito.</p></div></div>
+  <div class="clausula"><b>14</b><div><h4>Aceptación</h4>
+    <p>Este contrato se acepta con las firmas de abajo o, si ambas partes lo aceptan por escrito, con un mensaje de "Acepto" desde el WhatsApp o el correo del Cliente más el primer pago.</p></div></div>
+
+  <table class="firmas"><tr>
+    <td><div class="raya">{{estudio_nombre}}<small>PX Studio</small><small>{{estudio_documento}}</small><small>Fecha: {{fecha}}</small></div></td>
+    <td><div class="raya">{{cliente_representante}}<small>{{cliente_nombre}} · {{cliente_documento}}</small><small>Fecha: <span class="hueco corto"></span></small></div></td>
+  </tr></table>
+  <p class="nota">Anexos: A Propuesta · B Materiales del Cliente · C Aviso de privacidad · D Acta de entrega.</p>
+</section>
+
+<!-- ===== Anexo A ===== -->
+<section class="pagina">
+  <div class="marca"><strong>PX Studio</strong><span>Anexo A · Propuesta</span></div>
+  <h2>Anexo A · Propuesta</h2>
+  <p><strong>Negocio:</strong> {{cliente_nombre}} · <strong>Paquete:</strong> {{paquete}} · <strong>Válida por 15 días</strong></p>
+
+  <h3>Lo que entendí</h3>
+  <p>{{contexto}}</p>
+
+  <h3>Qué incluye</h3>
+  <table>
+    <tr><th>Pantalla o función</th><th>Para quién</th><th>Qué resuelve</th></tr>
+    <tr><td>{{funcion_1}}</td><td>{{para_1}}</td><td>{{resuelve_1}}</td></tr>
+    <tr><td>{{funcion_2}}</td><td>{{para_2}}</td><td>{{resuelve_2}}</td></tr>
+    <tr><td>{{funcion_3}}</td><td>{{para_3}}</td><td>{{resuelve_3}}</td></tr>
+  </table>
+  <p class="nota"><strong>No incluye (se cotiza aparte):</strong> {{no_incluye}}</p>
+
+  <h3>Cronograma y pagos</h3>
+  <table>
+    <tr><th>Semana</th><th>Fase</th><th>Qué recibes</th><th>Pago</th></tr>
+    <tr><td>1</td><td>Diseño</td><td>Prototipo para aprobar</td><td>{{hito_1}} al iniciar</td></tr>
+    <tr><td>2 a {{semana_pruebas_menos_1}}</td><td>Desarrollo</td><td>Enlace de prueba cada viernes</td><td>{{hito_2}} al aprobar el diseño</td></tr>
+    <tr><td>{{plazo_semanas}}</td><td>Pruebas y lanzamiento</td><td>Sistema en tu dominio y capacitación</td><td>{{hito_3}} al publicar</td></tr>
+  </table>
+
+  <h3>Inversión</h3>
+  <table class="pagos">
+    <tr><td>Paquete {{paquete}}</td><td>{{precio}}</td></tr>
+    <tr><td>Dominio y hosting el primer año</td><td>{{dominio_hosting}}</td></tr>
+    <tr><td>Mantenimiento mensual (opcional, desde el mes 2)</td><td>{{mantenimiento}} al mes</td></tr>
+    <tr><td><strong>Total del proyecto</strong></td><td>{{precio}}</td></tr>
+  </table>
+</section>
+
+<!-- ===== Anexo B ===== -->
+<section class="pagina">
+  <div class="marca"><strong>PX Studio</strong><span>Anexo B · Materiales del Cliente</span></div>
+  <h2>Anexo B · Lo que necesito de ti</h2>
+  <p>Si falta algo, el plazo se pausa. Marca lo que ya enviaste.</p>
+
+  <h3>Para todos los proyectos</h3>
+  <ul class="marcar">
+    <li>Nombre del negocio, rubro y distrito</li>
+    <li>Logo en archivo (no captura)</li>
+    <li>8 fotos buenas del local y los productos</li>
+    <li>Quiénes son, horario, dirección y teléfonos</li>
+    <li>WhatsApp del negocio</li>
+    <li>Enlaces a redes sociales</li>
+    <li>Persona que aprueba: {{aprobador}}</li>
+    <li>2 o 3 webs que te gusten, y por qué</li>
+  </ul>
+
+  <h3>Si el sistema cobra o maneja datos</h3>
+  <ul class="marcar">
+    <li>RUC o DNI y titular, para abrir la pasarela de pago a tu nombre</li>
+    <li>Cuenta bancaria o Yape/Plin comercial</li>
+    <li>Carta o catálogo con precios y disponibilidad</li>
+    <li>Zonas y costos de delivery, y horarios</li>
+    <li>Quiénes usan la Vista del dueño y con qué rol</li>
+    <li>Políticas de cambios, cancelación y reclamos</li>
+    <li>Correo propio con dominio, o autorización para crearlo</li>
+  </ul>
+
+  <h3>Cuentas a nombre del Cliente</h3>
+  <table>
+    <tr><th>Cuenta</th><th>La crea</th><th>La paga</th></tr>
+    <tr><td>Dominio</td><td>El Estudio, con tus datos</td><td>El Cliente (el primer año puede estar incluido)</td></tr>
+    <tr><td>Hosting (Vercel)</td><td>El Estudio, a tu nombre</td><td>El Cliente, según uso</td></tr>
+    <tr><td>Base de datos (Supabase)</td><td>El Estudio, a tu nombre</td><td>El Cliente, con copias diarias</td></tr>
+    <tr><td>Google Business</td><td>El Cliente, con ayuda del Estudio</td><td>Gratis</td></tr>
+    <tr><td>Pasarela de pago</td><td>El Cliente, con ayuda del Estudio</td><td>Comisión por venta</td></tr>
+  </table>
+</section>
+
+<!-- ===== Anexo C ===== -->
+<section class="pagina">
+  <div class="marca"><strong>PX Studio</strong><span>Anexo C · Aviso de privacidad</span></div>
+  <h2>Anexo C · Aviso de privacidad para tu web</h2>
+  <p>Texto para copiar en la web del Cliente. Complétalo y revísalo con tu asesor legal.</p>
+  <div class="caja">
+    <p><strong>Aviso de privacidad de {{cliente_nombre}}</strong></p>
+    <p><strong>Quién trata tus datos.</strong> {{cliente_nombre}}, {{cliente_documento}}, con domicilio en {{cliente_domicilio}}, es el titular del banco de datos. Escríbenos a {{cliente_correo}}.</p>
+    <p><strong>Qué datos pedimos.</strong> Nombre, celular, correo y, según el caso, dirección de entrega o fecha y hora de tu reserva. Solo pedimos los necesarios.</p>
+    <p><strong>Para qué los usamos.</strong> Atender tu pedido, reserva o compra; avisarte por WhatsApp o correo sobre ese pedido; y, solo si lo aceptas, enviarte promociones.</p>
+    <p><strong>Con quién los compartimos.</strong> Con la pasarela de pago, el servicio de mensajes y el proveedor de hosting, solo para prestarte el servicio.</p>
+    <p><strong>Cuánto tiempo los guardamos.</strong> <span class="hueco corto"></span> meses desde tu última compra o reserva.</p>
+    <p><strong>Tus derechos.</strong> Puedes pedir acceso, actualización, oposición o eliminación de tus datos escribiendo a {{cliente_correo}}. Si no estás conforme, puedes acudir a la Autoridad Nacional de Protección de Datos Personales.</p>
+  </div>
+  <h3>Casillas en los formularios</h3>
+  <p>"He leído el aviso de privacidad y acepto el tratamiento de mis datos para atender mi pedido." La casilla de promociones va aparte y sin marcar.</p>
+</section>
+
+<!-- ===== Anexo D ===== -->
+<section class="pagina">
+  <div class="marca"><strong>PX Studio</strong><span>Anexo D · Acta de entrega</span></div>
+  <h2>Anexo D · Acta de entrega y conformidad</h2>
+  <p>Se firma al publicar, junto con el último Hito de pago. Con ella se entregan los accesos y empieza la garantía de 30 días.</p>
+  <p><strong>Proyecto:</strong> {{cliente_nombre}} · <strong>Publicado el:</strong> <span class="hueco corto"></span></p>
+  <p><strong>Dirección web:</strong> <span class="hueco" style="min-width:90mm"></span></p>
+
+  <ul class="marcar" style="columns:1">
+    <li>Sistema publicado en el dominio del Cliente, con HTTPS</li>
+    <li>Accesos a nombre del Cliente: dominio, hosting, base de datos y repositorio</li>
+    <li>Video guía de 5 a 8 minutos y guía de 1 página</li>
+    <li>Sesión de capacitación realizada</li>
+    <li>Copia de seguridad inicial y plan de copias diarias</li>
+    <li>Google Business actualizado con el enlace de la web</li>
+    <li>Aviso de privacidad (Anexo C) entregado</li>
+    <li>Lista de servicios de terceros con su costo y quién los paga</li>
+    <li>Código QR de la web</li>
+    <li>Reporte inicial de velocidad móvil, accesibilidad y SEO básico</li>
+  </ul>
+
+  <p>El Cliente declara que recibió el sistema conforme a la Propuesta.</p>
+  <p>La garantía vence el <span class="hueco corto"></span>.</p>
+  <p>Permiso de portafolio: el Cliente <span class="hueco corto"></span> autoriza / no autoriza al Estudio a mostrar este proyecto.</p>
+
+  <table class="firmas"><tr>
+    <td><div class="raya">{{estudio_nombre}}<small>PX Studio</small></div></td>
+    <td><div class="raya">{{cliente_representante}}<small>{{cliente_nombre}}</small></div></td>
+  </tr></table>
+</section>
+
+</body>
+</html>

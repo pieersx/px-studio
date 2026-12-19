@@ -40,3 +40,17 @@ Fotos usadas en las Demos con licencias que permiten uso comercial. CC BY exige 
 | `demos/barberia/low-fade.webp` | Ilustración generada para la Demo | Figma AI (gpt-image-2.5-flare) | Generada por PX Studio | — |
 
 **Derivados en Órbita:** `demos/discoteca/flyer-*.webp` y `fondo-*.webp` son recortes en blanco y negro teñidos (y desenfocados en el caso de los fondos) de `luces`, `neon`, `pantalla` y `bola`, generados con `scripts/orbita-fotos.mjs`. Las vistas previas `og-*.jpg` (al compartir el link de un Evento) son capturas del flyer sobre su fondo, generadas con `pnpm og`. Mantienen la licencia y la autoría de la foto original.
+
+## Fuentes
+
+Las fuentes de terceros viven en `src/fonts/` (las de la web también se cargan con `next/font`). Todas se usan con licencias que permiten uso comercial.
+
+| Fuente | Dónde se usa | Autor | Licencia | Fuente |
+|---|---|---|---|---|
+| Geist | Landing y documentos para Clientes | Vercel y Basement Studio | SIL OFL 1.1 | https://fonts.google.com/specimen/Geist |
+| Instrument Serif | Landing y documentos para Clientes | Rodrigo Fuenzalida y Jordan Egstad | SIL OFL 1.1 | https://fonts.google.com/specimen/Instrument+Serif |
+| Tanker | Órbita (Demo de discoteca) | Indian Type Foundry | ITF Free Font License (Fontshare) · **verificar** | https://www.fontshare.com/fonts/tanker |
+| General Sans | Órbita (Demo de discoteca) | Indian Type Foundry | ITF Free Font License (Fontshare) · **verificar** | https://www.fontshare.com/fonts/general-sans |
+| Gambetta | Sin uso actual (archivos en `src/fonts/`) | Indian Type Foundry | ITF Free Font License (Fontshare) · **verificar** | https://www.fontshare.com/fonts/gambetta |
+
+**Pendiente:** leer la ITF Free Font License de Fontshare y confirmar que cubre el uso en sitios de Clientes; si no, cambiar la fuente o borrar el archivo.

@@ -28,6 +28,10 @@ _Avoid_: Industria, sector, nicho
 Una web navegable con datos de ejemplo que muestra a un Prospecto cómo funcionaría su sistema en su Rubro.
 _Avoid_: Plantilla, template, mockup, ejemplo
 
+**Demo a la medida**:
+Una Demo del Rubro del Prospecto con su logo, colores y 3 datos reales, hecha en 1–2 horas y enviada por WhatsApp antes de hablar de precio.
+_Avoid_: Prototipo personalizado, muestra
+
 **Catálogo**:
 El conjunto de Demos publicadas en el portafolio, una o más por Rubro.
 _Avoid_: Galería, portfolio de plantillas
@@ -57,6 +61,18 @@ La página personal con QR y contacto que se muestra o se comparte en persona.
 _Avoid_: Tarjeta de presentación, link en bio
 
 ## Contrato
+
+**Estudio**:
+PX Studio como parte de un contrato con un Cliente: quien diseña, desarrolla y mantiene el sistema.
+_Avoid_: Agencia, empresa, proveedor
+
+**Hoja de aceptación**:
+Documento de 1 página que firma o acepta un Cliente de los Paquetes Básico y Pro: resume precio, plazo, Hitos de pago y accesos. El Paquete Premium usa un contrato largo con anexos.
+_Avoid_: Contrato corto, formulario
+
+**Aprobador**:
+La única persona que el Cliente nombra para aprobar el diseño y los cambios en su nombre.
+_Avoid_: Decisor, contacto
 
 **Propuesta**:
 El documento que fija alcance, precio, Cronograma e Hitos de pago para un Prospecto.
