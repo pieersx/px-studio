@@ -11,7 +11,7 @@ const corridas = [];
 
 for (let i = 1; i <= 3; i++) {
   const salida = join(dir, `${i}.json`);
-  execSync(`npx --yes lighthouse@12 "${url}" --chrome-flags="--headless=new" --only-categories=performance,accessibility --output=json --output-path="${salida}" --quiet`, { stdio: "inherit" });
+  execSync(`npx --yes lighthouse@12 "${url}" --chrome-flags="--headless=new" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="${salida}" --quiet`, { stdio: "inherit" });
   const j = JSON.parse(readFileSync(salida, "utf8"));
   const a = j.audits;
   const m = a.metrics.details.items[0];
@@ -19,6 +19,8 @@ for (let i = 1; i <= 3; i++) {
   corridas.push({
     rendimiento: Math.round(j.categories.performance.score * 100),
     accesibilidad: Math.round(j.categories.accessibility.score * 100),
+    buenasPracticas: Math.round(j.categories["best-practices"].score * 100),
+    seo: Math.round(j.categories.seo.score * 100),
     lcp: a["largest-contentful-paint"].displayValue,
     tbt: a["total-blocking-time"].displayValue,
     fcpObservado: Math.round(m.observedFirstContentfulPaint),
@@ -27,7 +29,7 @@ for (let i = 1; i <= 3; i++) {
   });
 }
 
-console.table(corridas.map((c) => ({ rendimiento: c.rendimiento, accesibilidad: c.accesibilidad, lcp: c.lcp, tbt: c.tbt, fcpObservado: c.fcpObservado })));
+console.table(corridas.map((c) => ({ rendimiento: c.rendimiento, accesibilidad: c.accesibilidad, buenasPracticas: c.buenasPracticas, seo: c.seo, lcp: c.lcp, tbt: c.tbt, fcpObservado: c.fcpObservado })));
 const orden = [...corridas].sort((a, b) => a.rendimiento - b.rendimiento);
 const mediana = orden[1];
 console.log(`\nMediana de rendimiento: ${mediana.rendimiento} (la CI se queda con la mejor de 3 y exige 90)`);
