@@ -230,13 +230,15 @@ El 18 de diciembre de 2026 se comprobó que los números que corren (112) y las 
 | 124 | Landing | Se queda la de la 17 y la 88, más: el golpe en vivo en el hero (dos celulares: compra en uno, sube la venta en el otro), un QR «Ábrelo en tu celular», cifras comprobables y un solo botón «Quiero mi demo gratis» a WhatsApp. Se hace después de Órbita y del dominio |
 
 
+## Ronda 17: todo con Bun
+
 El 18 de diciembre de 2026 se midió el ciclo de pruebas con pnpm, ESLint y `tsc` y se probó Bun 1.5 en su lugar.
 
 | # | Decisión | Elegido |
 |---|---|---|
 | 125 | Herramientas | Todo con Bun 1.5, nada con Node ni pnpm: instalar, lint (`bun lint` con la config de ESLint), tipos (`bun check`), formato (`bun fmt`), pruebas unitarias (`bun test`), scripts, Next (`bun --bun`), Playwright, Lighthouse (CLI de Lighthouse CI, versión 13) y el runtime de producción en Vercel (`bunVersion`). Lint y tipos bajan de ~13 s a ~2 s. CI en dos trabajos en paralelo con cachés. Sin Rust ni Go (ADR 0004). Ver ADR 0006 |
 
-## Ronda 17: fondo de cada Evento e Insight de `[evento]` (grill-with-docs)
+## Ronda 18: fondo de cada Evento e Insight de `[evento]` (grill-with-docs)
 
 El 19 de diciembre de 2026 Piers notó que el fondo de Vie 18 y Mié 31 casi no se tiñe. Se midió el color promedio de cada `fondo-*.webp`: naranja 26,6,1 y amarillo 12,11,1 (casi negro) contra verde 1,41,14. El tinte en *multiply* desaparece sobre fotos oscuras y el degradado negro encima termina de apagarlo. En la misma sesión se decidió qué hacer con la Insight `instant-shell-url-data` que quedó aparte en el #25.
 

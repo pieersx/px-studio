@@ -23,7 +23,8 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 
 - Cada prueba nueva se ve **en rojo** una vez antes de confiar en ella: contra el código sin corregir o con la falla forzada en una copia temporal. Una prueba que nunca falló puede no estar revisando nada.
 - La PR dice cómo se vio en rojo cada prueba nueva: contra qué código o con qué falla forzada. Sin eso, el revisor no puede comprobar la regla anterior.
-- Las pruebas usan los ayudantes de [`e2e/ayudantes.ts`](e2e/ayudantes.ts) para navegar y pagar.
+- Las pruebas usan los ayudantes de [`e2e/ayudantes.ts`](e2e/ayudantes.ts) para navegar, pagar y medir lo que se ve en pantalla (`pixelesDe`, `croma`, `luminancia`, `contraste`). `pixelesDe` captura en escala CSS: una captura normal en celular trae varios píxeles por px CSS y la caja medida apunta a otro lugar.
+- Un mínimo calibrado contra la pantalla (croma, contraste) deja margen: lo medido en Android queda al menos 15 % por encima. WebKit pinta sombras y degradados un poco distinto y la prueba de iPhone solo corre en la CI: en el #31, Año Nuevo pasó en Android con 0,0353 y falló en iPhone con 0,0345 contra un mínimo de 0,035.
 - Una prueba que espera una animación (el zoom del Plano, un panel que se abre) reintenta con `expect.poll` o `expect(...).toHaveCount(...)`; no usa `waitForTimeout` con un número fijo, porque en la CI (más lenta, y con WebKit) ese número falla a veces.
 - Con `page.clock.install()` el tiempo sigue corriendo después de un `fastForward`: mientras la prueba hace algo lento (pagar en otra pestaña), puede llegar otro temporizador. La prueba busca lo que espera por su marca o su texto, no por su posición en una lista. El reloj falso adelanta los temporizadores de JS, no las transiciones CSS (que corren en tiempo real), y deja a medias las animaciones de Motion: lo que se mide con reloj falso se limita a lo que no anima Motion.
 - Cuando una prueba deja algo fuera de la regla que mide (como `data-fuera-44px`), la misma prueba comprueba que la excepción no crece: un conteo exacto de lo que queda fuera.
@@ -36,7 +37,7 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 ## Rendimiento de la portada
 
 - Lighthouse da un LCP **simulado** (red lenta calculada) y uno **observado**; lo que ve una persona se parece al observado. Antes de perseguir un LCP alto, mira el observado en el JSON de `bun run lh` y no cambies código por la simulación sola.
-- Lo que se pinta primero (portada, flyer, fondo) no usa filtros ni mezclas en el navegador (`blur`, `backdrop-blur`, `mix-blend-*`, `grayscale`, transformaciones 3D fijas). El efecto se prepara en la imagen de antemano, como en `scripts/orbita-fotos.mjs`. En celulares lentos esos filtros retrasan la primera pintura y bajan Lighthouse de 90.
+- Lo que se pinta primero (portada, flyer, fondo) no usa filtros ni mezclas en el navegador (`blur`, `backdrop-blur`, `mix-blend-*`, `grayscale`, transformaciones 3D fijas). El efecto se prepara en la imagen de antemano, como en `scripts/orbita-fotos.mjs`. En celulares lentos esos filtros retrasan la primera pintura y bajan Lighthouse de 90. Una sombra quieta (`box-shadow`, como la del flyer o el resplandor del #31) sí se permite: no es un filtro y Lighthouse se quedó en 94 con ella.
 
 ## Recursos
 
