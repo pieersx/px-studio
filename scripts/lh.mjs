@@ -6,6 +6,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const url = process.argv[2] ?? "http://localhost:3000/demos/discoteca";
+
+// Sin servidor, Lighthouse solo dice "Chrome prevented page load with an interstitial": se avisa antes, claro.
+try {
+  await fetch(url);
+} catch {
+  console.error(`No hay servidor en ${url}. Mide el build, no next dev: pnpm build && pnpm start (en otra terminal) y vuelve a correr pnpm lh.`);
+  process.exit(1);
+}
 const dir = mkdtempSync(join(tmpdir(), "lh-"));
 const corridas = [];
 
