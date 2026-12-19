@@ -19,7 +19,7 @@ Lo que delata a una web generada en serie: degradados morados, tarjetas de vidri
 - **Grillas asimétricas** y cambios de escala fuertes entre secciones.
 - **Microcopy con voz local**, corto y específico: "Quedan 18", "Arma tu box", "Muéstralo en puerta".
 - **Detalles de oficio**: estados vacío, cargando, error y agotado diseñados; foco visible; números tabulares en precios.
-- **Movimiento con propósito**: cada animación explica algo (llegó, se reservó, se agotó). Máximo 3 interacciones "wow" por Demo.
+- **Movimiento con propósito**: cada animación explica algo (llegó, se reservó, se agotó). Exactamente 3 momentos de animación por Demo (tabla de puntaje); lo demás son transiciones cortas que responden a un toque.
 
 ## Revisión por pantalla
 
@@ -29,7 +29,7 @@ Antes de dar por terminada una pantalla:
 2. ¿Hay algo de la lista "Prohibido"?
 3. Captura en celular junto a otra web del rubro: ¿la nuestra se ve más cuidada y más propia?
 4. Con "reducir movimiento" activado, ¿sigue funcionando y se ve bien?
-5. Lighthouse móvil ≥ 90 y axe sin errores graves.
+5. Lighthouse móvil ≥ 90 en rendimiento, accesibilidad, buenas prácticas y SEO, y axe sin errores graves.
 
 ## Tabla de puntaje para competir (Demo insignia)
 
@@ -50,7 +50,7 @@ Fuente: revisión en el navegador del 18 de diciembre de 2026. Las celdas "Sin m
 ## Reglas de este estudio
 
 ### Identidad
-- [ ] **Un color de acento**, no cinco. El resto: un fondo y un color de texto con 2–3 tonos.
+- [ ] **Un color de acento a la vez**, no cinco: el del Cliente o, en una discoteca, el del Evento elegido (decisión 67). El resto: un fondo y un color de texto con 2–3 tonos.
 - [ ] **Tipografía con carácter**: una para títulos (serif, grotesca o display) y una neutra para texto. Cada cliente tiene la suya.
 - [ ] Textura o detalle propio (grano, líneas, formas del rubro) en lugar de degradados genéricos.
 
@@ -72,7 +72,7 @@ Fuente: revisión en el navegador del 18 de diciembre de 2026. Las celdas "Sin m
 ### Uso
 - [ ] Primero celular: botones de 44 px mínimo, acción principal al alcance del pulgar.
 - [ ] Contraste AA como mínimo. Navegable con teclado.
-- [ ] Lighthouse móvil ≥ 90 en rendimiento y accesibilidad.
+- [ ] Lighthouse móvil ≥ 90 en rendimiento, accesibilidad, buenas prácticas y SEO (lo revisa la CI, decisión 101).
 - [ ] Estados vacíos, de carga y de error diseñados (no solo el caso feliz).
 
 ## Librerías de UI y animación (diciembre 2026)
