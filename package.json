@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "test:e2e": "playwright test",
+    "e2e:dev": "playwright test --config playwright.dev.config.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
