@@ -99,3 +99,19 @@
     transition: none;
   }
 }
+
+/* Resplandor quieto del color del Evento detrás del flyer (decisión 126): sobre fotos oscuras el tinte de la foto no se
+   ve. Su opacidad sale de la luminosidad OKLCH del color (un amarillo claro necesita menos que un fucsia), con un tope
+   que cuida el contraste del texto de al lado; así sirve para el color de cualquier Cliente. Cambia con la transición
+   de --acento, sin animación propia. En celular se apaga antes de la fecha (32 px abajo; la extensión de 6 px le da
+   color al amarillo, que tiene la menor opacidad); en PC, antes de la columna
+   de texto (80 px a la derecha). */
+.resplandor {
+  --resplandor: oklch(from var(--acento) l c h / min(0.6, calc(0.3 / l)));
+  box-shadow: 0 0 24px 6px var(--resplandor);
+}
+@media (min-width: 1024px) {
+  .resplandor {
+    box-shadow: 0 0 56px 8px var(--resplandor);
+  }
+}

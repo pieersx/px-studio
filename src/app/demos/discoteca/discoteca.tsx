@@ -517,7 +517,9 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
         <div>
           <ChipsDeEvento elegida={noche} onElegir={cambiarNoche} />
 
-          <div ref={flyerRef} className="mx-auto mt-5 w-full max-w-[460px] lg:mx-0 lg:max-w-none">
+          <div ref={flyerRef} className="relative mx-auto mt-5 w-full max-w-[460px] lg:mx-0 lg:max-w-none">
+            {/* El color del Evento se nota en el fondo aunque la foto sea oscura (decisión 126) */}
+            <span className="resplandor pointer-events-none absolute inset-0 -z-10 rounded-[10px]" aria-hidden />
             <motion.div
               drag="x"
               dragSnapToOrigin
