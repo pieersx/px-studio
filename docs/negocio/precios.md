@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | **Básico** | Negocio que vende por WhatsApp y quiere aparecer en Google | **S/ 900 – 1,500** | 1–2 semanas | Web de 1 página, carta/servicios editable, WhatsApp, mapa, dominio + hosting 1 año, Google Business |
 | **Pro** | Quiere pedidos, reservas o entradas sin llamadas | **S/ 2,500 – 4,500** | 3–5 semanas | Básico + 1 función clave + panel simple + base de datos + capacitación |
-| **Premium** | Caja, inventario, varios usuarios o locales | **S/ 6,000 – 15,000+** | 6–12 semanas | Sistema a medida, roles, pagos, reportes, integraciones, soporte 3 meses |
+| **Premium** | Caja, inventario, varios usuarios o locales | **S/ 6,000 – 15,000+** | 6–12 semanas | Sistema a medida, roles, pagos, reportes, integraciones, clientes frecuentes con aviso por WhatsApp (se construye con el primer Cliente que lo pague), soporte 3 meses |
 | **Mantenimiento** | Todos | **S/ 150 – 400 / mes** | Mensual | Hosting, dominio, backups, cambios pequeños (2–4 h/mes), reporte mensual |
 
 ### Ejemplos por rubro

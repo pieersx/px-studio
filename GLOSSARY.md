@@ -116,9 +116,17 @@ _Avoid_: Dashboard del cliente, área de cliente
 
 Palabras que comparten las Demos de los tres Rubros. Cada proyecto de Cliente tendrá además su propio glosario.
 
+**Panel del negocio**:
+Todas las pantallas que usan el Cliente y su personal (Vista del dueño, Modo puerta y las que tenga cada Rubro), frente a la web que usa el Usuario final.
+_Avoid_: Admin, backoffice, ERP, CRM, sistema interno
+
 **Vista del dueño**:
 La parte de una Demo donde el Cliente ve llegar en vivo los pedidos, reservas o ventas que hace el Usuario final.
 _Avoid_: Admin, backoffice, dashboard
+
+**Venta simulada**:
+Una venta inventada que llega sola a la Vista del dueño de una Demo para que se vea con movimiento; en pantalla lleva la marca «Ejemplo». Con un Cliente real no existe: todas las ventas son verdaderas.
+_Avoid_: Venta falsa, venta de prueba, venta fake
 
 **Ficha de producto**:
 Lo que el Usuario final ve de un producto en la carta o el catálogo del Cliente: foto, nombre, precio, etiqueta y botón de agregar.

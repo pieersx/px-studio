@@ -201,3 +201,31 @@ El 18 de diciembre de 2026 Piers preguntó qué usar para logos, flyers, imágen
 | 109 | Kit visual | Sección nueva en `calidad-visual.md`: tipografía como imagen con una display por Rubro, un acento por Cliente sacado de su producto, gradientes de material del Rubro preparados como imagen (los genéricos siguen prohibidos), exactamente 3 momentos de animación, un solo 3D por proyecto (CSS 3D primero; React Three Fiber solo para un producto girable, con tope de ~300 KB e imagen fija de respaldo, como la 86) y foto real a sangre |
 | 110 | Brostería | Idea visual candidata: **«Brasa»** (fondo oscuro con calor de parrilla, titulares enormes en crema, combo girable como único 3D) con los precios como sticker. Se decide en la sesión de la brostería con prototipo en el celular (como la 32). Esta sesión solo deja reglas y tickets, no toca su código (respeta la 66 y el orden de las Demos) |
 | 111 | Botones de 44 px en el Plano | El revisor de 44 px (`e2e/botones.spec.ts`, #15) mide todo lo que se toca en celular. Los Boxes del Plano tienen un área de toque invisible de 44 px en cada zona (Pista, Mezzanine, Terraza). En «Todo el local» miden ~36 × 24 px y se tocan entre sí: ahí quedan fuera del revisor (`data-fuera-44px`), porque agrandarlos haría que un Box tape al vecino; para tocar con precisión se acerca una zona. Con la barra de demo y los links dentro de un párrafo, es la lista completa de excepciones (además de lo oculto o `inert`, que nadie toca). Una guarda en la prueba falla si la marca `data-fuera-44px` aparece fuera de «Todo el local». «Todo el local» sigue siendo la vista inicial (es el momento «se ve como un lugar» de la 50); para no dejar al Usuario final sin pista, una línea bajo las zonas dice «Acerca una zona para elegir tu Box con precisión». Si más adelante se prefiere que el Plano arranque en una zona, esta excepción desaparece |
+
+## Ronda 15: cerrar Órbita para vender (grill-with-docs)
+
+El 18 de diciembre de 2026 Piers comparó Órbita con ValeTodo (Lima, web informativa con la compra en un tercero) y pidió números que corren, una Demo que haga comprar sin ser extensa y más sorpresa. Dio permiso para inventar cualquier dato en una Demo: todo es de ejemplo.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 112 | Números que corren | Solo en la Vista del dueño (su propia pantalla, no cuenta contra los 3 momentos de la 103): dígitos tabulares que ruedan al entrar. La portada se queda en 3 momentos; sus Cupos bajan en vivo solo al comprar (19) |
+| 113 | Ventas en vivo | Los datos son inventados, así que además de reflejar la compra hecha en el celular (18) la Vista del dueño suma ventas simuladas cada pocos segundos, marcadas «ejemplo». Con Clientes reales, los Cupos y las ventas son siempre verdaderos (ajusta la 19 y la 18) |
+| 114 | Un solo golpe | Comprar en el celular → el talón se rompe → la otra pantalla (el «celular del dueño») recibe la venta y sube el ingreso. El Pase con QR que cambia de brillo cada segundo es un detalle del Modo puerta, sin sumar nada más |
+| 115 | Tipografía | Sin comprar nada ahora. Se resuelve el #18 (licencia de Fontshare para sitios de Clientes); si no alcanza, se compra una sola display con licencia web cuando el primer Cliente la cubra (la 41 sigue para las Demos) |
+| 116 | Orden de cierre | #6 cifras por Evento + contadores → #7 y #8 Modo puerta (código, luego cámara) → #9 Vista del dueño → #10 sección de la noche solo si queda tiempo → #12, #11, #13. Fuera: reseñas, galería, cartas, reservas por zonas, noticias |
+| 117 | Competencia local | ValeTodo entra como 7.ª columna de la tabla de puntaje (51) con lo observado en su portada; sin nombrarlo en la Demo pública |
+
+## Ronda 16: idioma, Panel del negocio y la landing (grill-with-docs)
+
+El 18 de diciembre de 2026 se comprobó que los números que corren (112) y las ventas de ejemplo en vivo (113) no estaban hechos: el #6 solo corrigió las cifras por Evento y la cifra de la Vista del dueño solo cambia de color.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 118 | Idioma | Lo que ve el Usuario final, en español de Perú (sigue la 42). En el código, el negocio en español según el glosario y lo técnico en inglés (ADR 0005). Los nombres del código no tocan el SEO. Inglés solo como `/en` del portafolio cuando se busquen Clientes en USD |
+| 119 | Contadores | Ticket nuevo #23 (números que corren y ventas de ejemplo en vivo), primero en la fila antes del #7 (corrige la 116) |
+| 120 | Sistemas | Se vende "tu web y el Panel del negocio" por Rubro (término nuevo del glosario), sin siglas. Nada de ERP genérico; la caja y el inventario por Rubro de Premium (`precios.md`) son parte del Panel del negocio, y el cobro con tarjeta en el local lo hace el POS de Izipay o Niubiz. Modo cocina y Agenda del barbero se nombran al hacer cada Demo |
+| 121 | CRM mínimo | Solo en Premium: clientes frecuentes, historial y aviso por WhatsApp. Se describe en `precios.md` y se construye con el primer Cliente que lo pague |
+| 122 | Mapas | Enlaces directos «Cómo llegar» (Google Maps, Waze) y «Pide tu taxi»; ninguna API de mapas incrustada (peso, costo y Lighthouse). Lo que atrae es el perfil de Google Business (83) |
+| 123 | Ideas nuevas | Ninguna hasta cerrar Órbita: #23 → #7 → #9 → #12, #11, #13 → pendientes de la 94 → prospectar con un video vertical de 20 s del golpe (114) |
+| 124 | Landing | Se queda la de la 17 y la 88, más: el golpe en vivo en el hero (dos celulares: compra en uno, sube la venta en el otro), un QR «Ábrelo en tu celular», cifras comprobables y un solo botón «Quiero mi demo gratis» a WhatsApp. Se hace después de Órbita y del dominio |
+
