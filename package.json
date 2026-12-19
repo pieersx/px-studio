@@ -3,21 +3,23 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "test:e2e": "playwright test",
-    "e2e:dev": "playwright test --config playwright.dev.config.ts",
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit",
-    "verificar": "pnpm lint && pnpm typecheck && pnpm comprobar:docs && pnpm build && pnpm test:e2e",
-    "lh": "node scripts/lh.mjs",
-    "capturas": "node scripts/capturas.mjs",
+    "dev": "bun --bun next dev",
+    "build": "bun --bun next build",
+    "start": "bun --bun next start",
+    "lint": "bun lint",
+    "fmt": "bun fmt",
+    "typecheck": "bun --bun next typegen && bun check",
+    "test:e2e": "bun --bun playwright test",
+    "e2e:dev": "bun --bun playwright test --config playwright.dev.config.ts",
+    "verificar": "bun fmt --check && bun run lint && bun run typecheck && bun test && bun run comprobar:docs && bun run build && bun run test:e2e",
+    "lh": "bun scripts/lh.mjs",
+    "capturas": "bun scripts/capturas.mjs",
+    "capturas:portada": "bun scripts/capturas-portada.mjs",
+    "og": "bun scripts/orbita-og.mjs",
+    "documentos": "bun scripts/documentos.mjs",
+    "comprobar:docs": "bun scripts/comprobar-docs.mjs",
     "prepare": "git config core.hooksPath .githooks",
-    "og": "node scripts/orbita-og.mjs",
-    "capturas:portada": "node scripts/capturas-portada.mjs",
-    "documentos": "node scripts/documentos.mjs",
-    "comprobar:docs": "node scripts/comprobar-docs.mjs"
+    "test": "bun test"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -32,10 +34,12 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/bun": "^1.5.0",
     "@types/node": "^20",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vercel/config": "^0.16.3",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
     "jsqr": "^1.4.0",
@@ -43,5 +47,5 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "bun@1.5.0"
 }

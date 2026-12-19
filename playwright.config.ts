@@ -16,5 +16,5 @@ export default defineConfig({
   ],
   webServer: process.env.BASE_URL
     ? undefined
-    : { command: `pnpm start --port ${port}`, port, reuseExistingServer: !process.env.CI, timeout: 120_000 },
+    : { command: `bun run start --port ${port}`, port, reuseExistingServer: !process.env.CI, timeout: 120_000 },
 });

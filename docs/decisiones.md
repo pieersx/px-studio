@@ -229,3 +229,9 @@ El 18 de diciembre de 2026 se comprobó que los números que corren (112) y las 
 | 123 | Ideas nuevas | Ninguna hasta cerrar Órbita: #23 → #7 → #9 → #12, #11, #13 → pendientes de la 94 → prospectar con un video vertical de 20 s del golpe (114) |
 | 124 | Landing | Se queda la de la 17 y la 88, más: el golpe en vivo en el hero (dos celulares: compra en uno, sube la venta en el otro), un QR «Ábrelo en tu celular», cifras comprobables y un solo botón «Quiero mi demo gratis» a WhatsApp. Se hace después de Órbita y del dominio |
 
+
+El 18 de diciembre de 2026 se midió el ciclo de pruebas con pnpm, ESLint y `tsc` y se probó Bun 1.5 en su lugar.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 125 | Herramientas | Todo con Bun 1.5, nada con Node ni pnpm: instalar, lint (`bun lint` con la config de ESLint), tipos (`bun check`), formato (`bun fmt`), pruebas unitarias (`bun test`), scripts, Next (`bun --bun`), Playwright, Lighthouse y el runtime de producción en Vercel (`bunVersion`). Lint y tipos bajan de ~13 s a ~2 s. CI en dos trabajos en paralelo con cachés. Sin Rust ni Go (ADR 0004). Ver ADR 0006 |

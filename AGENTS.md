@@ -3,9 +3,9 @@
 - Antes de cambiar una demo: [`docs/decisiones.md`](docs/decisiones.md), las decisiones vigentes (una posterior reemplaza a una anterior).
 - Al nombrar algo en código o en la interfaz: [`GLOSSARY.md`](GLOSSARY.md).
 - Al agregar una foto, fuente o ícono de terceros: [`CREDITOS.md`](CREDITOS.md).
-- Para comprobar un cambio: `pnpm verificar`; iterar una prueba sin build: `pnpm e2e:dev <archivo> --project=pc`; Lighthouse en celular: `pnpm lh`; capturas en 3 dispositivos: `pnpm capturas`; vistas previas de los Eventos tras cambiar un flyer: `pnpm og`; capturas de la portada tras cambiar una demo: `pnpm capturas:portada <demo>`; PDFs formales para un Cliente (contrato y hoja de aceptación): `pnpm documentos <datos.json>` (ver `docs/negocio/documentos/`).
+- Para comprobar un cambio: `bun run verificar` (antes de un commit basta `bun fmt` para dejar el formato); pruebas unitarias (reglas de negocio sin pantalla): `bun test`; iterar una prueba e2e sin build: `bun run e2e:dev <archivo> --project=pc`; Lighthouse en celular: `bun run lh`; capturas en 3 dispositivos: `bun run capturas`; vistas previas de los Eventos tras cambiar un flyer: `bun run og`; capturas de la portada tras cambiar una demo: `bun run capturas:portada <demo>`; PDFs formales para un Cliente (contrato y hoja de aceptación): `bun run documentos <datos.json>` (ver `docs/negocio/documentos/`).
 
-En Windows, WebKit no corre (le faltan librerías del sistema): la prueba de iPhone y `pnpm capturas` solo funcionan en la CI; en esta máquina se prueba con `--project=android --project=pc`. `pnpm typecheck` genera antes los tipos de rutas de Next (`next typegen`): sin ellos `LayoutProps` no existe en un checkout limpio.
+En Windows, WebKit no corre (le faltan librerías del sistema): la prueba de iPhone y `bun run capturas` solo funcionan en la CI; en esta máquina se prueba con `--project=android --project=pc`. `bun run typecheck` genera antes los tipos de rutas de Next (`next typegen`): sin ellos `LayoutProps` no existe en un checkout limpio.
 
 ## Agent skills
 

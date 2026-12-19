@@ -37,7 +37,7 @@ export function Marquee() {
 }
 
 /* ---------- Catálogo de demos: capturas grandes ---------- */
-// Celular, navegador y leyenda de cada demo. Se generan con pnpm capturas:portada <demo> (decisión 72).
+// Celular, navegador y leyenda de cada demo. Se generan con bun run capturas:portada <demo> (decisión 72).
 const capturas: Record<string, { movil: string; pc: string; leyenda: string }> = {
   brosteria: { movil: "brosteria-carta", pc: "brosteria-dueno", leyenda: "Carta con fotos y carrito + Vista del dueño" },
   barberia: { movil: "barberia-menu", pc: "barberia-dueno", leyenda: "Menú de cortes y reserva + Vista del dueño" },

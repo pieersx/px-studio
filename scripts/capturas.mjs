@@ -1,5 +1,5 @@
 // Capturas de una ruta en iPhone (WebKit), Android y PC 1920×1080, con movimiento reducido.
-// Uso: pnpm capturas [ruta] [base], p. ej. pnpm capturas demos/discoteca   (por defecto /demos/discoteca en http://localhost:3000; el servidor debe estar corriendo)
+// Uso: bun run capturas [ruta] [base], p. ej. bun run capturas demos/discoteca   (por defecto /demos/discoteca en http://localhost:3000; el servidor debe estar corriendo)
 // Sirve también cuando el panel del navegador está oculto: ahí las animaciones se congelan y la página se ve vacía.
 import { chromium, devices, webkit } from "@playwright/test";
 import { mkdirSync } from "node:fs";

@@ -36,7 +36,7 @@ Regla: **si es único y el Cliente lo tiene que aprobar, Figma; si cambia seguid
 | Pieza | Dónde se hace | Qué entregas |
 |---|---|---|
 | Logo | Figma | SVG, PNG y favicon |
-| Flyer de un Evento con datos que cambian | Código (HTML a PNG con Playwright, `pnpm og`) | PNG en cada medida |
+| Flyer de un Evento con datos que cambian | Código (HTML a PNG con Playwright, `bun run og`) | PNG en cada medida |
 | Flyer o post único | Figma | PNG |
 | Tarjeta de presentación | Figma o HTML a PDF | PDF con sangrado |
 | Foto de producto | La del Cliente, con el fondo quitado (`sharp`, `rembg`) | WebP para la web |

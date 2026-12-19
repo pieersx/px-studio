@@ -1,5 +1,5 @@
 // Lighthouse en celular, 3 corridas, con lo necesario para encontrar la causa de un LCP lento.
-// Uso: pnpm lh [url]   (por defecto http://localhost:3000/demos/discoteca; el servidor debe estar corriendo)
+// Uso: bun run lh [url]   (por defecto http://localhost:3000/demos/discoteca; el servidor debe estar corriendo)
 import { execSync } from "node:child_process";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,7 +12,7 @@ try {
   await fetch(url);
 } catch {
   console.error(
-    `No hay servidor en ${url}. Mide el build, no next dev: pnpm build && pnpm start (en otra terminal) y vuelve a correr pnpm lh.`,
+    `No hay servidor en ${url}. Mide el build, no next dev: bun run build && bun run start (en otra terminal) y vuelve a correr bun run lh.`,
   );
   process.exit(1);
 }
@@ -22,7 +22,7 @@ const corridas = [];
 for (let i = 1; i <= 3; i++) {
   const salida = join(dir, `${i}.json`);
   execSync(
-    `npx --yes lighthouse@12 "${url}" --chrome-flags="--headless=new" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="${salida}" --quiet`,
+    `bunx --bun lighthouse@12 "${url}" --chrome-flags="--headless=new" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="${salida}" --quiet`,
     { stdio: "inherit" },
   );
   const j = JSON.parse(readFileSync(salida, "utf8"));

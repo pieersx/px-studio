@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "pnpm start --port 3200",
+      "startServerCommand": "bun run start --port 3200",
       "startServerReadyPattern": "Ready",
       "url": [
         "http://localhost:3200/",

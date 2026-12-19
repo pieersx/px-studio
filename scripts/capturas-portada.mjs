@@ -1,5 +1,5 @@
 // Capturas de una demo para la portada de PX Studio (public/home), sacadas de la demo real (decisión 72).
-// Uso: con el servidor corriendo, pnpm capturas:portada <demo> [base]   (por defecto discoteca en http://localhost:3000)
+// Uso: con el servidor corriendo, bun run capturas:portada <demo> [base]   (por defecto discoteca en http://localhost:3000)
 // Celular 390×844 a 2x (780×1688) y navegador 1280×800, en webp. La barra de la demo se oculta: la portada pone su propio marco.
 import { chromium, devices } from "@playwright/test";
 import sharp from "sharp";

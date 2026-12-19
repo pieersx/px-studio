@@ -5,26 +5,73 @@ on:
     branches: [main]
   pull_request:
 
+# Un push nuevo a la misma PR cancela la corrida anterior.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
 jobs:
+  # Lo rápido (segundos) en su propio trabajo: falla antes que el build y las e2e.
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - run: bun fmt --check
+      - run: bun test
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun run comprobar:docs
+
   pruebas:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm comprobar:docs
-      - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium webkit
+          bun-version-file: package.json
+      # Sin setup-node: Next, Playwright y Lighthouse corren sobre Bun, igual que en Vercel (ADR 0006).
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      # Caché de Turbopack entre corridas: solo recompila lo que cambió.
+      - uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ hashFiles('src/**', 'public/**', 'next.config.ts') }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-
+      - run: bun run build
+      # Los navegadores de Playwright cambian solo con su versión: se guardan en caché por versión.
+      - id: playwright
+        run: echo "version=$(bunx --bun playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - id: navegadores
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - if: steps.navegadores.outputs.cache-hit != 'true'
+        run: bunx --bun playwright install --with-deps chromium webkit
+      - if: steps.navegadores.outputs.cache-hit == 'true'
+        run: bunx --bun playwright install-deps chromium webkit
       - name: E2E y accesibilidad (Playwright + axe)
-        run: pnpm exec playwright test
-      - uses: actions/upload-artifact@v4
+        run: bun run test:e2e
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report

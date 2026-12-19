@@ -1,6 +1,6 @@
 // Genera las fotos de los flyers de Órbita ya teñidas y el fondo desenfocado de cada noche.
 // Hornearlas evita filtros y mezclas en el navegador, que en celulares lentos retrasan la primera pintura.
-// Uso: node scripts/orbita-fotos.mjs
+// Uso: bun scripts/orbita-fotos.mjs
 import sharp from "sharp";
 
 const dir = "public/demos/discoteca";

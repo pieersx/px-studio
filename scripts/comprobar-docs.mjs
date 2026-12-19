@@ -1,4 +1,4 @@
-// Comprobaciones mecánicas de los documentos para Clientes y de los créditos. Corre en `pnpm verificar` y en la CI.
+// Comprobaciones mecánicas de los documentos para Clientes y de los créditos. Corre en `bun run verificar` y en la CI.
 //   1. Las palabras _Avoid_ de la sección "Contrato" del glosario no aparecen en los documentos para Clientes.
 //   2. Cada fuente de src/fonts/ tiene su fila en CREDITOS.md.
 import { readFileSync, readdirSync } from "node:fs";

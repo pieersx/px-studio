@@ -14,7 +14,7 @@ La regla general que circula ("Astro para contenido, Next para apps React, Svelt
 | Producto propio de equipo pequeño donde el Cliente no exige React | **Svelte (SvelteKit)** | Solo si tú lo decides para un producto tuyo; no para proyectos de Clientes |
 | Backend con mucha carga o cómputo pesado | **Go o Rust**, detrás de la API | Nada visible en la interfaz; solo cuando un Cliente lo necesite |
 
-📌 Cómo decidir sin discutir: **mide**. `pnpm lh <url>` y mira el LCP observado, no solo el simulado (ver `CODING_STANDARDS.md`).
+📌 Cómo decidir sin discutir: **mide**. `bun run lh <url>` y mira el LCP observado, no solo el simulado (ver `CODING_STANDARDS.md`).
 
 ## 2. Qué usar para cada efecto de interfaz
 
@@ -53,5 +53,5 @@ La regla general que circula ("Astro para contenido, Next para apps React, Svelt
 1. ¿El efecto lo resuelve CSS o Motion? Si sí, no instales nada.
 2. ¿Cuántos KB de JavaScript suma, y en qué pantalla?
 3. ¿Tiene licencia comercial libre? Agrégala a `CREDITOS.md`.
-4. Mídela con `pnpm lh` antes y después.
+4. Mídela con `bun run lh` antes y después.
 5. Verifica su documentación actual (cambia rápido): no confíes en la memoria de una guía como esta.

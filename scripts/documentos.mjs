@@ -1,5 +1,5 @@
 // PDFs formales para Clientes: contrato (Premium, con anexos) y hoja de aceptación (Básico y Pro).
-// Uso: pnpm documentos [datos.json]
+// Uso: bun run documentos [datos.json]
 //   sin datos.json: genera las plantillas en blanco (con espacios para completar a mano).
 //   con datos.json: ver docs/negocio/documentos/ejemplo-cliente.json. Los PDFs van a documentos-generados/ (no se sube a Git).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
