@@ -97,7 +97,7 @@ Fuente: revisión en el navegador del 18 de diciembre de 2026. Las celdas "Sin m
 - [ ] Respeta "reducir movimiento" del sistema (`MotionConfig reducedMotion="user"`).
 
 ### Uso
-- [ ] Primero celular: botones de 44 px mínimo, acción principal al alcance del pulgar.
+- [ ] Primero celular: botones de 44 px mínimo, acción principal al alcance del pulgar. Lo vigila `e2e/botones.spec.ts`; las únicas excepciones son la barra de demo, los links dentro de un párrafo y los Boxes de «Todo el local» (decisión 111).
 - [ ] Contraste AA como mínimo. Navegable con teclado.
 - [ ] Lighthouse móvil ≥ 90 en rendimiento, accesibilidad, buenas prácticas y SEO (lo revisa la CI, decisión 101).
 - [ ] Estados vacíos, de carga y de error diseñados (no solo el caso feliz).
