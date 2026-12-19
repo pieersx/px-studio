@@ -1,4 +1,11 @@
 #!/bin/sh
 # Revisión rápida antes de cada commit: lint y tipos (unos segundos). Lo completo lo corre la CI.
 # Se activa solo con `pnpm install` (script prepare). Para saltarlo en una urgencia: git commit --no-verify.
+
+# main cambia solo por el merge de una PR (decisión 44): cada cambio va en su propia rama.
+if [ "$(git branch --show-current)" = "main" ]; then
+  echo "main cambia solo por el merge de una PR: crea una rama con git switch -c <rama> y haz el commit ahí." >&2
+  exit 1
+fi
+
 pnpm lint && pnpm typecheck

@@ -1,0 +1,2 @@
+# Los hooks corren con sh: siempre con finales de línea LF, aunque core.autocrlf esté activo.
+.githooks/* text eol=lf
