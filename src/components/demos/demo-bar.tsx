@@ -7,6 +7,7 @@ import { waLink } from "@/lib/site";
 export function DemoBar({ rubro, slug, vista }: { rubro: string; slug: string; vista: "cliente" | "dueno" }) {
   const otra = vista === "cliente" ? { href: `/demos/${slug}/dueno`, label: "Vista del dueño", Icon: LayoutDashboard } : { href: `/demos/${slug}`, label: "Vista del cliente", Icon: Smartphone };
   return (
+    // `data-fuera-44px`: esta franja es de PX Studio, no de la Demo; el revisor de 44 px (e2e/botones.spec.ts) no la mide.
     <div data-fuera-44px className="sticky top-0 z-[70] flex h-12 items-center justify-between gap-2 bg-[#141310] px-3 font-sans text-[13px] text-[#f3efe6] sm:px-4">
       <Link href="/#trabajo" aria-label="Volver a PX Studio" className="flex min-h-11 items-center gap-1.5 px-1 opacity-85 hover:opacity-100">
         <ArrowLeft className="size-4" aria-hidden /> <span className="hidden sm:inline" aria-hidden>PX Studio</span>

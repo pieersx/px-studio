@@ -43,12 +43,16 @@ test("los controles de la discoteca miden 44 px o más en celular: portada, hoja
   expect(await controlesChicos(page), "hoja de compra").toEqual([]);
   await page.getByRole("dialog").getByRole("button", { name: "Cerrar" }).click();
 
-  // «Todo el local» queda fuera: ahí los Boxes se tocan entre sí (decisión 111). En cada zona sí se miden.
+  // «Todo el local» queda fuera: ahí los Boxes se tocan entre sí (decisión 111). Los 12 Boxes llevan la marca de excepción solo ahí,
+  // para que la excepción no se ensanche sin que se note; en cada zona sí se miden.
+  const boxesFuera = page.locator("g[role='button'][data-fuera-44px]");
+  await expect(boxesFuera).toHaveCount(12);
   const zonas = page.getByRole("group", { name: "Acercar una zona del Plano" });
   for (const zona of [/^Mezzanine/, /^Terraza/, /^Pista$/]) {
     await zonas.getByRole("button", { name: zona }).click();
-    await page.waitForTimeout(1000); // el zoom del Plano tarda ~0,8 s; el área de toque se calcula con el zoom al que llega
-    expect(await controlesChicos(page), `Plano, zona ${zona}`).toEqual([]);
+    await expect(boxesFuera).toHaveCount(0);
+    // El zoom del Plano tarda ~0,8 s y el área de toque se calcula con el zoom al que llega: se reintenta hasta que asiente.
+    await expect.poll(() => controlesChicos(page), { message: `Plano, zona ${zona}`, timeout: 5_000 }).toEqual([]);
   }
   await page.getByRole("button", { name: /^Box P3, Silver/ }).click();
   await expect(page.getByRole("button", { name: /^Separar Box P3/ })).toBeVisible();

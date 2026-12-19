@@ -72,9 +72,10 @@ function viewBox(z: "todo" | Zona) {
   return `${minX.toFixed(0)} ${minY.toFixed(0)} ${(Math.max(...xs) - minX + pad).toFixed(0)} ${(Math.max(...ys) - minY + pad).toFixed(0)}`;
 }
 
-// `toque` es el lado, en unidades del dibujo, de un área de toque invisible de 44 px de pantalla (0 = sin ella).
-// En «Todo el local» los Boxes miden ~36 × 24 px y se tocan entre sí: ahí no se agrandan y quedan fuera del revisor de 44 px.
-function BoxIso({ box, estado, elegido, toque, fueraDe44, onElegir }: { box: Box; estado: EstadoBox; elegido: boolean; toque: number; fueraDe44: boolean; onElegir: (b: Box) => void }) {
+// `ladoToque` es el lado, en unidades del dibujo, de un área de toque invisible de 44 px de pantalla (0 = sin ella).
+// `fueraDe44` saca al Box del revisor de 44 px (`e2e/botones.spec.ts`): solo en «Todo el local», donde los Boxes miden
+// ~36 × 24 px y se tocan entre sí, así que agrandarlos haría que uno tape al vecino (decisión 111).
+function BoxIso({ box, estado, elegido, ladoToque, fueraDe44, onElegir }: { box: Box; estado: EstadoBox; elegido: boolean; ladoToque: number; fueraDe44: boolean; onElegir: (b: Box) => void }) {
   const n = niveles[box.nivel];
   const base = ELEVACION[box.zona];
   const alto = elegido ? 22 : 14;
@@ -86,10 +87,8 @@ function BoxIso({ box, estado, elegido, toque, fueraDe44, onElegir }: { box: Box
   const color = ocupado ? ESTADOS_CON_COLOR.ocupado.color : elegido ? "var(--acento)" : libre ? n.color : ESTADOS_CON_COLOR[estado].color;
   const [lx, ly] = iso(box.gx, box.gy, base + alto);
   const etiqueta = `Box ${box.id}, ${n.nombre}, hasta ${n.personas} personas, S/ ${n.precio}, ${libre ? "libre" : ESTADOS_CON_COLOR[estado].leyenda.toLowerCase()}`;
-  // Centro del dibujo del Box, para centrar ahí el área de toque.
-  const puntos = [c.techo, c.izquierda, c.derecha].flatMap((s) => s.split(" ").map((p) => p.split(",").map(Number)));
-  const cx = (Math.min(...puntos.map((p) => p[0])) + Math.max(...puntos.map((p) => p[0]))) / 2;
-  const cy = (Math.min(...puntos.map((p) => p[1])) + Math.max(...puntos.map((p) => p[1]))) / 2;
+  // Centro del dibujo del Box (a media altura), para centrar ahí el área de toque.
+  const [cx, cy] = iso(box.gx, box.gy, base + alto / 2);
 
   return (
     <g
@@ -109,7 +108,7 @@ function BoxIso({ box, estado, elegido, toque, fueraDe44, onElegir }: { box: Box
       }}
       style={{ transition: "transform 0.3s" }}
     >
-      {toque > 0 && <rect x={cx - toque / 2} y={cy - toque / 2} width={toque} height={toque} fill="transparent" aria-hidden />}
+      {ladoToque > 0 && <rect x={cx - ladoToque / 2} y={cy - ladoToque / 2} width={ladoToque} height={ladoToque} fill="transparent" aria-hidden />}
       {elegido && <polygon points={c.techo} style={{ fill: color }} opacity={0.5} filter="url(#halo)" />}
       <polygon points={c.izquierda} style={{ fill: color }} />
       <polygon points={c.izquierda} fill="#000" opacity={0.45} />
@@ -125,23 +124,26 @@ function BoxIso({ box, estado, elegido, toque, fueraDe44, onElegir }: { box: Box
 
 export function Plano({ estados, elegido, zona, onZona, onElegir }: { estados: Record<string, EstadoBox>; elegido: string | null; zona: "todo" | Zona; onZona: (z: "todo" | Zona) => void; onElegir: (b: Box) => void }) {
   const ordenados = [...plano].sort((a, b) => a.gx + a.gy - (b.gx + b.gy));
-  // Píxeles de pantalla por unidad del dibujo con el zoom al que va (no el de la animación en curso).
+  // Lado del área de toque en unidades del dibujo, calculado con el zoom al que va la zona (no el de la animación en curso).
+  // Se guarda entero (hacia arriba, para no quedar bajo 44 px) para que solo se vuelva a pintar cuando cambia de verdad.
+  const vistaCompleta = zona === "todo";
   const svgRef = useRef<SVGSVGElement>(null);
-  const [pxPorUnidad, setPxPorUnidad] = useState(0);
+  const [ladoToque, setLadoToque] = useState(0);
   useEffect(() => {
     const svg = svgRef.current;
-    if (!svg) return;
+    if (!svg || vistaCompleta) return setLadoToque(0);
     const medir = () => {
       const [, , w, h] = viewBox(zona).split(" ").map(Number);
       const caja = svg.getBoundingClientRect();
-      setPxPorUnidad(Math.min(caja.width / w, caja.height / h));
+      // El navegador encaja el dibujo con `preserveAspectRatio` por defecto (meet): manda el lado más justo.
+      const pxPorUnidad = Math.min(caja.width / w, caja.height / h);
+      setLadoToque(pxPorUnidad > 0 ? Math.ceil(TOQUE_MIN / pxPorUnidad) : 0);
     };
     medir();
     const observador = new ResizeObserver(medir);
     observador.observe(svg);
     return () => observador.disconnect();
-  }, [zona]);
-  const toque = zona === "todo" || !pxPorUnidad ? 0 : TOQUE_MIN / pxPorUnidad;
+  }, [zona, vistaCompleta]);
   const baldosas: P[] = [];
   for (let x = 3.6; x < 6.4; x += 0.7) for (let y = 2.4; y < 7.9; y += 0.7) baldosas.push([x, y]);
 
@@ -201,7 +203,7 @@ export function Plano({ estados, elegido, zona, onZona, onElegir }: { estados: R
         <Rotulo gx={5} gy={12.6} color="#19E07A">TERRAZA</Rotulo>
 
         {ordenados.map((b) => (
-          <BoxIso key={b.id} box={b} estado={estados[b.id] ?? "libre"} elegido={elegido === b.id} toque={toque} fueraDe44={zona === "todo"} onElegir={onElegir} />
+          <BoxIso key={b.id} box={b} estado={estados[b.id] ?? "libre"} elegido={elegido === b.id} ladoToque={ladoToque} fueraDe44={vistaCompleta} onElegir={onElegir} />
         ))}
       </motion.svg>
 
