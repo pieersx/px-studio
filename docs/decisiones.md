@@ -235,3 +235,13 @@ El 18 de diciembre de 2026 se midió el ciclo de pruebas con pnpm, ESLint y `tsc
 | # | Decisión | Elegido |
 |---|---|---|
 | 125 | Herramientas | Todo con Bun 1.5, nada con Node ni pnpm: instalar, lint (`bun lint` con la config de ESLint), tipos (`bun check`), formato (`bun fmt`), pruebas unitarias (`bun test`), scripts, Next (`bun --bun`), Playwright, Lighthouse (CLI de Lighthouse CI, versión 13) y el runtime de producción en Vercel (`bunVersion`). Lint y tipos bajan de ~13 s a ~2 s. CI en dos trabajos en paralelo con cachés. Sin Rust ni Go (ADR 0004). Ver ADR 0006 |
+
+## Ronda 17: fondo de cada Evento e Insight de `[evento]` (grill-with-docs)
+
+El 19 de diciembre de 2026 Piers notó que el fondo de Vie 18 y Mié 31 casi no se tiñe. Se midió el color promedio de cada `fondo-*.webp`: naranja 26,6,1 y amarillo 12,11,1 (casi negro) contra verde 1,41,14. El tinte en *multiply* desaparece sobre fotos oscuras y el degradado negro encima termina de apagarlo. En la misma sesión se decidió qué hacer con la Insight `instant-shell-url-data` que quedó aparte en el #25.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 126 | Fondo | La foto desenfocada se queda como textura y detrás del flyer va un resplandor quieto del color del Evento, con intensidad calculada a partir del color (OKLCH), no a mano. Centrado en el flyer, sin pasar detrás del texto; cambia de color solo con la ola, sin sumar un momento de animación (104). CSS puro, sin versión aparte para celulares lentos. Una prueba mide la saturación junto al flyer en los 4 Eventos. Solo la portada: la Vista del dueño la decide el #9. El script de fotos no se toca (amplía la 59) |
+| 127 | Link por Evento | `export const instant = false` en `[evento]/page.tsx`: entre Eventos se cambia sin navegar (`replaceState`) y nadie llega a esas rutas con un link interno, así que un `<Suspense>` con carga parecida al flyer no lo vería ningún usuario. Cierra la Insight del #25 |
+| 128 | Orden | El fondo (#31) va antes del #7 por ser un defecto de la 59, no una idea nueva; la Insight (#32) va junto al #13 (ajusta la 123) |
