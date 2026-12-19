@@ -163,6 +163,8 @@ export function Plano({ estados, elegido, zona, onZona, onElegir }: { estados: R
           </button>
         ))}
       </div>
+      {/* Siempre hay una línea de ayuda, para que el Plano no salte al cambiar de zona. En «Todo el local» los Boxes son chicos (decisión 111). */}
+      <p className="mt-2 text-[13px] text-white/70">{vistaCompleta ? "Acerca una zona para elegir tu Box con precisión" : "Toca un Box libre para ver su paquete"}</p>
 
       <motion.svg
         ref={svgRef}

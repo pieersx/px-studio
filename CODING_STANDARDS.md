@@ -19,6 +19,8 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 
 - Cada prueba nueva se ve **en rojo** una vez antes de confiar en ella: contra el código sin corregir o con la falla forzada en una copia temporal. Una prueba que nunca falló puede no estar revisando nada.
 - Las pruebas usan los ayudantes de [`e2e/ayudantes.ts`](e2e/ayudantes.ts) para navegar y pagar.
+- Una prueba que espera una animación (el zoom del Plano, un panel que se abre) reintenta con `expect.poll` o `expect(...).toHaveCount(...)`; no usa `waitForTimeout` con un número fijo, porque en la CI (más lenta, y con WebKit) ese número falla a veces.
+- Cuando una prueba deja algo fuera de la regla que mide (como `data-fuera-44px`), la misma prueba comprueba que la excepción no crece: un conteo exacto de lo que queda fuera.
 
 ## Material para Clientes
 
