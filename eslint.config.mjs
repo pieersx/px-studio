@@ -19,6 +19,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Archivos de una extensión del editor (están en .gitignore, pero bun lint no lo lee): su ruido tapaba los avisos reales.
+    ".github/modernize/**",
   ]),
 ]);
 

@@ -1,6 +1,7 @@
-// Comprobaciones mecánicas de los documentos para Clientes y de los créditos. Corre en `bun run verificar` y en la CI.
+// Comprobaciones mecánicas de los documentos para Clientes, de los créditos y de la versión de Bun. Corre en `bun run verificar` y en la CI.
 //   1. Las palabras _Avoid_ de la sección "Contrato" del glosario no aparecen en los documentos para Clientes.
 //   2. Cada fuente de src/fonts/ tiene su fila en CREDITOS.md.
+//   3. vercel.ts instala y compila con la misma versión de Bun que packageManager (ADR 0006).
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -45,8 +46,18 @@ for (const archivo of readdirSync(resolve(raiz, "src/fonts"))) {
   if (!creditos.includes(`| ${familia} |`)) errores.push(`src/fonts/${archivo}: falta la fila «${familia}» en CREDITOS.md`);
 }
 
+// 3. La versión de Bun vive en package.json y, como texto literal, en vercel.ts (Vercel trae un Bun más viejo
+// que no lee bun.lock, y no acepta valores calculados): si una cambia sin la otra, el deploy falla después del push.
+const bunDelProyecto = JSON.parse(leer("package.json")).packageManager?.match(/^bun@(.+)$/)?.[1];
+const bunEnVercel = [...leer("vercel.ts").matchAll(/bun@([\w.-]+)/g)].map((m) => m[1]);
+if (!bunDelProyecto) errores.push("package.json: packageManager no es bun@<versión>");
+else if (bunEnVercel.length === 0) errores.push("vercel.ts: no fija la versión de Bun (bunx bun@<versión>)");
+if (bunDelProyecto)
+  for (const version of bunEnVercel)
+    if (version !== bunDelProyecto) errores.push(`vercel.ts: usa bun@${version}, pero packageManager es bun@${bunDelProyecto}`);
+
 if (errores.length) {
   console.error(errores.join("\n"));
   process.exit(1);
 }
-console.log("Documentos y créditos: sin hallazgos.");
+console.log("Documentos, créditos y versión de Bun: sin hallazgos.");

@@ -11,6 +11,10 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 
 - El cambio cumple las decisiones vigentes de [`docs/decisiones.md`](docs/decisiones.md). Cuando una decisión reemplaza a otra, el mismo cambio borra lo que dejó la anterior: datos, estilos y dependencias sin uso.
 
+## Commits
+
+- Un cambio que solo da formato (`bun fmt` sobre archivos que no se tocan por otra razón) va en su propio commit y su hash entra en [`.git-blame-ignore-revs`](.git-blame-ignore-revs). Mezclado con un cambio real, el formato esconde el cambio en el diff y en `git blame`.
+
 ## Portada de PX Studio
 
 - Si un cambio altera lo que se ve de una demo, el mismo cambio renueva sus capturas de la portada (`bun run capturas:portada <demo>`, en `public/home/`) y su texto en `src/lib/catalog.ts`. La portada es lo primero que ve un cliente: una captura vieja vende una demo que ya no existe. `next/image` guarda en caché cada imagen optimizada por su nombre: si una captura nueva reemplaza a una ya publicada y la portada sigue mostrando la vieja, publícala con otro nombre.

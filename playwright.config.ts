@@ -1,6 +1,14 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = Number(process.env.PORT ?? 3100);
+// Un puerto por carpeta: dos sesiones en dos worktrees nunca comparten servidor (reuseExistingServer
+// tomaría el de la otra y probaría su código). Mismo checkout, mismo puerto: ahí sí se reutiliza.
+export function puertoDeLaCarpeta(base: number) {
+  let h = 0;
+  for (const c of process.cwd().toLowerCase()) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
+  return base + (h % 800);
+}
+
+const port = Number(process.env.PORT ?? puertoDeLaCarpeta(3100));
 
 export default defineConfig({
   testDir: "e2e",

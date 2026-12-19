@@ -1,9 +1,9 @@
 import { defineConfig } from "@playwright/test";
-import base from "./playwright.config";
+import base, { puertoDeLaCarpeta } from "./playwright.config";
 
-// Para iterar una prueba sin build: usa `next dev` en el puerto 3200 (lo levanta si no está corriendo).
+// Para iterar una prueba sin build: usa `next dev` en un puerto propio de esta carpeta (lo levanta si no está corriendo).
 // Uso: bun run e2e:dev <archivo> --project=pc. Lo completo (con build) sigue siendo bun run verificar.
-const port = 3200;
+const port = puertoDeLaCarpeta(4100);
 
 export default defineConfig({
   ...base,
