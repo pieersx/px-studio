@@ -1,6 +1,15 @@
 // Datos de ejemplo de la Demo de barbería. En un Cliente real vienen de la base de datos.
 
-export const C = { bg: "#15130F", card: "#1F1C17", line: "#37322A", fg: "#F1EADD", mute: "#B3A893", brass: "#D2A852", brassDeep: "#8C6A2A", skin: "#C48A5E" };
+export const C = {
+  bg: "#15130F",
+  card: "#1F1C17",
+  line: "#37322A",
+  fg: "#F1EADD",
+  mute: "#B3A893",
+  brass: "#D2A852",
+  brassDeep: "#8C6A2A",
+  skin: "#C48A5E",
+};
 
 export type Fade = "taper" | "low" | "mid" | "burst" | "crop" | "mullet" | "buzz" | "diseno" | "barba";
 
@@ -27,9 +36,20 @@ export const barberos = [
 export const horas = ["10:00", "10:45", "11:30", "12:15", "14:00", "14:45", "15:30", "16:15", "17:00", "17:45", "18:30", "19:15"];
 
 // Ocupados de ejemplo, deterministas para que el servidor y el navegador coincidan.
-export const ocupado = (barbero: string, dia: number, h: string) => (barbero.length * 7 + dia * 3 + h.charCodeAt(1) + h.charCodeAt(3)) % 4 === 0;
+export const ocupado = (barbero: string, dia: number, h: string) =>
+  (barbero.length * 7 + dia * 3 + h.charCodeAt(1) + h.charCodeAt(3)) % 4 === 0;
 
-export type Cita = { id: string; corte: string; barbero: string; dia: string; hora: string; cliente: string; precio: number; adelanto: boolean; live?: boolean };
+export type Cita = {
+  id: string;
+  corte: string;
+  barbero: string;
+  dia: string;
+  hora: string;
+  cliente: string;
+  precio: number;
+  adelanto: boolean;
+  live?: boolean;
+};
 
 export const KEY = "px-demo-barberia-citas";
 

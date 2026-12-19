@@ -15,7 +15,8 @@ async function controlesChicos(page: Page) {
     const tocables = raiz.querySelectorAll(
       "a[href], button, [role='button'], [role='radio'], [role='tab'], [role='link'], [role='switch'], [role='checkbox'], input:not([type='hidden']), select, textarea, summary",
     );
-    const nombre = (el: Element) => (el.getAttribute("aria-label") ?? el.textContent ?? el.tagName).trim().replace(/\s+/g, " ").slice(0, 40);
+    const nombre = (el: Element) =>
+      (el.getAttribute("aria-label") ?? el.textContent ?? el.tagName).trim().replace(/\s+/g, " ").slice(0, 40);
     const chicos: string[] = [];
     for (const original of tocables) {
       // Un radio o casilla escondido se toca por su etiqueta: se mide la etiqueta.
@@ -25,7 +26,8 @@ async function controlesChicos(page: Page) {
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0 || cs.visibility === "hidden" || cs.display === "none") continue;
       // Se redondea a medio píxel: 43,6 es 44 en la pantalla de un celular.
-      if (r.width + 0.5 < minimo || r.height + 0.5 < minimo) chicos.push(`${nombre(el)}: ${r.width.toFixed(1)} × ${r.height.toFixed(1)} px`);
+      if (r.width + 0.5 < minimo || r.height + 0.5 < minimo)
+        chicos.push(`${nombre(el)}: ${r.width.toFixed(1)} × ${r.height.toFixed(1)} px`);
     }
     return [...new Set(chicos)].slice(0, 10);
   }, MINIMO);
@@ -38,7 +40,10 @@ test("los controles de la discoteca miden 44 px o más en celular: portada, hoja
   await irA(page, "/demos/discoteca", { reposo: 800 });
   expect(await controlesChicos(page), "portada").toEqual([]);
 
-  await page.getByRole("button", { name: /Comprar Entrada/ }).first().click();
+  await page
+    .getByRole("button", { name: /Comprar Entrada/ })
+    .first()
+    .click();
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(await controlesChicos(page), "hoja de compra").toEqual([]);
   await page.getByRole("dialog").getByRole("button", { name: "Cerrar" }).click();

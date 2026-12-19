@@ -6,19 +6,31 @@
   transform: translateX(-130%);
   animation: barrer 1.4s cubic-bezier(0.45, 0, 0.2, 1) 0.35s both;
 }
-@keyframes barrer { to { transform: translateX(130%); } }
+@keyframes barrer {
+  to {
+    transform: translateX(130%);
+  }
+}
 
 /* El satélite del logo da una vuelta al cargar. */
-.satelite { animation: orbitar 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both; }
-@keyframes orbitar { from { transform: rotate(-360deg); } }
+.satelite {
+  animation: orbitar 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
+@keyframes orbitar {
+  from {
+    transform: rotate(-360deg);
+  }
+}
 
 /* Entrada: muescas laterales y línea perforada. */
 .entrada-corte {
-  mask: radial-gradient(circle 12px at 0 100%, transparent 98%, #000) left / 51% 100% no-repeat,
+  mask:
+    radial-gradient(circle 12px at 0 100%, transparent 98%, #000) left / 51% 100% no-repeat,
     radial-gradient(circle 12px at 100% 100%, transparent 98%, #000) right / 51% 100% no-repeat;
 }
 .talon {
-  mask: radial-gradient(circle 12px at 0 0, transparent 98%, #000) left / 51% 100% no-repeat,
+  mask:
+    radial-gradient(circle 12px at 0 0, transparent 98%, #000) left / 51% 100% no-repeat,
     radial-gradient(circle 12px at 100% 0, transparent 98%, #000) right / 51% 100% no-repeat;
 }
 .talon::before {
@@ -32,16 +44,45 @@
 }
 
 /* Plano: un Box que alguien está pagando late; la pista respira. */
-@keyframes latir { 50% { opacity: 0.45; } }
-.apartado { animation: latir 1.1s ease-in-out infinite; }
-@keyframes pista { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.6; } }
-.baldosa { animation: pista 2.4s ease-in-out infinite; }
-.box-plano { cursor: pointer; outline: none; }
-.box-plano:focus-visible .borde { stroke: #21D4FD; stroke-width: 3; }
+@keyframes latir {
+  50% {
+    opacity: 0.45;
+  }
+}
+.apartado {
+  animation: latir 1.1s ease-in-out infinite;
+}
+@keyframes pista {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+.baldosa {
+  animation: pista 2.4s ease-in-out infinite;
+}
+.box-plano {
+  cursor: pointer;
+  outline: none;
+}
+.box-plano:focus-visible .borde {
+  stroke: #21d4fd;
+  stroke-width: 3;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .destello, .satelite, .apartado, .baldosa { animation: none; }
-  .destello { display: none; }
+  .destello,
+  .satelite,
+  .apartado,
+  .baldosa {
+    animation: none;
+  }
+  .destello {
+    display: none;
+  }
 }
 
 /* El color del Evento (decisión 67): registrado para que cambie con transición y no de golpe. */
@@ -50,5 +91,11 @@
   inherits: true;
   initial-value: #ff2e93;
 }
-.acento { transition: --acento 0.6s ease; }
-@media (prefers-reduced-motion: reduce) { .acento { transition: none; } }
+.acento {
+  transition: --acento 0.6s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .acento {
+    transition: none;
+  }
+}

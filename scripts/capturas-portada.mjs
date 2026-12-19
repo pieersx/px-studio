@@ -11,11 +11,15 @@ const base = process.argv[3] ?? "http://localhost:3000";
 const tomas = {
   discoteca: [
     ["discoteca-inicio", "movil", async () => {}],
-    ["discoteca-plano", "movil", async (p) => {
-      await p.getByRole("button", { name: "Pista", exact: true }).click();
-      // El Plano queda al centro de la pantalla, con el título del bloque arriba.
-      await p.locator("#boxes").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 170));
-    }],
+    [
+      "discoteca-plano",
+      "movil",
+      async (p) => {
+        await p.getByRole("button", { name: "Pista", exact: true }).click();
+        // El Plano queda al centro de la pantalla, con el título del bloque arriba.
+        await p.locator("#boxes").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 170));
+      },
+    ],
     ["discoteca-pc", "pc", async () => {}],
   ],
 };
@@ -38,7 +42,10 @@ for (const [archivo, equipo, preparar] of tomas[demo]) {
   await preparar(pagina);
   await pagina.waitForTimeout(900);
   const [w, h] = salida[equipo];
-  await sharp(await pagina.screenshot()).resize(w, h, { fit: "cover", position: "top" }).webp({ quality: 80 }).toFile(`public/home/${archivo}.webp`);
+  await sharp(await pagina.screenshot())
+    .resize(w, h, { fit: "cover", position: "top" })
+    .webp({ quality: 80 })
+    .toFile(`public/home/${archivo}.webp`);
   await pagina.close();
   console.log(`public/home/${archivo}.webp`);
 }

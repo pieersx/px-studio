@@ -1,0 +1,5 @@
+# bun fmt lee este archivo.
+# Markdown: el formateador realinea las tablas enteras (decisiones.md), y cada fila nueva movería toda la tabla en el diff.
+*.md
+# Plantillas de los PDF para Clientes: un espacio de más entre etiquetas cambia cómo se ve el documento.
+docs/negocio/documentos/*.html

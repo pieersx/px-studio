@@ -4,7 +4,11 @@ import { irA } from "./ayudantes";
 // Ronda 9: el color de cada Evento pinta la página, se cambia deslizando o con flechas
 // y cada Evento tiene su propio link con la vista previa de su flyer.
 
-const comprar = (page: Page) => page.getByRole("button", { name: /^Comprar Entrada/ }).filter({ visible: true }).first();
+const comprar = (page: Page) =>
+  page
+    .getByRole("button", { name: /^Comprar Entrada/ })
+    .filter({ visible: true })
+    .first();
 const fondo = (page: Page) => comprar(page).evaluate((el) => getComputedStyle(el).backgroundColor);
 
 test("el color del flyer pinta el botón de compra y cambia con el Evento", async ({ page }) => {
@@ -27,7 +31,7 @@ for (const { slug, color } of colorDelEvento) {
   test(`el Box elegido se pinta con el color del Evento y ningún nivel lo repite: ${slug}`, async ({ page }) => {
     await irA(page, `/demos/discoteca/${slug}`);
     await page.getByRole("button", { name: /^Box P1, Silver/ }).click();
-    const techo = page.locator('[role=button][aria-pressed=true] polygon.borde');
+    const techo = page.locator("[role=button][aria-pressed=true] polygon.borde");
     await expect.poll(() => techo.evaluate((el) => getComputedStyle(el).fill)).toBe(color);
 
     const leyenda = page.getByRole("listitem").filter({ hasText: /^(Silver|Gold|Black), S\// });

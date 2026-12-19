@@ -11,7 +11,9 @@ const url = process.argv[2] ?? "http://localhost:3000/demos/discoteca";
 try {
   await fetch(url);
 } catch {
-  console.error(`No hay servidor en ${url}. Mide el build, no next dev: pnpm build && pnpm start (en otra terminal) y vuelve a correr pnpm lh.`);
+  console.error(
+    `No hay servidor en ${url}. Mide el build, no next dev: pnpm build && pnpm start (en otra terminal) y vuelve a correr pnpm lh.`,
+  );
   process.exit(1);
 }
 const dir = mkdtempSync(join(tmpdir(), "lh-"));
@@ -19,7 +21,10 @@ const corridas = [];
 
 for (let i = 1; i <= 3; i++) {
   const salida = join(dir, `${i}.json`);
-  execSync(`npx --yes lighthouse@12 "${url}" --chrome-flags="--headless=new" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="${salida}" --quiet`, { stdio: "inherit" });
+  execSync(
+    `npx --yes lighthouse@12 "${url}" --chrome-flags="--headless=new" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="${salida}" --quiet`,
+    { stdio: "inherit" },
+  );
   const j = JSON.parse(readFileSync(salida, "utf8"));
   const a = j.audits;
   const m = a.metrics.details.items[0];
@@ -37,11 +42,21 @@ for (let i = 1; i <= 3; i++) {
   });
 }
 
-console.table(corridas.map((c) => ({ rendimiento: c.rendimiento, accesibilidad: c.accesibilidad, buenasPracticas: c.buenasPracticas, seo: c.seo, lcp: c.lcp, tbt: c.tbt, fcpObservado: c.fcpObservado })));
+console.table(
+  corridas.map((c) => ({
+    rendimiento: c.rendimiento,
+    accesibilidad: c.accesibilidad,
+    buenasPracticas: c.buenasPracticas,
+    seo: c.seo,
+    lcp: c.lcp,
+    tbt: c.tbt,
+    fcpObservado: c.fcpObservado,
+  })),
+);
 const orden = [...corridas].sort((a, b) => a.rendimiento - b.rendimiento);
 const mediana = orden[1];
 console.log(`\nMediana de rendimiento: ${mediana.rendimiento} (la CI se queda con la mejor de 3 y exige 90)`);
 console.log(`Elemento LCP: ${mediana.elemento}`);
 console.log(`Fases del LCP: ${mediana.fases}`);
-console.log("Si \"Render Delay\" domina con el hilo principal libre, busca filtros o mezclas caras en la portada (ver CODING_STANDARDS.md).");
+console.log('Si "Render Delay" domina con el hilo principal libre, busca filtros o mezclas caras en la portada (ver CODING_STANDARDS.md).');
 console.log(`JSON completos en ${dir}`);

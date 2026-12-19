@@ -3,8 +3,7 @@
 
 const whatsapp = "51986326411"; // código de país (51) + número, sin + ni espacios
 
-export const waLink = (text: string) =>
-  `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
+export const waLink = (text: string) => `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const site = {
   brand: "PX Studio",
@@ -18,4 +17,3 @@ export const site = {
   // Hasta tener Cal.com, "agendar" abre WhatsApp con el mensaje listo.
   calendar: waLink("Hola Piers, quiero agendar una llamada de 30 min."),
 };
-

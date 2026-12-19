@@ -14,7 +14,9 @@ const eventos = [
 const [W, H, ALTO] = [1200, 630, 570];
 
 const navegador = await chromium.launch();
-const pagina = await (await navegador.newContext({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: 2, reducedMotion: "reduce" })).newPage();
+const pagina = await (
+  await navegador.newContext({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: 2, reducedMotion: "reduce" })
+).newPage();
 for (const [id, slug] of eventos) {
   await pagina.goto(`${base}/demos/discoteca/${slug}`);
   await pagina.waitForLoadState("networkidle");
@@ -22,7 +24,10 @@ for (const [id, slug] of eventos) {
   const flyer = await pagina.getByRole("article", { name: /^Flyer de / }).screenshot();
   const ancho = Math.round((ALTO * 4) / 5);
   const recorte = await sharp(flyer).resize(ancho, ALTO).toBuffer();
-  const fondo = await sharp(`public/demos/discoteca/fondo-${id}.webp`).resize(W, H, { fit: "cover" }).modulate({ brightness: 0.55 }).toBuffer();
+  const fondo = await sharp(`public/demos/discoteca/fondo-${id}.webp`)
+    .resize(W, H, { fit: "cover" })
+    .modulate({ brightness: 0.55 })
+    .toBuffer();
   await sharp(fondo)
     .composite([{ input: recorte, left: Math.round((W - ancho) / 2), top: Math.round((H - ALTO) / 2) }])
     .jpeg({ quality: 82, mozjpeg: true })

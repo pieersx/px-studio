@@ -20,7 +20,11 @@ function Cifra({ texto }: { texto: string }) {
       <span className="cifra" aria-hidden style={{ "--n": letras.length } as CSSProperties}>
         {letras.map((c, i) => (
           <span key={letras.length - i}>
-            {/\d/.test(c) ? <span className="cifra-rueda" style={{ "--d": c } as CSSProperties} /> : <span className="cifra-signo" data-c={c} />}
+            {/\d/.test(c) ? (
+              <span className="cifra-rueda" style={{ "--d": c } as CSSProperties} />
+            ) : (
+              <span className="cifra-signo" data-c={c} />
+            )}
           </span>
         ))}
       </span>
@@ -79,10 +83,16 @@ export function DuenoDiscoteca() {
       <div className="mx-auto max-w-7xl px-5 py-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[12px] tracking-[0.2em] uppercase" style={{ color: C.lime }}>Vista del dueño · {nombreDelEvento(noche)}</p>
+            <p className="text-[12px] tracking-[0.2em] uppercase" style={{ color: C.lime }}>
+              Vista del dueño · {nombreDelEvento(noche)}
+            </p>
             <h1 className="mt-1 font-display text-[clamp(2rem,5vw,3.2rem)] leading-none uppercase">Ventas en vivo</h1>
           </div>
-          <button onClick={reiniciar} className="flex min-h-11 items-center gap-2 rounded-full border px-4 text-[14px]" style={{ borderColor: C.line }}>
+          <button
+            onClick={reiniciar}
+            className="flex min-h-11 items-center gap-2 rounded-full border px-4 text-[14px]"
+            style={{ borderColor: C.line }}
+          >
             <RotateCcw className="size-4" aria-hidden /> Reiniciar demo
           </button>
         </div>
@@ -92,10 +102,20 @@ export function DuenoDiscoteca() {
         </div>
 
         <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-5">
-          {[["Ingresos", soles(ingresos)], ["Resto por cobrar en el local", soles(resto)], ["Entradas vendidas", `${entradasVendidas}/${cupoEntradas}`], ["Boxes separados", `${boxVend}/${boxTotal}`], ["Ventas web hoy", String(ventasWeb)]].map(([k, v]) => (
+          {[
+            ["Ingresos", soles(ingresos)],
+            ["Resto por cobrar en el local", soles(resto)],
+            ["Entradas vendidas", `${entradasVendidas}/${cupoEntradas}`],
+            ["Boxes separados", `${boxVend}/${boxTotal}`],
+            ["Ventas web hoy", String(ventasWeb)],
+          ].map(([k, v]) => (
             <div key={k} className="rounded-3xl border p-5" style={{ borderColor: C.line, background: C.card }}>
-              <dt className="text-[13px]" style={{ color: C.mute }}>{k}</dt>
-              <dd className="cifra-caja mt-1 font-display text-[30px] tabular-nums"><Cifra texto={v} /></dd>
+              <dt className="text-[13px]" style={{ color: C.mute }}>
+                {k}
+              </dt>
+              <dd className="cifra-caja mt-1 font-display text-[30px] tabular-nums">
+                <Cifra texto={v} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -112,9 +132,17 @@ export function DuenoDiscoteca() {
             <ul className="mt-5 space-y-5">
               {barras.map((b) => (
                 <li key={b.label}>
-                  <div className="flex justify-between text-[14px]"><span>{b.label}</span><span className="tabular-nums" style={{ color: C.mute }}>{b.v}/{b.max}</span></div>
+                  <div className="flex justify-between text-[14px]">
+                    <span>{b.label}</span>
+                    <span className="tabular-nums" style={{ color: C.mute }}>
+                      {b.v}/{b.max}
+                    </span>
+                  </div>
                   <div className="mt-2 h-3 overflow-hidden rounded-full" style={{ background: C.line }}>
-                    <div className="h-full rounded-full transition-[width] duration-700 ease-out" style={{ background: b.v >= b.max ? C.pink : C.lime, width: `${Math.min(100, (b.v / b.max) * 100)}%` }} />
+                    <div
+                      className="h-full rounded-full transition-[width] duration-700 ease-out"
+                      style={{ background: b.v >= b.max ? C.pink : C.lime, width: `${Math.min(100, (b.v / b.max) * 100)}%` }}
+                    />
                   </div>
                 </li>
               ))}
@@ -126,14 +154,40 @@ export function DuenoDiscoteca() {
             <ul className="mt-4 divide-y" style={{ borderColor: C.line }}>
               <AnimatePresence initial={false}>
                 {ventas.map((v) => (
-                  <motion.li key={v.id} layout initial={{ opacity: 0, x: -20, backgroundColor: "#D7FF3A33" }} animate={{ opacity: 1, x: 0, backgroundColor: "#00000000" }} transition={{ duration: 1 }} className="flex items-center justify-between gap-3 border-white/10 px-2 py-3">
+                  <motion.li
+                    key={v.id}
+                    layout
+                    initial={{ opacity: 0, x: -20, backgroundColor: "#D7FF3A33" }}
+                    animate={{ opacity: 1, x: 0, backgroundColor: "#00000000" }}
+                    transition={{ duration: 1 }}
+                    className="flex items-center justify-between gap-3 border-white/10 px-2 py-3"
+                  >
                     <span>
-                      <span className="block text-[15px] font-semibold">{v.detalle}{v.tipo === "entrada" ? ` × ${v.cantidad}` : ""}</span>
-                      <span className="text-[13px]" style={{ color: C.mute }}>{v.hora} · {v.cliente} · {v.metodo}</span>
+                      <span className="block text-[15px] font-semibold">
+                        {v.detalle}
+                        {v.tipo === "entrada" ? ` × ${v.cantidad}` : ""}
+                      </span>
+                      <span className="text-[13px]" style={{ color: C.mute }}>
+                        {v.hora} · {v.cliente} · {v.metodo}
+                      </span>
                     </span>
                     <span className="flex items-center gap-2">
-                      {v.live && <span className="rounded-full px-2 py-0.5 text-[11px] font-bold uppercase" style={{ background: C.lime, color: C.bg }}>Web</span>}
-                      {v.simulada && <span className="rounded-full border px-2 py-0.5 text-[11px] font-bold uppercase" style={{ borderColor: C.line, color: C.mute }}>Ejemplo</span>}
+                      {v.live && (
+                        <span
+                          className="rounded-full px-2 py-0.5 text-[11px] font-bold uppercase"
+                          style={{ background: C.lime, color: C.bg }}
+                        >
+                          Web
+                        </span>
+                      )}
+                      {v.simulada && (
+                        <span
+                          className="rounded-full border px-2 py-0.5 text-[11px] font-bold uppercase"
+                          style={{ borderColor: C.line, color: C.mute }}
+                        >
+                          Ejemplo
+                        </span>
+                      )}
                       <span className="font-display text-[18px] tabular-nums">{soles(v.total)}</span>
                     </span>
                   </motion.li>

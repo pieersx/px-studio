@@ -41,7 +41,10 @@ const pie = `PX Studio · ${esc(estudio.estudio_correo)} · ${esc(estudio.estudi
 const numerar = (html) => {
   const paginas = html.match(/<section class="pagina">[\s\S]*?<\/section>/g) || [];
   let i = 0;
-  return html.replace(/(<section class="pagina">[\s\S]*?)<\/section>/g, (_, cuerpo) => `${cuerpo}<div class="pie"><span>${pie}</span><span>Página ${++i} de ${paginas.length}</span></div></section>`);
+  return html.replace(
+    /(<section class="pagina">[\s\S]*?)<\/section>/g,
+    (_, cuerpo) => `${cuerpo}<div class="pie"><span>${pie}</span><span>Página ${++i} de ${paginas.length}</span></div></section>`,
+  );
 };
 const faltan = new Set();
 const llenar = (html) =>
@@ -53,7 +56,14 @@ const llenar = (html) =>
       return '<span class="hueco"></span>';
     });
 
-const nombre = d.cliente_nombre ? d.cliente_nombre.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "plantilla";
+const nombre = d.cliente_nombre
+  ? d.cliente_nombre
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+  : "plantilla";
 const navegador = await chromium.launch({ channel: "chrome" }).catch((error) => {
   throw new Error(`No pude abrir Chrome (¿está instalado?): ${error.message}`);
 });
@@ -65,8 +75,11 @@ try {
     writeFileSync(temporal, html);
     await pagina.goto(pathToFileURL(temporal).href);
     await pagina.evaluate(() => document.fonts.ready);
-    const desbordadas = await pagina.evaluate(() => [...document.querySelectorAll(".pagina")].map((p, i) => (p.scrollHeight > p.clientHeight + 1 ? i + 1 : 0)).filter(Boolean));
-    if (desbordadas.length) throw new Error(`${archivo}: el contenido no cabe en la(s) página(s) ${desbordadas.join(", ")}; acorta el texto`);
+    const desbordadas = await pagina.evaluate(() =>
+      [...document.querySelectorAll(".pagina")].map((p, i) => (p.scrollHeight > p.clientHeight + 1 ? i + 1 : 0)).filter(Boolean),
+    );
+    if (desbordadas.length)
+      throw new Error(`${archivo}: el contenido no cabe en la(s) página(s) ${desbordadas.join(", ")}; acorta el texto`);
     const destino = resolve(salida, `${archivo}-${nombre}.pdf`);
     await pagina.pdf({
       path: destino,

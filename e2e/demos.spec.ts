@@ -29,7 +29,10 @@ test("brostería: pedido pagado llega a la Vista del dueño y avanza de estado",
   await irA(page, "/demos/brosteria/dueno");
   const nuevos = page.getByRole("region", { name: "Nuevos" });
   await expect(nuevos.getByText("Prueba E2E")).toBeVisible();
-  await nuevos.getByRole("button", { name: /A cocina/ }).first().click();
+  await nuevos
+    .getByRole("button", { name: /A cocina/ })
+    .first()
+    .click();
   await expect(page.getByRole("region", { name: "En cocina" }).getByText("Prueba E2E")).toBeVisible();
 });
 
@@ -123,7 +126,11 @@ const cupo = (page: Page, nombre: string) => page.getByRole("region", { name: "C
 
 test("discoteca: una Entrada VIP de otro Evento sube su Cupo solo en la Vista del dueño de ese Evento", async ({ page }) => {
   await irA(page, "/demos/discoteca/ano-nuevo");
-  await page.getByRole("button", { name: /Comprar Entrada/ }).filter({ visible: true }).first().click();
+  await page
+    .getByRole("button", { name: /Comprar Entrada/ })
+    .filter({ visible: true })
+    .first()
+    .click();
   await page.getByRole("radio", { name: /VIP/ }).click();
   await page.getByRole("button", { name: "Pagar S/ 280" }).click();
   await pagarConYape(page);
@@ -140,7 +147,15 @@ test("discoteca: una Entrada VIP de otro Evento sube su Cupo solo en la Vista de
 });
 
 const cifra = async (page: Page, nombre: string) =>
-  Number((await page.locator("dl > div").filter({ has: page.getByRole("term").getByText(nombre, { exact: true }) }).getByRole("definition").innerText()).replace(/[^\d]/g, ""));
+  Number(
+    (
+      await page
+        .locator("dl > div")
+        .filter({ has: page.getByRole("term").getByText(nombre, { exact: true }) })
+        .getByRole("definition")
+        .innerText()
+    ).replace(/[^\d]/g, ""),
+  );
 
 test("discoteca: un Box suma a los Ingresos solo su Adelanto y el resto queda por cobrar en el local", async ({ page }) => {
   await irA(page, "/demos/discoteca/dueno");
@@ -205,7 +220,10 @@ test("discoteca: en la Vista del dueño llega una venta de ejemplo y suben los I
   await expect.poll(() => cifra(page, "Ingresos")).toBeGreaterThan(antes);
 });
 
-test("discoteca: una compra en la portada llega a la Vista del dueño encima de las de ejemplo y sin su marca", async ({ page, context }) => {
+test("discoteca: una compra en la portada llega a la Vista del dueño encima de las de ejemplo y sin su marca", async ({
+  page,
+  context,
+}) => {
   // Las dos pantallas de la demo a la vez: el dueño mira y el Usuario final compra en otra pestaña.
   await page.clock.install();
   await irA(page, "/demos/discoteca/dueno");

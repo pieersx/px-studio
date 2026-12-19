@@ -16,15 +16,21 @@ async function textosConProblemas(page: Page, dentroDe?: string) {
       return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.opacity !== "0";
     };
     const textoPropio = (el: Element) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim().length > 0);
-    const textoDeCss = (el: Element) => ["::before", "::after"].some((p) => !["none", "normal", '""'].includes(getComputedStyle(el, p).content));
+    const textoDeCss = (el: Element) =>
+      ["::before", "::after"].some((p) => !["none", "normal", '""'].includes(getComputedStyle(el, p).content));
     // Cómo se nombra un texto en el reporte; el dibujado con CSS se nombra por el texto de su bloque (la cifra legible).
-    const nombre = (el: Element, largo = 40) => (el.textContent!.trim() || el.closest("dd, li, p, div")?.textContent?.trim() || el.tagName).slice(0, largo);
+    const nombre = (el: Element, largo = 40) =>
+      (el.textContent!.trim() || el.closest("dd, li, p, div")?.textContent?.trim() || el.tagName).slice(0, largo);
     // Con una hoja abierta solo se revisa la hoja: lo de atrás queda tapado a propósito.
     const modales = [...document.querySelectorAll("[role='dialog'][aria-modal='true']")];
     const raiz = (dentroDe && document.querySelector(dentroDe)) || modales.at(-1) || document.body;
     // Hojas de texto: elementos con texto propio o dibujado con CSS, fuera de SVG y de cintas que se desplazan.
     const hojas = [...raiz.querySelectorAll("*")].filter(
-      (el) => !(el instanceof SVGElement) && !el.closest("svg, script, style, .marquee, [data-sin-chequeo]") && (textoPropio(el) || textoDeCss(el)) && visibles(el),
+      (el) =>
+        !(el instanceof SVGElement) &&
+        !el.closest("svg, script, style, .marquee, [data-sin-chequeo]") &&
+        (textoPropio(el) || textoDeCss(el)) &&
+        visibles(el),
     );
     // El bloque que da el espacio a un texto: el primer ancestro que no es en línea ni recorta (los que recortan,
     // como la ventana de un dígito que rueda, se saltan: lo que importa es si el conjunto cabe en su bloque).
@@ -44,7 +50,8 @@ async function textosConProblemas(page: Page, dentroDe?: string) {
       const corta = cs.overflowX !== "visible" || cs.textOverflow === "ellipsis";
       if (!corta && el.scrollWidth > el.clientWidth + 2 && cs.display !== "inline") fuera.push(`se sale de su caja: "${nombre(el)}"`);
       const b = bloque(el);
-      if (b && !b.closest("[role='region'], .overflow-x-auto") && b.scrollWidth > b.clientWidth + 2) fuera.push(`se sale de su contenedor: "${nombre(el)}"`);
+      if (b && !b.closest("[role='region'], .overflow-x-auto") && b.scrollWidth > b.clientWidth + 2)
+        fuera.push(`se sale de su contenedor: "${nombre(el)}"`);
       if (r.right > ancho + 1 && !el.closest("[role='region'], .overflow-x-auto")) fuera.push(`se sale de la pantalla: "${nombre(el)}"`);
     }
     // Lo que se ve de un texto: su caja recortada por los ancestros que esconden lo que sobra.
@@ -60,11 +67,13 @@ async function textosConProblemas(page: Page, dentroDe?: string) {
     };
     // Lo fijo o pegado al borde (barra del celular, barra de la demo) tapa contenido a propósito al hacer scroll:
     // solo se compara con lo que también es fijo.
-    const fijo = (el: Element | null): boolean => !!el && (["fixed", "sticky"].includes(getComputedStyle(el).position) || fijo(el.parentElement));
+    const fijo = (el: Element | null): boolean =>
+      !!el && (["fixed", "sticky"].includes(getComputedStyle(el).position) || fijo(el.parentElement));
     const rects = hojas.map((el) => ({ el, r: recorte(el), fijo: fijo(el) }));
     for (let i = 0; i < rects.length; i++)
       for (let j = i + 1; j < rects.length; j++) {
-        const a = rects[i], b = rects[j];
+        const a = rects[i],
+          b = rects[j];
         if (a.el.contains(b.el) || b.el.contains(a.el) || a.fijo !== b.fijo) continue;
         const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
         const y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
@@ -104,7 +113,10 @@ test("sin textos encimados en las hojas de la discoteca: compra, Box y Pase", as
   await expect(page.getByRole("article", { name: /^Flyer de NOCHE NEÓN/ })).toHaveCount(0);
   expect(await textosConProblemas(page), "portada de Año Nuevo").toEqual([]);
 
-  await page.getByRole("button", { name: /Comprar Entrada/ }).first().click();
+  await page
+    .getByRole("button", { name: /Comprar Entrada/ })
+    .first()
+    .click();
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(await textosConProblemas(page), "hoja de compra").toEqual([]);
   await page.getByRole("dialog").getByRole("button", { name: "Cerrar" }).click();

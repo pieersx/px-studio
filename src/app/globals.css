@@ -69,9 +69,15 @@ body {
 
 /* Flotación suave de los celulares del hero: en CSS para no ocupar el hilo principal. */
 @keyframes flotar {
-  50% { translate: 0 -10px; }
+  50% {
+    translate: 0 -10px;
+  }
 }
-.flotar { animation: flotar 5s ease-in-out infinite; }
+.flotar {
+  animation: flotar 5s ease-in-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .flotar { animation: none; }
+  .flotar {
+    animation: none;
+  }
 }
