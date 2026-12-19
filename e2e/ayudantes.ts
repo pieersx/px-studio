@@ -2,8 +2,9 @@ import { expect, type Page } from "@playwright/test";
 
 // Abre una ruta como la vería alguien con movimiento reducido y espera a que la página termine de cargar.
 // En WebKit, un toque antes de que la página hidrate se pierde: por eso nadie navega con page.goto directo.
-export async function irA(page: Page, ruta: string, { reposo = 0 }: { reposo?: number } = {}) {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+// conMovimiento: para las pruebas que miden una animación (como los números que corren).
+export async function irA(page: Page, ruta: string, { reposo = 0, conMovimiento = false }: { reposo?: number; conMovimiento?: boolean } = {}) {
+  await page.emulateMedia({ reducedMotion: conMovimiento ? "no-preference" : "reduce" });
   await page.goto(ruta);
   await page.waitForLoadState("networkidle");
   if (reposo) await page.waitForTimeout(reposo);

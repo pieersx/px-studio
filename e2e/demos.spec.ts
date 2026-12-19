@@ -192,6 +192,76 @@ test("discoteca: las ventas de ejemplo de Box suman su Adelanto, no el precio co
   }
 });
 
+// Ticket #23: la Vista del dueño recibe ventas de ejemplo en vivo, marcadas «Ejemplo».
+// El reloj de la página se adelanta en vez de esperar de verdad.
+test("discoteca: en la Vista del dueño llega una venta de ejemplo y suben los Ingresos", async ({ page }) => {
+  await page.clock.install();
+  await irA(page, "/demos/discoteca/dueno");
+  const antes = await cifra(page, "Ingresos");
+  await expect(ventasDeLaLista(page).filter({ hasText: "Ejemplo" })).toHaveCount(0);
+
+  await page.clock.fastForward(20_000);
+  await expect(ventasDeLaLista(page).first()).toContainText("Ejemplo");
+  await expect.poll(() => cifra(page, "Ingresos")).toBeGreaterThan(antes);
+});
+
+test("discoteca: una compra en la portada llega a la Vista del dueño encima de las de ejemplo y sin su marca", async ({ page, context }) => {
+  // Las dos pantallas de la demo a la vez: el dueño mira y el Usuario final compra en otra pestaña.
+  await page.clock.install();
+  await irA(page, "/demos/discoteca/dueno");
+  await page.clock.fastForward(20_000);
+  await expect(ventasDeLaLista(page).first()).toContainText("Ejemplo");
+  const antes = await cifra(page, "Ingresos");
+  const simuladaPrevia = await ventasDeLaLista(page).first().innerText();
+
+  // Mientras se paga en la otra pestaña el reloj sigue y puede llegar otra venta de ejemplo:
+  // por eso se busca la venta de la web por su marca, no por ser la primera de la lista.
+  const portada = await context.newPage();
+  await irA(portada, "/demos/discoteca");
+  await portada.getByRole("button", { name: /Comprar Entrada/ }).click();
+  await portada.getByRole("button", { name: "Pagar S/ 70" }).click();
+  await pagarConYape(portada);
+  await expect(portada.getByRole("dialog", { name: "Tu pase" }).getByRole("img", { name: /Código QR/ })).toBeVisible({ timeout: 10_000 });
+
+  const web = ventasDeLaLista(page).filter({ hasText: "Web" });
+  await expect(web).toHaveCount(1);
+  await expect(web).not.toContainText("Ejemplo");
+  await expect(web).toContainText("S/ 70");
+  const textos = await ventasDeLaLista(page).allInnerTexts();
+  expect(textos.indexOf(await web.innerText())).toBeLessThan(textos.indexOf(simuladaPrevia));
+  await expect.poll(() => cifra(page, "Ingresos")).toBeGreaterThanOrEqual(antes + 70);
+});
+
+test("discoteca: las ventas de ejemplo llenan el Evento sin pasar ningún Cupo ni repetir un Box", async ({ page }) => {
+  await page.clock.install();
+  await irA(page, "/demos/discoteca/dueno");
+  // Salsa Brava ya tiene las VIP agotadas (20/20) y 6 de 12 Boxes separados.
+  await page.getByRole("button", { name: "Vie 18" }).click();
+  await expect(cupo(page, "Entradas VIP")).toContainText("20/20");
+  // Cada salto dispara al menos una venta: 30 bastan para llenar lo que queda.
+  for (let i = 0; i < 30; i++) await page.clock.fastForward(15_000);
+
+  await expect(cupo(page, "Entradas General")).toContainText("60/60");
+  await expect(cupo(page, "Entradas VIP")).toContainText("20/20");
+  await expect(cupo(page, "Box Silver")).toContainText("6/6");
+  await expect(cupo(page, "Box Gold")).toContainText("4/4");
+  await expect(cupo(page, "Box Black")).toContainText("2/2");
+  await expect(page.getByRole("definition").filter({ hasText: /\/12$/ })).toHaveText("12/12");
+});
+
+test("discoteca: las cifras de la Vista del dueño ruedan, y con movimiento reducido cambian sin rodar", async ({ page }) => {
+  await irA(page, "/demos/discoteca/dueno", { conMovimiento: true });
+  const ingresos = page.locator("dl > div").filter({ has: page.getByRole("term").getByText("Ingresos", { exact: true }) });
+  const rueda = ingresos.locator(".cifra-rueda").first();
+  const duracion = () => rueda.evaluate((el) => getComputedStyle(el).transitionDuration);
+  expect(await duracion()).not.toBe("0s");
+  // Lo que se lee (y lo que anuncia el lector de pantalla) es la cifra, no las tiras de dígitos.
+  await expect(ingresos.getByRole("definition")).toHaveText(/^S\/ [\d,]+$/);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await duracion()).toBe("0s");
+});
+
 test("discoteca: el código impreso en el Pase es el mismo que lee el QR", async ({ page }) => {
   await irA(page, "/demos/discoteca");
   await page.getByRole("button", { name: /Comprar Entrada/ }).click();

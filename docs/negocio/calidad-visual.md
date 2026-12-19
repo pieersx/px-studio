@@ -62,15 +62,15 @@ Las 5 primeras (que suman 6 reglas medibles) las vigila un revisor automático (
 
 Se mide en un celular de 375 px antes de enseñar la Demo. Órbita tiene que cumplir todas las metas y no perder ninguna fila contra los referentes.
 
-| Criterio | Meta de Órbita | Kza Lounge | Hï Ibiza | fabric | DICE | Joinnus |
-|---|---|---|---|---|---|---|
-| Popups al abrir | Cero | Cero | Aviso de cookies | Newsletter a pantalla completa | Pide bajar la app | Aviso de cookies |
-| Flyer visible en el primer pantallazo | Completo | Sí, al 60 % del ancho | No | No | No | Parcial, tapado |
-| Comprar desde la portada | Sí, botón fijo | Sí, botón fijo | No | No | No (app) | No |
-| Tiempo hasta el QR | < 45 s | Sin medir | Sin medir | Sin medir | Sin medir | Sin medir |
-| Toques para comprar | ≤ 3 | Sin medir | Sin medir | Sin medir | Sin medir | Sin medir |
-| Momentos de animación con sentido | Exactamente 3 | 2 (titular, noche en scroll) | Sin medir | Sin medir | Sin medir | Sin medir |
-| Lighthouse móvil (rendimiento) | ≥ 90 | Sin medir | Sin medir | Sin medir | Sin medir | Sin medir |
+| Criterio | Meta de Órbita | Kza Lounge | Hï Ibiza | fabric | DICE | Joinnus | ValeTodo (Lima) |
+|---|---|---|---|---|---|---|---|
+| Popups al abrir | Cero | Cero | Aviso de cookies | Newsletter a pantalla completa | Pide bajar la app | Aviso de cookies | Sin medir |
+| Flyer visible en el primer pantallazo | Completo | Sí, al 60 % del ancho | No | No | No | Parcial, tapado | No (video «Vive la noche» en portada) |
+| Comprar desde la portada | Sí, botón fijo | Sí, botón fijo | No | No | No (app) | No | Botón «Adquiere tus entradas»; el pie dice «Powered by flavioroller.com» (destino sin verificar) |
+| Tiempo hasta el QR | < 45 s | Sin medir | Sin medir | Sin medir | Sin medir | Sin medir | Sin medir |
+| Toques para comprar | ≤ 3 | Sin medir | Sin medir | Sin medir | Sin medir | Sin medir | Sin medir |
+| Momentos de animación con sentido | Exactamente 3 | 2 (titular, noche en scroll) | Sin medir | Sin medir | Sin medir | Sin medir | Sin medir |
+| Lighthouse móvil (rendimiento) | ≥ 90 | Sin medir | Sin medir | Sin medir | Sin medir | Sin medir | Sin medir |
 
 Fuente: revisión en el navegador del 18 de diciembre de 2026. Las celdas "Sin medir" se llenan cuando Órbita esté lista para compararse.
 
