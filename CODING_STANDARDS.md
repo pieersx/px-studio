@@ -37,7 +37,7 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 ## Rendimiento de la portada
 
 - Lighthouse da un LCP **simulado** (red lenta calculada) y uno **observado**; lo que ve una persona se parece al observado. Antes de perseguir un LCP alto, mira el observado en el JSON de `bun run lh` y no cambies código por la simulación sola.
-- Lo que se pinta primero (portada, flyer, fondo) no usa filtros ni mezclas en el navegador (`blur`, `backdrop-blur`, `mix-blend-*`, `grayscale`, transformaciones 3D fijas). El efecto se prepara en la imagen de antemano, como en `scripts/orbita-fotos.mjs`. En celulares lentos esos filtros retrasan la primera pintura y bajan Lighthouse de 90.
+- Lo que se pinta primero (portada, flyer, fondo) no usa filtros ni mezclas en el navegador (`blur`, `backdrop-blur`, `mix-blend-*`, `grayscale`, transformaciones 3D fijas). El efecto se prepara en la imagen de antemano, como en `scripts/orbita-fotos.mjs`. En celulares lentos esos filtros retrasan la primera pintura y bajan Lighthouse de 90. Una sombra quieta (`box-shadow`, como la del flyer o el resplandor del #31) sí se permite: no es un filtro y Lighthouse se quedó en 94 con ella.
 
 ## Recursos
 
