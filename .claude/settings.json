@@ -1,0 +1,7 @@
+{
+  "enabledPlugins": {
+    "vercel@anthropic-plugin-directory": true,
+    "frontend-design@anthropic-plugin-directory": true,
+    "responsive-check-mobile-layout-tester@anthropic-plugin-directory": true
+  }
+}
