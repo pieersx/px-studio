@@ -41,7 +41,9 @@ test("barbería: reserva con adelanto aparece en la agenda del dueño", async ({
   const reserva = page.locator("#reserva");
   await reserva.getByRole("button", { name: /Taper fade/ }).click();
   await reserva.getByRole("button", { name: /Kevin/ }).click();
-  await reserva.getByRole("radio", { name: "Hoy" }).click();
+  // La barbería no abre los domingos: ese día "Hoy" está deshabilitado y se reserva para "Mañana".
+  const hoy = reserva.getByRole("radio", { name: "Hoy" });
+  await ((await hoy.isDisabled()) ? reserva.getByRole("radio", { name: "Mañana" }) : hoy).click();
   await reserva.locator('[role="radio"][aria-label]:not([disabled])').first().click();
   await reserva.getByRole("button", { name: "Continuar" }).click();
   await reserva.getByLabel("Tu nombre").fill("Cliente E2E");
@@ -50,7 +52,8 @@ test("barbería: reserva con adelanto aparece en la agenda del dueño", async ({
   await expect(page.getByText("¡Te esperamos, Cliente!")).toBeVisible({ timeout: 10_000 });
 
   await irA(page, "/demos/barberia/dueno");
-  await expect(page.getByRole("table").getByText("Cliente E2E")).toBeVisible();
+  // De lunes a sábado la cita cae en la tabla de hoy; el domingo, en las próximas citas.
+  await expect(page.getByText("Cliente E2E")).toBeVisible();
 });
 
 test("discoteca: compra de Entradas en 2 toques genera el Pase y baja los cupos", async ({ page }) => {
