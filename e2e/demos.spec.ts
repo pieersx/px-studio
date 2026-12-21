@@ -36,25 +36,34 @@ test("brostería: pedido pagado llega a la Vista del dueño y avanza de estado",
   await expect(page.getByRole("region", { name: "En cocina" }).getByText("Prueba E2E")).toBeVisible();
 });
 
-test("barbería: reserva con adelanto aparece en la agenda del dueño", async ({ page }) => {
-  await irA(page, "/demos/barberia");
-  const reserva = page.locator("#reserva");
-  await reserva.getByRole("button", { name: /Taper fade/ }).click();
-  await reserva.getByRole("button", { name: /Kevin/ }).click();
-  // La barbería no abre los domingos: ese día "Hoy" está deshabilitado y se reserva para "Mañana".
-  const hoy = reserva.getByRole("radio", { name: "Hoy" });
-  await ((await hoy.isDisabled()) ? reserva.getByRole("radio", { name: "Mañana" }) : hoy).click();
-  await reserva.locator('[role="radio"][aria-label]:not([disabled])').first().click();
-  await reserva.getByRole("button", { name: "Continuar" }).click();
-  await reserva.getByLabel("Tu nombre").fill("Cliente E2E");
-  await reserva.getByRole("button", { name: /adelanto/ }).click();
-  await pagarConYape(page);
-  await expect(page.getByText("¡Te esperamos, Cliente!")).toBeVisible({ timeout: 10_000 });
+// La barbería no abre los domingos: ese día "Hoy" está deshabilitado y se reserva para "Mañana". La fecha va fija para que
+// el resultado no dependa del día en que corre la CI (PR #37).
+const diasDeBarberia = [
+  { nombre: "un lunes", fecha: "2026-12-21T12:00:00", dia: "Hoy", dondeSale: (page: Page) => page.getByRole("table") },
+  { nombre: "un domingo", fecha: "2026-12-20T12:00:00", dia: "Mañana", dondeSale: (page: Page) => page.getByRole("main") },
+];
 
-  await irA(page, "/demos/barberia/dueno");
-  // De lunes a sábado la cita cae en la tabla de hoy; el domingo, en las próximas citas.
-  await expect(page.getByText("Cliente E2E")).toBeVisible();
-});
+for (const { nombre, fecha, dia, dondeSale } of diasDeBarberia) {
+  test(`barbería: reserva con adelanto aparece en la agenda del dueño (${nombre})`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date(fecha));
+    await irA(page, "/demos/barberia");
+    const reserva = page.locator("#reserva");
+    await reserva.getByRole("button", { name: /Taper fade/ }).click();
+    await reserva.getByRole("button", { name: /Kevin/ }).click();
+    if (dia === "Mañana") await expect(reserva.getByRole("radio", { name: "Hoy" })).toBeDisabled();
+    await reserva.getByRole("radio", { name: dia }).click();
+    await reserva.locator('[role="radio"][aria-label]:not([disabled])').first().click();
+    await reserva.getByRole("button", { name: "Continuar" }).click();
+    await reserva.getByLabel("Tu nombre").fill("Cliente E2E");
+    await reserva.getByRole("button", { name: /adelanto/ }).click();
+    await pagarConYape(page);
+    await expect(page.getByText("¡Te esperamos, Cliente!")).toBeVisible({ timeout: 10_000 });
+
+    // Hoy la cita cae en la tabla del día; otro día, en las próximas citas.
+    await irA(page, "/demos/barberia/dueno");
+    await expect(dondeSale(page).getByText("Cliente E2E")).toBeVisible();
+  });
+}
 
 test("discoteca: compra de Entradas en 2 toques genera el Pase y baja los cupos", async ({ page }) => {
   await irA(page, "/demos/discoteca");
