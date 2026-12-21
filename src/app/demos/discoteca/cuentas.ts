@@ -32,12 +32,23 @@ export function restoPorCobrar(venta: Venta) {
  * Las ventas de un Evento, de la más reciente a la más antigua: primero las en vivo (de la web y
  * las simuladas, por orden de llegada), luego las de ejemplo de antes de abrir la Demo.
  */
-export function ventasDelEvento(noche: Noche, enVivo: Venta[]): Venta[] {
-  // Las ventas guardadas antes de que cada venta tuviera su Evento cuentan para el Evento inicial.
-  const delEvento = (v: Venta) => (v.noche ?? NOCHE_INICIAL) === noche.id;
+export function ventasDelEvento(noche: Noche, enVivo: Venta[], usados: UsadosPorId = {}): Venta[] {
+  const delEvento = (v: Venta) => eventoDe(v) === noche.id;
   const porLlegada = enVivo.filter(delEvento).sort((a, b) => (a.momento ?? 0) - (b.momento ?? 0));
-  return [...porLlegada.reverse(), ...ventasEjemplo.filter(delEvento).reverse()];
+  return [...porLlegada.reverse(), ...ventasEjemplo.filter(delEvento).reverse()].map((v) => conUsada(v, usados));
 }
+
+/** Pases usados por id de Venta: la hora en que cada uno se validó en la puerta. */
+export type UsadosPorId = Record<string, string>;
+
+/** El Evento de una Venta. Las guardadas antes de que cada venta tuviera su Evento cuentan para el Evento inicial. */
+export const eventoDe = (v: Venta) => v.noche ?? NOCHE_INICIAL;
+
+/** La Venta con la hora en que se usó su Pase, si se usó. */
+export const conUsada = (v: Venta, usados: UsadosPorId): Venta => (usados[v.id] ? { ...v, usada: usados[v.id] } : v);
+
+/** Las personas que cubre una Venta: las de sus Entradas, o las que caben en su Box. */
+export const personasDe = (v: Venta) => v.cantidad;
 
 /**
  * Una venta de ejemplo nueva para un Evento (decisión 113): una Entrada General o VIP, o el Adelanto
@@ -85,10 +96,12 @@ export type Resumen = {
   boxes: { nivel: Nivel; vendidos: number; total: number }[];
   /** Ids de los Boxes ya separados. */
   ocupados: Set<string>;
+  /** Personas que ya entraron por la puerta (su Pase está usado) contra las que tienen Pase en este Evento. */
+  personas: { entraron: number; conPase: number };
 };
 
-export function resumenDelEvento(noche: Noche, enVivo: Venta[]): Resumen {
-  const ventas = ventasDelEvento(noche, enVivo);
+export function resumenDelEvento(noche: Noche, enVivo: Venta[], usados: UsadosPorId = {}): Resumen {
+  const ventas = ventasDelEvento(noche, enVivo, usados);
   const ocupados = new Set(ventas.flatMap((v) => (v.tipo === "box" && v.box ? [v.box] : [])));
   return {
     ventas,
@@ -105,5 +118,9 @@ export function resumenDelEvento(noche: Noche, enVivo: Venta[]): Resumen {
       return { nivel, vendidos: delNivel.filter((b) => ocupados.has(b.id)).length, total: delNivel.length };
     }),
     ocupados,
+    personas: {
+      entraron: ventas.filter((v) => v.usada).reduce((a, v) => a + personasDe(v), 0),
+      conPase: ventas.reduce((a, v) => a + personasDe(v), 0),
+    },
   };
 }
