@@ -36,9 +36,15 @@ export function PagoSimulado({
 
   const valido = metodo === "Yape" ? cel.replace(/\D/g, "").length === 9 && codigo.length === 6 : tarjeta.replace(/\D/g, "").length >= 15;
 
-  // Foco al abrir (accesibilidad de diálogos).
+  // Foco al abrir (accesibilidad de diálogos), salvo que ya haya foco dentro: si no, el foco le saltaría de un campo
+  // al método de pago a mitad de lo que escribe quien paga (en WebKit eso borraba el celular, #35).
   useEffect(() => {
-    if (open) setTimeout(() => dialogRef.current?.querySelector<HTMLElement>("[role=radio]")?.focus(), 50);
+    if (!open) return;
+    const t = setTimeout(() => {
+      const d = dialogRef.current;
+      if (d && !d.contains(document.activeElement)) d.querySelector<HTMLElement>("[role=radio]")?.focus();
+    }, 50);
+    return () => clearTimeout(t);
   }, [open]);
 
   // Escape cierra, salvo mientras procesa.
