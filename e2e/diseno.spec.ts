@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { irA, pagarConYape } from "./ayudantes";
 
 // Decisión 63: ningún texto se sale de su caja ni pisa a otro, en Android, iPhone y PC.
-const rutas = ["/", "/demos/discoteca", "/demos/discoteca/dueno", "/demos/brosteria", "/demos/barberia"];
+const rutas = ["/", "/demos/discoteca", "/demos/discoteca/dueno", "/demos/discoteca/puerta", "/demos/brosteria", "/demos/barberia"];
 
 // Revisa toda la página: textos que se salen de su caja, de su contenedor o de la pantalla, y textos encimados.
 // Incluye los textos decorativos (aria-hidden), como el título del flyer, y los dibujados con CSS (::before y
@@ -89,6 +89,23 @@ for (const ruta of rutas) {
     expect(await textosConProblemas(page)).toEqual([]);
   });
 }
+
+// #7: el Modo puerta con un resultado en pantalla, uno por cada color y palabra.
+test("sin textos desbordados ni encimados en el Modo puerta con un resultado en pantalla", async ({ page }) => {
+  await irA(page, "/demos/discoteca/puerta", { reposo: 500 });
+  const campo = page.getByRole("textbox", { name: "Código del Pase" });
+  for (const [codigo, palabra] of [
+    ["ORB-NEON1", "Válido"],
+    ["ORB-NEON1", "Ya usado"],
+    ["ORB-SALSA1", "Otra noche"],
+    ["ORB-ZZZZZ", "No existe"],
+  ]) {
+    await campo.fill(codigo);
+    await page.getByRole("button", { name: "Validar" }).click();
+    await expect(page.getByRole("status")).toContainText(palabra);
+    expect(await textosConProblemas(page), palabra).toEqual([]);
+  }
+});
 
 // Ticket #23: las cifras de la Vista del dueño se revisan también a mitad de la vuelta de sus dígitos.
 test("sin textos desbordados ni encimados en la Vista del dueño mientras ruedan las cifras", async ({ page }) => {

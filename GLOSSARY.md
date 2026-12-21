@@ -158,6 +158,10 @@ _Nota_: En el proyecto Kza Lounge, "Entrada" nombra al QR mismo; aquí Entrada y
 La pantalla del portero que valida un Pase escaneando su QR o escribiendo su código, y lo marca como usado.
 _Avoid_: Escáner, check-in, control de acceso
 
+**Pase usado**:
+Un Pase que el portero ya validó en el Modo puerta: la Venta guarda la hora y ese Pase no vuelve a ser válido. Cuenta a las personas que entraron en la Vista del dueño.
+_Avoid_: Canjeado, quemado, escaneado
+
 **Box**:
 Un espacio reservable de la discoteca para un grupo, con capacidad y consumo mínimo, que se paga con un adelanto.
 _Avoid_: Beatbox, mesa, reservado, zona
