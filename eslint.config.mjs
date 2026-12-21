@@ -10,6 +10,14 @@ const eslintConfig = defineConfig([
     files: ["e2e/**/*.spec.ts"],
     rules: {
       "no-restricted-properties": ["error", { object: "page", property: "goto", message: "Usa irA(page, ruta) de e2e/ayudantes.ts." }],
+      // En WebKit asignar a navigator.* no siempre se respeta y corre el real: la prueba pasa o falla por otra causa (#40).
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "AssignmentExpression[left.type='MemberExpression'][left.object.object.name='navigator']",
+          message: "Asignar a navigator.* no se respeta en WebKit: redefínelo con Object.defineProperty en el prototipo y en la instancia.",
+        },
+      ],
     },
   },
   // Override default ignores of eslint-config-next.
