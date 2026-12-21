@@ -11,6 +11,7 @@ const rutas = [
   "/demos/brosteria/dueno",
   "/demos/barberia/dueno",
   "/demos/discoteca/dueno",
+  "/demos/discoteca/puerta",
 ];
 
 for (const ruta of rutas) {
