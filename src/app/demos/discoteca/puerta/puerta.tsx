@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { useLive } from "@/components/demos/live";
 import { C, KEY, KEY_USADOS, NOCHE_INICIAL, nombreDelEvento, noches, textoSobre, type Noche, type PaseUsado, type Venta } from "../data";
 import { ChipsDeEvento } from "../chips";
+import { mensajeDeFalla, motivoDeFalla } from "../camara";
 import { horaDeVenta } from "../cuentas";
+import type { Lector } from "../lector";
 import { cubreElPase, todasLasVentas, validarPase, type ResultadoPuerta } from "../puerta";
 
 /** Lo que el portero lee de un vistazo: el color, una palabra y el detalle. Verde si pasa; rojo en los demás casos. */
@@ -21,6 +23,9 @@ function textosDe(r: ResultadoPuerta): { palabra: string; detalle: string; pasa:
   }
 }
 
+/** Lo que dura el resultado en pantalla antes de que la cámara vuelva a leer. */
+const PAUSA_TRAS_LEER_MS = 3000;
+
 // El Modo puerta valida un Evento a la vez, elegido con sus chips; por defecto, el inicial.
 export function PuertaDiscoteca() {
   const ventas = useLive<Venta>(KEY);
@@ -29,17 +34,70 @@ export function PuertaDiscoteca() {
   const [resultado, setResultado] = useState<ResultadoPuerta | null>(null);
   const [codigo, setCodigo] = useState("");
   const campo = useRef<HTMLInputElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const lector = useRef<Lector | null>(null);
+  const reanudacion = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [camara, setCamara] = useState<"cerrada" | "abriendo" | "abierta">("cerrada");
+  const [falla, setFalla] = useState<string | null>(null);
+
+  // Un Pase bueno queda marcado como usado en ese mismo momento: nadie entra dos veces con el mismo QR.
+  function validarCodigo(escrito: string) {
+    const porId = Object.fromEntries(usados.items.map((u) => [u.id, u.hora]));
+    const r = validarPase(escrito, noche, todasLasVentas(ventas.items, porId));
+    if (r.resultado === "valido") usados.add({ id: r.venta.id, hora: horaDeVenta(new Date()) });
+    setResultado(r);
+  }
 
   function validar(e: FormEvent) {
     e.preventDefault();
-    const porId = Object.fromEntries(usados.items.map((u) => [u.id, u.hora]));
-    const r = validarPase(codigo, noche, todasLasVentas(ventas.items, porId));
-    // Un Pase bueno queda marcado como usado en ese mismo momento: nadie entra dos veces con el mismo QR.
-    if (r.resultado === "valido") usados.add({ id: r.venta.id, hora: horaDeVenta(new Date()) });
-    setResultado(r);
+    validarCodigo(codigo);
     setCodigo("");
     campo.current?.focus();
   }
+
+  // El lector vive fuera de React y se creó con la primera versión de `validarCodigo`: siempre llama a la última.
+  const ultimaValidacion = useRef(validarCodigo);
+  useEffect(() => {
+    ultimaValidacion.current = validarCodigo;
+  });
+
+  function apagarCamara() {
+    clearTimeout(reanudacion.current);
+    lector.current?.cerrar();
+    lector.current = null;
+    setCamara("cerrada");
+  }
+
+  async function abrirCamara() {
+    setCamara("abriendo");
+    setFalla(null);
+    try {
+      // La librería de QR y la cámara se piden solo aquí: la portada de Órbita no las carga.
+      const { abrirLector } = await import("../lector");
+      lector.current = await abrirLector(video.current!, (texto) => {
+        ultimaValidacion.current(texto);
+        // El resultado se queda en pantalla un momento con la cámara quieta; después vuelve a leer.
+        lector.current?.pausar();
+        reanudacion.current = setTimeout(() => lector.current?.reanudar(), PAUSA_TRAS_LEER_MS);
+      });
+      setCamara("abierta");
+    } catch (error) {
+      lector.current?.cerrar();
+      lector.current = null;
+      setCamara("cerrada");
+      setFalla(mensajeDeFalla(motivoDeFalla(error)));
+      campo.current?.focus();
+    }
+  }
+
+  // Al salir de la pantalla la cámara se apaga: no queda encendida en segundo plano.
+  useEffect(
+    () => () => {
+      clearTimeout(reanudacion.current);
+      lector.current?.cerrar();
+    },
+    [],
+  );
 
   const texto = resultado && textosDe(resultado);
   return (
@@ -62,6 +120,31 @@ export function PuertaDiscoteca() {
               setNoche(n);
               setResultado(null);
             }}
+          />
+        </div>
+
+        <div className="mt-6">
+          <button
+            type="button"
+            onClick={camara === "cerrada" ? abrirCamara : apagarCamara}
+            disabled={camara === "abriendo"}
+            className="min-h-14 w-full rounded-2xl border text-[15px] font-semibold disabled:opacity-60"
+            style={{ borderColor: C.line }}
+          >
+            {camara === "cerrada" ? "Escanear con la cámara" : camara === "abriendo" ? "Abriendo la cámara…" : "Cerrar la cámara"}
+          </button>
+          {falla && (
+            <p role="alert" className="mt-3 text-[15px]" style={{ color: C.rojo }}>
+              {falla}
+            </p>
+          )}
+          {/* Siempre montado: el lector necesita el <video> antes de que la cámara se abra. */}
+          <video
+            ref={video}
+            playsInline
+            muted
+            aria-label="Cámara para leer el QR del Pase"
+            className={camara !== "cerrada" ? "mt-3 h-56 w-full rounded-3xl object-cover" : "hidden"}
           />
         </div>
 
