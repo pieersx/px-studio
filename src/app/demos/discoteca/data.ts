@@ -13,6 +13,7 @@ export const C = {
   verde: "#19E07A",
   naranja: "#FF6A13",
   cian: "#21D4FD",
+  rojo: "#FF5A5A",
   // Alias que usa la Vista del dueño.
   lime: "#FFE600",
   pink: "#FF2E93",
@@ -228,9 +229,14 @@ export type Venta = {
   /** Cuándo llegó (ms), para ordenar juntas las ventas de la web y las simuladas. */
   momento?: number;
   box?: string;
+  /** La hora en que el portero validó su Pase en el Modo puerta ("23:41"); sin ella, el Pase no se ha usado. */
+  usada?: string;
 };
 
 export const KEY = "px-demo-discoteca-ventas";
+/** Los Pases usados: id de la Venta y hora. Van aparte porque las ventas de ejemplo no se guardan, pero su Pase también se valida. */
+export const KEY_USADOS = "px-demo-discoteca-pases-usados";
+export type PaseUsado = { id: string; hora: string };
 
 // Ventas de ejemplo de cada Evento, hechas antes de que llegue el Usuario final.
 // Las Entradas suman lo vendido de cada Cupo; los Boxes son los que el Plano muestra ocupados.
