@@ -4,11 +4,11 @@ import { waLink } from "@/lib/site";
 
 // Franja superior de todas las Demos: deja claro que es una muestra, alterna entre la vista
 // del Usuario final y la Vista del dueño, y lleva al Prospecto a pedir la suya.
-export function DemoBar({ rubro, slug, vista }: { rubro: string; slug: string; vista: "cliente" | "dueno" }) {
+export function DemoBar({ rubro, slug, vista }: { rubro: string; slug: string; vista: "cliente" | "dueno" | "puerta" }) {
   const otra =
-    vista === "cliente"
-      ? { href: `/demos/${slug}/dueno`, label: "Vista del dueño", Icon: LayoutDashboard }
-      : { href: `/demos/${slug}`, label: "Vista del cliente", Icon: Smartphone };
+    vista === "dueno"
+      ? { href: `/demos/${slug}`, label: "Vista del cliente", Icon: Smartphone }
+      : { href: `/demos/${slug}/dueno`, label: "Vista del dueño", Icon: LayoutDashboard };
   return (
     // `data-fuera-44px`: esta franja es de PX Studio, no de la Demo; el revisor de 44 px (e2e/botones.spec.ts) no la mide.
     <div

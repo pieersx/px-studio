@@ -2,9 +2,22 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type CSSProperties } from "react";
-import { RotateCcw } from "lucide-react";
+import Link from "next/link";
+import { DoorOpen, RotateCcw } from "lucide-react";
 import { useLive } from "@/components/demos/live";
-import { C, KEY, NOCHE_INICIAL, niveles, nombreDelEvento, noches, tiposDeEntrada, type Noche, type Venta } from "../data";
+import {
+  C,
+  KEY,
+  KEY_USADOS,
+  NOCHE_INICIAL,
+  niveles,
+  nombreDelEvento,
+  noches,
+  tiposDeEntrada,
+  type Noche,
+  type PaseUsado,
+  type Venta,
+} from "../data";
 import { ChipsDeEvento } from "../chips";
 import { resumenDelEvento, ventaSimulada } from "../cuentas";
 import "./cifra.css";
@@ -62,13 +75,19 @@ function useVentasSimuladas(noche: Noche, web: Venta[]) {
 // La Vista del dueño muestra un Evento a la vez, elegido con sus chips; por defecto, el inicial.
 export function DuenoDiscoteca() {
   const { items: live, clear } = useLive<Venta>(KEY);
+  const { items: pasesUsados, clear: borrarUsados } = useLive<PaseUsado>(KEY_USADOS);
   const [noche, setNoche] = useState(() => noches.find((n) => n.id === NOCHE_INICIAL)!);
   const { simuladas, borrar } = useVentasSimuladas(noche, live);
   const reiniciar = () => {
     clear();
+    borrarUsados();
     borrar();
   };
-  const { ventas, ventasWeb, ingresos, resto, entradas, boxes } = resumenDelEvento(noche, [...live, ...simuladas]);
+  const { ventas, ventasWeb, ingresos, resto, entradas, boxes, personas } = resumenDelEvento(
+    noche,
+    [...live, ...simuladas],
+    Object.fromEntries(pasesUsados.map((u) => [u.id, u.hora])),
+  );
 
   const porTipo = entradas.map((e) => ({ label: `Entradas ${tiposDeEntrada[e.tipo].nombre}`, v: e.vendidas, max: e.cupo }));
   const entradasVendidas = porTipo.reduce((a, x) => a + x.v, 0);
@@ -88,26 +107,36 @@ export function DuenoDiscoteca() {
             </p>
             <h1 className="mt-1 font-display text-[clamp(2rem,5vw,3.2rem)] leading-none uppercase">Ventas en vivo</h1>
           </div>
-          <button
-            onClick={reiniciar}
-            className="flex min-h-11 items-center gap-2 rounded-full border px-4 text-[14px]"
-            style={{ borderColor: C.line }}
-          >
-            <RotateCcw className="size-4" aria-hidden /> Reiniciar demo
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/demos/discoteca/puerta"
+              className="flex min-h-11 items-center gap-2 rounded-full border px-4 text-[14px]"
+              style={{ borderColor: C.line }}
+            >
+              <DoorOpen className="size-4" aria-hidden /> Modo puerta
+            </Link>
+            <button
+              onClick={reiniciar}
+              className="flex min-h-11 items-center gap-2 rounded-full border px-4 text-[14px]"
+              style={{ borderColor: C.line }}
+            >
+              <RotateCcw className="size-4" aria-hidden /> Reiniciar demo
+            </button>
+          </div>
         </div>
 
         <div className="mt-6">
           <ChipsDeEvento elegida={noche} onElegir={setNoche} />
         </div>
 
-        <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-5">
+        <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {[
             ["Ingresos", soles(ingresos)],
             ["Resto por cobrar en el local", soles(resto)],
             ["Entradas vendidas", `${entradasVendidas}/${cupoEntradas}`],
             ["Boxes separados", `${boxVend}/${boxTotal}`],
             ["Ventas web hoy", String(ventasWeb)],
+            ["Personas que entraron", `${personas.entraron}/${personas.conPase}`],
           ].map(([k, v]) => (
             <div key={k} className="rounded-3xl border p-5" style={{ borderColor: C.line, background: C.card }}>
               <dt className="text-[13px]" style={{ color: C.mute }}>
