@@ -5,10 +5,18 @@ import { irA } from "./ayudantes";
 
 const resultado = (page: Page) => page.getByRole("status");
 
+// Hace que getUserMedia falle con el error dado. En WebKit asignar `navigator.mediaDevices.getUserMedia = ...`
+// no siempre se respeta (corre el real y se niega con NotAllowedError): se redefine en el prototipo y en la instancia.
+const camaraFalla = (page: Page, nombre: string) =>
+  page.addInitScript((nombreDelError) => {
+    const falla = () => Promise.reject(new DOMException(nombreDelError, nombreDelError));
+    for (const objetivo of [MediaDevices.prototype, navigator.mediaDevices]) {
+      Object.defineProperty(objetivo, "getUserMedia", { configurable: true, writable: true, value: falla });
+    }
+  }, nombre);
+
 test("modo puerta: si se niega el permiso de la cámara, lo dice y deja al portero en el campo del código", async ({ page }) => {
-  await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException("denied", "NotAllowedError"));
-  });
+  await camaraFalla(page, "NotAllowedError");
   await irA(page, "/demos/discoteca/puerta");
   await page.getByRole("button", { name: "Escanear con la cámara" }).click();
 
@@ -23,9 +31,7 @@ test("modo puerta: si se niega el permiso de la cámara, lo dice y deja al porte
 });
 
 test("modo puerta: sin cámara en el equipo, lo dice y vuelve al campo del código", async ({ page }) => {
-  await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException("none", "NotFoundError"));
-  });
+  await camaraFalla(page, "NotFoundError");
   await irA(page, "/demos/discoteca/puerta");
   await page.getByRole("button", { name: "Escanear con la cámara" }).click();
   await expect(page.locator("p[role=alert]")).toContainText("no tiene una cámara");
