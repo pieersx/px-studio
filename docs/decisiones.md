@@ -266,3 +266,14 @@ El 22 de diciembre de 2026 Piers vio una portada 3D («La cuadra») y una Demo d
 | 138 | Flyers de Órbita | Cada Evento tiene un Flyer como los que publican las discotecas de Lima: persona recortada, foto a todo color y el nombre con su propia letra (reemplaza a las fotos teñidas de la 58). El arte se genera con código (106); la fecha, el lineup y el precio salen de los datos. No se copian flyers, logos ni artistas de discotecas reales |
 | 139 | Cartelera | Debajo de la portada, los 4 Flyers entre fotos reales de la pista, como el muro de Instagram de una discoteca. Tocar un Flyer abre ese Evento arriba. La captura de la tarjeta de Órbita en la portada de PX Studio pasa del Plano a la cartelera (reemplaza a la 73 en eso) |
 | 140 | Fecha de Año Nuevo | Jueves 31, no miércoles: el 31 de diciembre de 2026 cae jueves |
+
+## Ronda 20: Órbita como la página completa de una discoteca
+
+El 22 de diciembre de 2026 Piers preguntó si la Demo de la discoteca ya era lo máximo. La mitad de arriba lo era; el Plano, la cabecera, el pie y la Vista del dueño, no. Aprobó cinco mejoras. Queda fuera lo que no ayuda a vender una Demo: cuentas de usuario, reportes, inventario y más páginas.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 141 | Plano en 3D | El Plano es una maqueta 3D del local que se gira y se acerca por zona (reemplaza a la 50). Es el único 3D de la página (86, 104). Con `three` directo y no React Three Fiber: es una sola escena. Se descarga al acercarse al Plano. El dibujo en SVG queda como respaldo mientras carga y en equipos sin gráficos, lentos, con ahorro de datos o con movimiento reducido. Los Boxes se eligen con botones de verdad encima del lienzo, para el teclado y el lector de pantalla |
+| 142 | Cabecera y pie | Cabecera fija con Eventos, Boxes, Cómo llegar y Comprar Entrada; en celular, un menú. El pie dice dónde queda, el horario y qué piden en la puerta. La dirección y el Instagram son inventados y el pie lo aclara; WhatsApp abre el chat de PX Studio |
+| 143 | Vista del dueño | Cuánto vendió cada Flyer, los Ingresos en grande con el color del Evento y el mismo Plano: al tocar un Box separado se ve quién viene y cuánto falta cobrarle |
+| 144 | Fechas | Vie 25, Sáb 26 y Jue 31 de diciembre de 2026, y Sáb 9 de enero de 2027. Se cambian en `data.ts` cuando pasen y luego se corre `bun run og` y `bun run capturas:portada discoteca` |
