@@ -26,9 +26,9 @@ export const demos: Demo[] = [
     paquete: "Pro",
     desde: 2500,
     semanas: "3–4 semanas",
-    bg: "#F6E7C8",
-    fg: "#2A1508",
-    accent: "#D7261E",
+    bg: "#170D07",
+    fg: "#FFF1D6",
+    accent: "#FFB81C",
   },
   {
     slug: "barberia",

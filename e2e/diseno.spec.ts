@@ -8,6 +8,7 @@ const rutas = [
   "/demos/discoteca/dueno",
   "/demos/discoteca/puerta",
   "/demos/brosteria",
+  "/demos/brosteria/dueno",
   "/demos/barberia",
   "/demos/barberia/dueno",
 ];
@@ -136,6 +137,21 @@ test("sin textos desbordados en los 4 pasos de la reserva de la barbería", asyn
   await reserva.locator('[role="radio"][aria-label]:not([disabled])').first().click();
   await reserva.getByRole("button", { name: "Continuar" }).click();
   await revisar("Confirma");
+});
+
+test("sin textos desbordados en la hoja del pedido y el seguimiento de la brostería", async ({ page }) => {
+  await irA(page, "/demos/brosteria", { reposo: 500 });
+  for (const plato of ["Combo Familiar", "Alitas acevichadas x8", "Salchipapa a lo pobre"]) {
+    await page.getByRole("button", { name: `Agregar ${plato}` }).click();
+  }
+  await page.getByRole("button", { name: /Ver mi pedido/ }).click();
+  const hoja = page.getByRole("dialog", { name: "Tu pedido" });
+  await expect(hoja).toBeVisible();
+  expect(await textosConProblemas(page), "hoja del pedido").toEqual([]);
+  await hoja.getByRole("button", { name: /efectivo/ }).click();
+  await expect(hoja).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "Seguimiento del pedido" })).toBeVisible();
+  expect(await textosConProblemas(page), "seguimiento").toEqual([]);
 });
 
 test("sin textos encimados en las hojas de la discoteca: compra, Box y Pase", async ({ page }) => {

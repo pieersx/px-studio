@@ -260,3 +260,6 @@ El 22 de diciembre de 2026 Piers vio una portada 3D («La cuadra») y una Demo d
 | 132 | Números | Ninguna cifra se anima, ni en la portada ni en la Vista del dueño: cambian al instante (reemplaza a la 112). Las ventas de ejemplo siguen llegando solas (113) |
 | 133 | Orden | Barbería → broaster → discoteca. Cada una se le muestra a Piers en local antes de seguir con la otra (reemplaza el orden de la 81) |
 | 134 | Navaja & Co. | «Pide el corte por su foto»: verde de botella, porcelana y mostaza; Sofia Sans Extra Condensed en títulos. Se puede empezar por el corte o por el barbero. Atiende de lunes a sábado, como ya decía la reserva |
+| 135 | Don Lucho Broaster | «Cruje hasta el hueso»: fondo de aceite tostado, ají amarillo para lo que se toca y Bagel Fat One en títulos (reemplaza a la idea «Brasa» y al combo girable de la 110). Fotos de pollo de cerca con luz cálida |
+| 136 | Carta de la brostería | Toda la carta en un solo recorrido, con el tamaño de cada plato según su peso en la venta; la barra lleva a cada categoría en vez de filtrar. El pedido, el pago y el seguimiento no cambian. Los 3 momentos de animación: la foto vuela al pedido, el pedido se abre y el estado avanza |
+| 137 | Datos de la brostería | Fuera «4.8 · 1,240 reseñas», que era inventado. El Salchibroaster pasa a ser «Salchipapa a lo pobre» para que el plato coincida con su foto |

@@ -72,6 +72,21 @@ test("los controles de la discoteca miden 44 px o más en celular: portada, hoja
   expect(await controlesChicos(page), "Pase").toEqual([]);
 });
 
+test("los controles de la brostería miden 44 px o más en celular: carta, cantidad, hoja y Vista del dueño", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "La regla es para celular (calidad-visual.md); en PC el puntero es fino.");
+  await irA(page, "/demos/brosteria", { reposo: 500 });
+  await page.getByRole("button", { name: "Agregar Combo Dúo" }).click();
+  expect(await controlesChicos(page), "carta con un plato agregado").toEqual([]);
+  await page.getByRole("button", { name: /Ver mi pedido/ }).click();
+  const hoja = page.getByRole("dialog", { name: "Tu pedido" });
+  await expect(hoja).toBeVisible();
+  expect(await controlesChicos(page), "hoja del pedido").toEqual([]);
+  await hoja.getByRole("button", { name: /efectivo/ }).click();
+  await irA(page, "/demos/brosteria/dueno", { reposo: 500 });
+  await expect(page.getByRole("button", { name: "A cocina" })).toBeVisible();
+  expect(await controlesChicos(page), "Vista del dueño").toEqual([]);
+});
+
 test("los controles de la barbería miden 44 px o más en celular", async ({ page, isMobile }) => {
   test.skip(!isMobile, "La regla es para celular (calidad-visual.md); en PC el puntero es fino.");
   await irA(page, "/demos/barberia", { reposo: 500 });
