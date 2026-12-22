@@ -19,6 +19,7 @@ import {
   type Venta,
 } from "../data";
 import { ChipsDeEvento } from "../chips";
+import { FlyerChico } from "../flyer";
 import { resumenDelEvento, ventaSimulada } from "../cuentas";
 import "./cifra.css";
 
@@ -80,11 +81,16 @@ export function DuenoDiscoteca() {
     <div className="min-h-screen" style={{ background: C.bg, color: C.fg }}>
       <div className="mx-auto max-w-7xl px-5 py-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-[12px] tracking-[0.2em] uppercase" style={{ color: C.lime }}>
-              Vista del dueño · {nombreDelEvento(noche)}
-            </p>
-            <h1 className="mt-1 font-display text-[clamp(2rem,5vw,3.2rem)] leading-none uppercase">Ventas en vivo</h1>
+          <div className="flex items-end gap-5">
+            <span className="block w-24 shrink-0 overflow-hidden rounded-[8px] lg:w-36" aria-hidden>
+              <FlyerChico noche={noche} sizes="144px" />
+            </span>
+            <div>
+              <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.92] uppercase">Ventas en vivo</h1>
+              <p className="mt-2 text-[16px]" style={{ color: C.mute }}>
+                {nombreDelEvento(noche)}, {noche.fecha.toLowerCase()}
+              </p>
+            </div>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -121,7 +127,7 @@ export function DuenoDiscoteca() {
               <dt className="text-[13px]" style={{ color: C.mute }}>
                 {k}
               </dt>
-              <dd className="cifra-caja mt-1 font-display text-[30px] tabular-nums">
+              <dd className="cifra-caja mt-1 font-display text-[40px] tabular-nums">
                 <span className="cifra" style={{ "--n": v.length } as CSSProperties}>
                   {v}
                 </span>
@@ -138,7 +144,7 @@ export function DuenoDiscoteca() {
 
         <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_1.2fr]">
           <section className="rounded-[28px] border p-6" style={{ borderColor: C.line, background: C.card }} aria-label="Cupos">
-            <h2 className="font-display text-[20px] uppercase">Cupos</h2>
+            <h2 className="font-display text-[30px] leading-none uppercase">Cupos</h2>
             <ul className="mt-5 space-y-5">
               {barras.map((b) => (
                 <li key={b.label}>
@@ -160,7 +166,7 @@ export function DuenoDiscoteca() {
           </section>
 
           <section className="rounded-[28px] border p-6" style={{ borderColor: C.line, background: C.card }} aria-label="Últimas ventas">
-            <h2 className="font-display text-[20px] uppercase">Últimas ventas</h2>
+            <h2 className="font-display text-[30px] leading-none uppercase">Últimas ventas</h2>
             <ul className="mt-4 divide-y" style={{ borderColor: C.line }}>
               <AnimatePresence initial={false}>
                 {ventas.map((v) => (
@@ -183,22 +189,19 @@ export function DuenoDiscoteca() {
                     </span>
                     <span className="flex items-center gap-2">
                       {v.live && (
-                        <span
-                          className="rounded-full px-2 py-0.5 text-[11px] font-bold uppercase"
-                          style={{ background: C.lime, color: C.bg }}
-                        >
+                        <span className="rounded-full px-2 py-0.5 text-[12px] font-semibold" style={{ background: C.lime, color: C.bg }}>
                           Web
                         </span>
                       )}
                       {v.simulada && (
                         <span
-                          className="rounded-full border px-2 py-0.5 text-[11px] font-bold uppercase"
+                          className="rounded-full border px-2 py-0.5 text-[12px] font-semibold"
                           style={{ borderColor: C.line, color: C.mute }}
                         >
                           Ejemplo
                         </span>
                       )}
-                      <span className="font-display text-[18px] tabular-nums">{soles(v.total)}</span>
+                      <span className="font-display text-[24px] tabular-nums">{soles(v.total)}</span>
                     </span>
                   </motion.li>
                 ))}

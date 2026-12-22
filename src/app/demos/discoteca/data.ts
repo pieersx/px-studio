@@ -1,7 +1,7 @@
 // Datos de ejemplo de la Demo insignia (Órbita, ficticia). En un Cliente real vienen de la base de datos.
 // Artistas ficticios: no se usan nombres reales sin permiso (decisión 56).
 
-// Colores de Órbita sobre negro puro: cada noche tiñe su flyer y su portada con uno.
+// Colores de Órbita sobre negro puro: cada noche pinta su portada con uno.
 export const C = {
   bg: "#000000",
   card: "#121212",
@@ -19,7 +19,7 @@ export const C = {
   pink: "#FF2E93",
 };
 
-/** titulo: color que tiñe la foto del flyer y pinta la página (botones, cupos, hojas, Pase). banda: segundo color (fecha, precio del flyer, VIP). */
+/** titulo: color principal del flyer, que pinta la página (botones, cupos, hojas, Pase). banda: segundo color (fecha, precio del flyer, VIP). */
 export type Tinta = { titulo: string; banda: string };
 
 /** El tipo de una Entrada. No confundir con TipoVenta: lo que se vendió, una Entrada o un Box. */
@@ -40,8 +40,10 @@ export type Noche = {
   id: string;
   /** Parte final del link del Evento: /demos/discoteca/<slug>. */
   slug: string;
-  /** Foto del flyer ya recortada y teñida (scripts/orbita-fotos.mjs). */
+  /** Arte del Flyer: foto real con el nombre del Evento en su propia letra (scripts/orbita-flyers.mjs). */
   foto: string;
+  /** La misma foto sin letras, para el Pase. */
+  escena: string;
   /** La misma foto en miniatura y desenfocada, para el fondo de la portada. */
   fondo: string;
   chip: string;
@@ -57,7 +59,8 @@ export const noches: Noche[] = [
   {
     id: "salsa",
     slug: "salsa-brava",
-    foto: "/demos/discoteca/flyer-salsa.webp",
+    foto: "/demos/discoteca/arte-salsa.webp",
+    escena: "/demos/discoteca/escena-salsa.webp",
     fondo: "/demos/discoteca/fondo-salsa.webp",
     chip: "Vie 18",
     fecha: "Viernes 18 de diciembre",
@@ -75,7 +78,8 @@ export const noches: Noche[] = [
   {
     id: "neon",
     slug: "noche-neon",
-    foto: "/demos/discoteca/flyer-neon.webp",
+    foto: "/demos/discoteca/arte-neon.webp",
+    escena: "/demos/discoteca/escena-neon.webp",
     fondo: "/demos/discoteca/fondo-neon.webp",
     chip: "Sáb 19",
     fecha: "Sábado 19 de diciembre",
@@ -93,7 +97,8 @@ export const noches: Noche[] = [
   {
     id: "perreo",
     slug: "perreo-navideno",
-    foto: "/demos/discoteca/flyer-perreo.webp",
+    foto: "/demos/discoteca/arte-perreo.webp",
+    escena: "/demos/discoteca/escena-perreo.webp",
     fondo: "/demos/discoteca/fondo-perreo.webp",
     chip: "Vie 25",
     fecha: "Viernes 25 de diciembre",
@@ -111,10 +116,11 @@ export const noches: Noche[] = [
   {
     id: "anio",
     slug: "ano-nuevo",
-    foto: "/demos/discoteca/flyer-anio.webp",
+    foto: "/demos/discoteca/arte-anio.webp",
+    escena: "/demos/discoteca/escena-anio.webp",
     fondo: "/demos/discoteca/fondo-anio.webp",
-    chip: "Mié 31",
-    fecha: "Miércoles 31 de diciembre",
+    chip: "Jue 31",
+    fecha: "Jueves 31 de diciembre",
     hora: "10 p. m.",
     titulo: ["AÑO", "NUEVO"],
     genero: "Cumbia, salsa y conteo a medianoche",
@@ -126,6 +132,16 @@ export const noches: Noche[] = [
     general: { precio: 80, cupo: 120 },
     vip: { precio: 140, cupo: 30 },
   },
+];
+
+/** Fotos de la pista que se mezclan con los Flyers en la cartelera. */
+export const fotosDePista = [
+  { foto: "/demos/discoteca/pista-cantando.webp", alt: "Una chica canta con los brazos arriba en medio de la pista" },
+  { foto: "/demos/discoteca/pista-amigos.webp", alt: "Cuatro amigos posan bajo la luz fucsia" },
+  { foto: "/demos/discoteca/pista-bengalas.webp", alt: "Botellas con bengalas en alto entre la gente" },
+  { foto: "/demos/discoteca/pista-baile.webp", alt: "Una chica baila de espaldas bajo luces celestes" },
+  { foto: "/demos/discoteca/pista-amigas.webp", alt: "Dos amigas sonríen con un trago en la mano" },
+  { foto: "/demos/discoteca/pista-brazos.webp", alt: "La pista llena, con los brazos arriba" },
 ];
 
 export const NOCHE_INICIAL = "neon";

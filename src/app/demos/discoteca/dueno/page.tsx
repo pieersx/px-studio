@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { Unbounded } from "next/font/google";
 import { DemoBar } from "@/components/demos/demo-bar";
+import { generalSans, tanker } from "../fuentes";
 import { DuenoDiscoteca } from "./dueno";
-
-const font = Unbounded({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-display-demo" });
 
 export const metadata: Metadata = { title: "Vista del dueño · Órbita" };
 
 export default function Page() {
   return (
-    <div className={font.variable}>
+    <div className={`${tanker.variable} ${generalSans.variable} font-[family-name:var(--font-general)]`}>
       <DemoBar rubro="discoteca" slug="discoteca" vista="dueno" />
       <main>
         <DuenoDiscoteca />

@@ -28,14 +28,20 @@ Fotos usadas en las Demos con licencias que permiten uso comercial. CC BY exige 
 | `demos/brosteria/papas-canasta.webp` | Canastilla de papas fritas | Wahid Sadiq | Unsplash | https://unsplash.com/photos/W10EFJvbu4c |
 | `demos/brosteria/fritura.webp` | Pollo friéndose en aceite | Alpha Perspective | Unsplash | https://unsplash.com/photos/vaSppoVw_wc |
 | `demos/brosteria/salsa.webp` | Salsa sobre pollo frito | Diego Arenas de Rodrigo | Unsplash | https://unsplash.com/photos/s37V0Qj6YPo |
-| `demos/discoteca/multitud.webp` | File:Pure Nightclub Las Vegas Dance Floor.jpg | www.bluewaikiki.com | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Pure_Nightclub_Las_Vegas_Dance_Floor.jpg |
-| `demos/discoteca/neon.webp` | File:Charlie Nightclub Munich Dance Floor 1.jpg | PFNKIS | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Charlie_Nightclub_Munich_Dance_Floor_1.jpg |
-| `demos/discoteca/pista.webp` | File:Stoney's Rockin' Country Nightclub Las Vegas Dance Floor 1.jpg | Robcowboy | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Stoney%27s_Rockin%27_Country_Nightclub_Las_Vegas_Dance_Floor_1.jpg |
-| `demos/discoteca/pista-2.webp` | File:Stoney's Rockin' Country Nightclub Las Vegas Dance Floor 2.jpg | Robcowboy | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Stoney%27s_Rockin%27_Country_Nightclub_Las_Vegas_Dance_Floor_2.jpg |
-| `demos/discoteca/bola.webp` | File:Lido Nightclub Berlin Dance Floor.jpg | Uploaded | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Lido_Nightclub_Berlin_Dance_Floor.jpg |
-| `demos/discoteca/pantalla.webp` | File:Weekend Nightclub Berlin Dance Floor.jpg | foldscheap | CC0 | https://commons.wikimedia.org/wiki/File:Weekend_Nightclub_Berlin_Dance_Floor.jpg |
-| `demos/discoteca/coctel.webp` | File:Cafe noah's, Cocktail am Abend (10584430763).jpg | Dirk Vorderstraße | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cafe_noah%27s,_Cocktail_am_Abend_(10584430763).jpg |
-| `demos/discoteca/luces.webp` | File:Stoney's Rockin' Country Nightclub Las Vegas Dance Floor 3.jpg | Robert Riley | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Stoney%27s_Rockin%27_Country_Nightclub_Las_Vegas_Dance_Floor_3.jpg |
+| `scripts/orbita-flyers/recorte-pareja.webp` | Pareja bailando (Salsa Brava) | Nihal Demirci | Unsplash | https://unsplash.com/photos/nEq-FWPTDag |
+| `scripts/orbita-flyers/fondo-orquesta.webp` | Orquesta ante el público (Salsa Brava) | Dan Gold | Unsplash | https://unsplash.com/photos/PKmjFH8dGMU |
+| `scripts/orbita-flyers/foto-led.webp` | Chica de lentes junto a un muro de luces (Noche Neón) | Corey Saldana | Unsplash | https://unsplash.com/photos/BvbbwZiGYK0 |
+| `scripts/orbita-flyers/recorte-lentes.webp` | Hombre con lentes de espejo (Perreo Navideño) | HamZa NOUASRIA | Unsplash | https://unsplash.com/photos/V6aSNZ-C5y0 |
+| `scripts/orbita-flyers/fondo-laser.webp` | Láser verde sobre la pista (Perreo Navideño) | Med Mhamdi | Unsplash | https://unsplash.com/photos/ph9Fb3qsg_8 |
+| `scripts/orbita-flyers/foto-brindis.webp` | Brindis con globos (Año Nuevo) | OurWhisky Foundation | Unsplash | https://unsplash.com/photos/SdTKkcdz9mY |
+| `scripts/orbita-flyers/fondo-confeti.webp` | Confeti dorado (Año Nuevo) | Markus Zadina | Unsplash | https://unsplash.com/photos/_YrSO7YNhiM |
+| `demos/discoteca/pista-cantando.webp` | Chica cantando en la pista | Abhimanyu Jhingan | Unsplash | https://unsplash.com/photos/MyxqM5GThG4 |
+| `demos/discoteca/pista-amigos.webp` | Cuatro amigos | Abstral Official | Unsplash | https://unsplash.com/photos/fJFR-27_YFA |
+| `demos/discoteca/pista-bengalas.webp` | Botellas con bengalas | Shalom Ejiofor | Unsplash | https://unsplash.com/photos/CphBt_efS04 |
+| `demos/discoteca/pista-baile.webp` | Chica bailando de espaldas | Nereid Ndreu | Unsplash | https://unsplash.com/photos/5F1dhADm__o |
+| `demos/discoteca/pista-amigas.webp` | Dos amigas | Abstral Official | Unsplash | https://unsplash.com/photos/S0kXv-fo920 |
+| `demos/discoteca/pista-brazos.webp` | Pista con los brazos arriba | Samuel Regan-Asante | Unsplash | https://unsplash.com/photos/Bua93GE7agY |
+| `demos/discoteca/box-bengalas.webp` | Botellas con bengalas en alto | Shalom Ejiofor | Unsplash | https://unsplash.com/photos/OJy7bvww7Xc |
 | `demos/barberia/portada.webp` | Peinado clásico con talco | André Reis | Unsplash | https://unsplash.com/photos/z0Cyh9nGLFY |
 | `demos/barberia/taper.webp` | Retrato de perfil con chaqueta de cuero | Teodora Popa Photographer | Unsplash | https://unsplash.com/photos/znf0BA8SDU4 |
 | `demos/barberia/low.webp` | Corte a máquina de perfil | Mitchell Orr | Unsplash | https://unsplash.com/photos/xO8OpsasyZA |
@@ -54,7 +60,7 @@ Fotos usadas en las Demos con licencias que permiten uso comercial. CC BY exige 
 
 **Derivados en la barbería:** `demos/barberia/*-cara.webp` son recortes de la cara de cada barbero, sacados de su propia foto.
 
-**Derivados en Órbita:** `demos/discoteca/flyer-*.webp` y `fondo-*.webp` son recortes en blanco y negro teñidos (y desenfocados en el caso de los fondos) de `luces`, `neon`, `pantalla` y `bola`, generados con `scripts/orbita-fotos.mjs`. Las vistas previas `og-*.jpg` (al compartir el link de un Evento) son capturas del flyer sobre su fondo, generadas con `bun run og`. Mantienen la licencia y la autoría de la foto original.
+**Derivados en Órbita:** `demos/discoteca/arte-*.webp` (el Flyer), `escena-*.webp` (el Flyer sin letras, para el Pase) y `fondo-*.webp` (miniatura desenfocada) se arman con las fotos de `scripts/orbita-flyers/` y `bun run flyers`. `recorte-led.webp` es la misma foto que `foto-led.webp`, sin el fondo; en Noche Neón las luces pasan de celeste a fucsia. Las vistas previas `og-*.jpg` (al compartir el link de un Evento) son capturas del Flyer sobre su fondo, generadas con `bun run og`. Las personas son modelos o público de las fotos, no los artistas ficticios del lineup.
 
 ## Fuentes
 
@@ -63,6 +69,10 @@ Las fuentes de terceros viven en `src/fonts/` (las de la web también se cargan 
 | Fuente | Dónde se usa | Autor | Licencia | Fuente |
 |---|---|---|---|---|
 | Bagel Fat One | Don Lucho Broaster (Demo de brostería) | Kyungwon Kim y JAMO | SIL OFL 1.1 | https://fonts.google.com/specimen/Bagel+Fat+One |
+| Shrikhand | Título del Flyer de Salsa Brava (solo dentro del arte, en `scripts/orbita-flyers/`) | Jonny Pinhorn | SIL OFL 1.1 | https://fonts.google.com/specimen/Shrikhand |
+| Tilt Neon | Título del Flyer de Noche Neón (solo dentro del arte, en `scripts/orbita-flyers/`) | Andy Clymer | SIL OFL 1.1 | https://fonts.google.com/specimen/Tilt+Neon |
+| Knewave | Título del Flyer de Perreo Navideño (solo dentro del arte, en `scripts/orbita-flyers/`) | Tyler Finck | SIL OFL 1.1 | https://fonts.google.com/specimen/Knewave |
+| Limelight | Título del Flyer de Año Nuevo (solo dentro del arte, en `scripts/orbita-flyers/`) | Nicole Fally, Sorkin Type | SIL OFL 1.1 | https://fonts.google.com/specimen/Limelight |
 | Sofia Sans Extra Condensed | Navaja & Co. (Demo de barbería) | Lettersoup | SIL OFL 1.1 | https://fonts.google.com/specimen/Sofia+Sans+Extra+Condensed |
 | Geist | Landing y documentos para Clientes | Vercel y Basement Studio | SIL OFL 1.1 | https://fonts.google.com/specimen/Geist |
 | Instrument Serif | Landing y documentos para Clientes | Rodrigo Fuenzalida y Jordan Egstad | SIL OFL 1.1 | https://fonts.google.com/specimen/Instrument+Serif |

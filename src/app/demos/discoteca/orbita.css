@@ -115,3 +115,19 @@
     box-shadow: 0 0 56px 8px var(--resplandor);
   }
 }
+
+/* Cartelera: el Flyer que está arriba lleva el color de su Evento, por dentro para no mover la cuadrícula. */
+.cuadro {
+  position: relative;
+}
+.cuadro[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 4px var(--acento);
+}
+.cuadro:focus-visible {
+  z-index: 1;
+  outline: 4px solid #fff;
+  outline-offset: -4px;
+}
