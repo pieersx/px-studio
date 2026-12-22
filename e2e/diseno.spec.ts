@@ -160,7 +160,7 @@ test("sin textos encimados en las hojas de la discoteca: compra, Box y Pase", as
   await irA(page, "/demos/discoteca", { reposo: 800 });
 
   // La noche con los nombres más largos es la que se chocaba en el flyer.
-  await page.getByRole("button", { name: "Mié 31" }).click();
+  await page.getByRole("button", { name: "Jue 31" }).click();
   // El flyer anterior sigue en la página mientras sale: se mide cuando ya no está, no tras una espera fija.
   await expect(page.getByRole("article", { name: /^Flyer de NOCHE NEÓN/ })).toHaveCount(0);
   expect(await textosConProblemas(page), "portada de Año Nuevo").toEqual([]);

@@ -44,7 +44,7 @@ test("modo puerta: un Pase de otro Evento dice para qué noche es y un código i
   const codigo = await comprarYLeerCodigo(page);
 
   await irA(page, "/demos/discoteca/puerta");
-  await page.getByRole("button", { name: "Mié 31" }).click();
+  await page.getByRole("button", { name: "Jue 31" }).click();
   await validar(page, codigo);
   await expect(resultado(page)).toContainText("Otra noche");
   await expect(resultado(page)).toContainText("Noche Neón");

@@ -14,7 +14,7 @@ const fondo = (page: Page) => comprar(page).evaluate((el) => getComputedStyle(el
 test("el color del flyer pinta el botón de compra y cambia con el Evento", async ({ page }) => {
   await irA(page, "/demos/discoteca");
   await expect.poll(() => fondo(page)).toBe("rgb(255, 46, 147)"); // Noche Neón: fucsia
-  await page.getByRole("button", { name: "Mié 31" }).click();
+  await page.getByRole("button", { name: "Jue 31" }).click();
   await expect.poll(() => fondo(page)).toBe("rgb(255, 230, 0)"); // Año Nuevo: amarillo
   await expect(page).toHaveURL(/\/demos\/discoteca\/ano-nuevo$/);
 });
@@ -61,10 +61,21 @@ test("las flechas del teclado cambian de Evento", async ({ page, isMobile }) => 
   await expect(page).toHaveURL(/\/demos\/discoteca\/salsa-brava$/);
 });
 
+test("tocar un flyer de la cartelera abre ese Evento arriba", async ({ page }) => {
+  await irA(page, "/demos/discoteca");
+  const flyer = page.getByRole("button", { name: /^Ver Perreo Navideño/ });
+  await flyer.scrollIntoViewIfNeeded();
+  await flyer.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("PERREO NAVIDEÑO");
+  await expect(page).toHaveURL(/\/demos\/discoteca\/perreo-navideno$/);
+  await expect(flyer).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+});
+
 test("el link de un Evento abre esa noche con la vista previa de su flyer", async ({ page }) => {
   await irA(page, "/demos/discoteca/ano-nuevo");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("AÑO NUEVO");
-  await expect(page.getByRole("button", { name: "Mié 31" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Jue 31" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /og-anio\.jpg$/);
   await expect(page).toHaveTitle(/Año Nuevo/);
 });

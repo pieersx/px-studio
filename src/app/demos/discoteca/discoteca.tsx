@@ -25,6 +25,7 @@ import {
   type Venta,
   type Zona,
 } from "./data";
+import { Cartelera } from "./cartelera";
 import { ChipsDeEvento } from "./chips";
 import { codigoPase, horaDeVenta, resumenDelEvento, restoPorCobrar } from "./cuentas";
 import { Flyer } from "./flyer";
@@ -231,7 +232,7 @@ function PaseDialog({ pase, onCerrar }: { pase: Pase | null; onCerrar: () => voi
             transition={{ duration: 0.7, ease }}
           >
             <div className="entrada-corte relative overflow-hidden rounded-t-[16px] p-6 text-white">
-              <Image src={pase.noche.foto} alt="" fill sizes="512px" className="-z-20 object-cover" />
+              <Image src={pase.noche.escena} alt="" fill sizes="512px" className="-z-20 object-cover" />
               <div className="absolute inset-0 -z-10 bg-black/55" aria-hidden />
               <p className="text-[15px] font-semibold" style={{ color: t.banda }}>
                 {pase.noche.fecha}
@@ -406,6 +407,12 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
     window.history.replaceState(null, "", `/demos/discoteca/${destino.slug}`);
     const r = flyerRef.current?.getBoundingClientRect();
     if (r && !reducir) setOla({ id: Date.now(), x: r.left + r.width / 2, y: r.top + r.height / 2, color: destino.tinta.titulo });
+  }
+
+  // Desde la cartelera, el Flyer tocado se ve en grande arriba, con sus Cupos.
+  function verEnPortada(destino: Noche) {
+    cambiarNoche(destino);
+    window.scrollTo({ top: 0, behavior: reducir ? "auto" : "smooth" });
   }
 
   // Flechas del teclado en PC (decisión 69); no interfieren con una hoja abierta ni con un campo.
@@ -609,6 +616,19 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
         </div>
       </section>
 
+      {/* ---------- Cartelera: los Flyers de cada fecha entre fotos de la pista ---------- */}
+      <section className="mx-auto mt-20 max-w-[1440px] lg:mt-32 lg:px-10" aria-labelledby="titulo-cartelera">
+        <div className="px-5 lg:px-0">
+          <h2 id="titulo-cartelera" className={T.h2}>
+            LO QUE SE VIENE
+          </h2>
+          <p className={`mt-3 ${T.cuerpo} text-white/75`}>Toca un flyer para ver esa noche y comprar tu Entrada.</p>
+        </div>
+        <div className="mt-6">
+          <Cartelera elegida={noche} onElegir={verEnPortada} />
+        </div>
+      </section>
+
       {/* ---------- Plano de Boxes ---------- */}
       <section id="boxes" className="mx-auto mt-24 max-w-[1440px] scroll-mt-8 px-5 lg:mt-32 lg:px-10" aria-labelledby="titulo-boxes">
         <h2 id="titulo-boxes" className={T.h2}>
@@ -630,6 +650,14 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
               </>
             ) : (
               <>
+                <Image
+                  src="/demos/discoteca/box-bengalas.webp"
+                  alt="Botellas con bengalas en alto, camino a un Box"
+                  width={1000}
+                  height={750}
+                  sizes="332px"
+                  className="mb-6 aspect-[16/10] w-full rounded-[10px] object-cover"
+                />
                 <h3 className="font-display text-[32px] leading-none">BOXES LIBRES</h3>
                 <ul className="mt-4 divide-y divide-white/10">
                   {libresPorNivel.map(({ k, n, libres: l }) => (

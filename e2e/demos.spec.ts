@@ -164,7 +164,7 @@ test("discoteca: una Entrada VIP de otro Evento sube su Cupo solo en la Vista de
   await expect(page.getByRole("button", { name: "Sáb 19" })).toHaveAttribute("aria-pressed", "true");
   await expect(cupo(page, "Entradas VIP")).toContainText("14/20");
 
-  await page.getByRole("button", { name: "Mié 31" }).click();
+  await page.getByRole("button", { name: "Jue 31" }).click();
   await expect(cupo(page, "Entradas VIP")).toContainText("11/30");
   await expect(cupo(page, "Entradas General")).toContainText("38/120");
 });
@@ -203,7 +203,7 @@ const generalDeEjemplo = [
   { chip: "Vie 18", general: "51/60" },
   { chip: "Sáb 19", general: "42/60" },
   { chip: "Vie 25", general: "20/60" },
-  { chip: "Mié 31", general: "38/120" },
+  { chip: "Jue 31", general: "38/120" },
 ];
 const ventasDeLaLista = (page: Page) => page.getByRole("region", { name: "Últimas ventas" }).getByRole("listitem");
 
