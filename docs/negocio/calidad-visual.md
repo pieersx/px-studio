@@ -41,7 +41,7 @@ Lo visual es lo que vende. Todo cabe dentro de las reglas de abajo (Lighthouse �
 | Color | Un acento por Cliente, sacado de su producto (brasa y crema, no un rojo cualquiera) | Contraste AA |
 | Gradientes | De material del Rubro: brasa, luz de neón, humo, madera. Se preparan como imagen con `scripts/`, no con `blur` ni mezclas en el navegador | Regla de `CODING_STANDARDS.md` sobre lo que se pinta primero |
 | Animación | Exactamente 3 momentos con sentido (p. ej. el producto vuela al pedido, el pedido se arma, el estado avanza) | Respeta «reducir movimiento» |
-| 3D | Uno por proyecto. CSS 3D con Motion primero; React Three Fiber solo para un producto girable que lo justifique | Va después del primer pantallazo, nunca en lo que se pinta primero (`CODING_STANDARDS.md`). ~300 KB de JS como tope, carga al final, imagen fija en celulares lentos o con movimiento reducido (decisión 86) |
+| 3D | Uno por proyecto. CSS 3D con Motion primero; `three` directo, sin React Three Fiber, para una sola escena que lo justifique, como el Plano (decisión 141) | Va después del primer pantallazo, nunca en lo que se pinta primero (`CODING_STANDARDS.md`). ~300 KB de JS como tope, carga al final, imagen fija en celulares lentos o con movimiento reducido (decisión 86) |
 | Foto | La del Cliente, con el fondo quitado, grande y a sangre, como cartel | WebP y `sizes` correctos |
 | Scroll narrativo | Lenis y GSAP solo en la landing de PX Studio, no en la carta de un Cliente | La carta se usa con el pulgar y tiene que ser rápida |
 
@@ -113,6 +113,6 @@ Fuente: revisión en el navegador del 18 de diciembre de 2026. Las celdas "Sin m
 | Scroll suave | **Lenis** | Landings editoriales (no en paneles) |
 | Iconos | **Lucide** | Siempre, en lugar de emojis |
 | Gráficos del panel | **Recharts** o **Tremor** | Reportes de ventas |
-| 3D (opcional) | CSS 3D con Motion; **React Three Fiber** solo para un producto girable | Solo si el cliente lo justifica (discoteca, producto), con tope y respaldo estático (decisión 86) |
+| 3D (opcional) | CSS 3D con Motion; **`three`** directo para una sola escena (decisión 141) | Solo si el cliente lo justifica (discoteca, producto), con tope y respaldo estático (decisión 86) |
 
 > ⚠️ Más librerías no es más calidad. La calidad viene de la tipografía, el espacio y los textos reales.
