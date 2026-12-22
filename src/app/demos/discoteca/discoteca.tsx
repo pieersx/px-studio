@@ -393,6 +393,12 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
     setPase({ venta, qr, noche: pedido.noche, resto: restoPorCobrar(venta) });
   }
 
+  // Al cambiar de zona se suelta el Box: la vista va a la zona, no al Box anterior.
+  function verZona(z: "todo" | Zona) {
+    setZona(z);
+    setBoxElegido(null);
+  }
+
   function elegirBox(b: Box) {
     setZona(b.zona);
     setBoxElegido(b);
@@ -636,7 +642,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
         </h2>
         <p className={`mt-3 ${T.cuerpo} text-white/75`}>Toca un Box con color en el Plano para ver qué incluye.</p>
         <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
-          <Plano estados={estados} elegido={boxElegido?.id ?? null} zona={zona} onZona={setZona} onElegir={elegirBox} />
+          <Plano noche={noche} estados={estados} elegido={boxElegido?.id ?? null} zona={zona} onZona={verZona} onElegir={elegirBox} />
 
           {/* Panel lateral solo en PC (decisión 61) */}
           <aside
