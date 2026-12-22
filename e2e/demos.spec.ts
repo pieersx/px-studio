@@ -290,18 +290,26 @@ test("discoteca: las ventas de ejemplo llenan el Evento sin pasar ningún Cupo n
   await expect(page.getByRole("definition").filter({ hasText: /\/12$/ })).toHaveText("12/12");
 });
 
-test("discoteca: las cifras de la Vista del dueño ruedan, y con movimiento reducido cambian sin rodar", async ({ page }) => {
-  await irA(page, "/demos/discoteca/dueno", { conMovimiento: true });
-  const ingresos = page.locator("dl > div").filter({ has: page.getByRole("term").getByText("Ingresos", { exact: true }) });
-  const rueda = ingresos.locator(".cifra-rueda").first();
-  const duracion = () => rueda.evaluate((el) => getComputedStyle(el).transitionDuration);
-  expect(await duracion()).not.toBe("0s");
-  // Lo que se lee (y lo que anuncia el lector de pantalla) es la cifra, no las tiras de dígitos.
-  await expect(ingresos.getByRole("definition")).toHaveText(/^S\/ [\d,]+$/);
-
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  expect(await duracion()).toBe("0s");
-});
+// Decisión 132: ninguna cifra sube, baja ni rueda. Se mira con movimiento normal, que es donde se vería.
+for (const demo of ["discoteca", "brosteria", "barberia"]) {
+  test(`las cifras de la Vista del dueño cambian sin animación (${demo})`, async ({ page }) => {
+    await page.clock.install();
+    await irA(page, `/demos/${demo}/dueno`, { conMovimiento: true });
+    const cifras = page.locator("dl").first();
+    await expect(cifras.getByRole("definition").first()).toHaveText(/\d/);
+    const animaciones = () => cifras.evaluate((el) => el.getAnimations({ subtree: true }).length);
+    expect(await animaciones()).toBe(0);
+    expect(
+      await cifras.evaluate((el) => [...el.querySelectorAll("dd, dd *")].filter((x) => getComputedStyle(x).opacity !== "1").length),
+    ).toBe(0);
+    if (demo !== "discoteca") return;
+    // Llega una venta de ejemplo: la cifra nueva aparece de una vez.
+    const antes = await cifras.innerText();
+    await page.clock.fastForward(10_400);
+    await expect.poll(() => cifras.innerText()).not.toBe(antes);
+    expect(await animaciones()).toBe(0);
+  });
+}
 
 test("discoteca: el código impreso en el Pase es el mismo que lee el QR", async ({ page }) => {
   await irA(page, "/demos/discoteca");

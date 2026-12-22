@@ -3,7 +3,7 @@ import sharp from "sharp";
 
 // Abre una ruta como la vería alguien con movimiento reducido y espera a que la página termine de cargar.
 // En WebKit, un toque antes de que la página hidrate se pierde: por eso nadie navega con page.goto directo.
-// conMovimiento: para las pruebas que miden una animación (como los números que corren).
+// conMovimiento: para las pruebas que miran si algo se anima.
 export async function irA(
   page: Page,
   ruta: string,

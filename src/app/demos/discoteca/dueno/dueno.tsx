@@ -24,27 +24,6 @@ import "./cifra.css";
 
 const soles = (n: number) => `S/ ${n.toLocaleString("es-PE")}`;
 
-/** Una cifra cuyos dígitos ruedan (cifra.css). Cada columna se identifica desde la derecha, así una cifra que gana un dígito no reinicia las demás. */
-function Cifra({ texto }: { texto: string }) {
-  const letras = [...texto];
-  return (
-    <>
-      <span className="sr-only">{texto}</span>
-      <span className="cifra" aria-hidden style={{ "--n": letras.length } as CSSProperties}>
-        {letras.map((c, i) => (
-          <span key={letras.length - i}>
-            {/\d/.test(c) ? (
-              <span className="cifra-rueda" style={{ "--d": c } as CSSProperties} />
-            ) : (
-              <span className="cifra-signo" data-c={c} />
-            )}
-          </span>
-        ))}
-      </span>
-    </>
-  );
-}
-
 /** La primera venta simulada llega a los 10 s de abrir un Evento; las siguientes, cada 8–15 s. */
 const PRIMERA_VENTA_MS = 10_000;
 const siguienteVenta = () => 8_000 + Math.random() * 7_000;
@@ -143,7 +122,9 @@ export function DuenoDiscoteca() {
                 {k}
               </dt>
               <dd className="cifra-caja mt-1 font-display text-[30px] tabular-nums">
-                <Cifra texto={v} />
+                <span className="cifra" style={{ "--n": v.length } as CSSProperties}>
+                  {v}
+                </span>
               </dd>
             </div>
           ))}

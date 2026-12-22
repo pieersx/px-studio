@@ -1,41 +1,13 @@
 /*
- * Números que corren (decisión 112): cada dígito es una tira 0–9 que se desplaza hasta su valor,
- * al entrar (desde 0, con @starting-style) y con cada venta. Los dígitos y signos son contenido
- * generado, así que el texto de la página sigue siendo solo la cifra legible (el span .sr-only).
+ * La caja de la cifra es un contenedor: la cifra se achica lo justo para caber en una línea
+ * (--n letras de ~0,66 em). Cambia al instante, sin animación (decisión 132, reemplaza a la 112).
  */
-/* La caja de la cifra es un contenedor: la cifra se achica lo justo para caber en una línea (--n letras de ~0,66 em). */
 .cifra-caja {
   container-type: inline-size;
 }
 .cifra {
-  display: inline-flex;
-  line-height: 1;
-  font-size: min(1em, calc(100cqi / (var(--n) * 0.66)));
-}
-.cifra > span {
-  height: 1em;
-  overflow: hidden;
-}
-.cifra-signo::before {
-  content: attr(data-c);
-  white-space: pre;
-}
-.cifra-rueda {
   display: block;
-  transform: translateY(calc(var(--d) * -1em));
-  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.cifra-rueda::before {
-  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  line-height: 1;
   white-space: pre;
-}
-@starting-style {
-  .cifra-rueda {
-    transform: translateY(0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cifra-rueda {
-    transition: none;
-  }
+  font-size: min(1em, calc(100cqi / (var(--n) * 0.66)));
 }
