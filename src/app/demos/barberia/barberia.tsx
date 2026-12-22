@@ -4,17 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
-import { ArrowLeft, Check, Clock, Scissors, Star } from "lucide-react";
+import { ArrowLeft, Check, MapPin } from "lucide-react";
 import { PagoSimulado, type Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive, useMounted } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
-import { Cerca } from "@/components/cerca";
-import { CorteDiagrama } from "./corte-diagrama";
-import { C, KEY, barberos, cortes, horas, ocupado, seed, type Cita, type Fade } from "./data";
+import { C, KEY, barberos, cortes, fotoCorte, horas, ocupado, seed, type Cita, type Fade } from "./data";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const tema: Tema = { bg: C.card, fg: C.fg, accent: C.brass, accentFg: C.bg, muted: C.mute, line: C.line };
-const pasos = ["Corte", "Barbero", "Fecha", "Confirmar"];
+const tema: Tema = { bg: C.blanco, fg: C.tinta, accent: C.botella, accentFg: C.porcelana, muted: C.humo, line: C.linea };
+const titulo = "font-display font-extrabold tracking-[-0.015em]";
+const ancho = "mx-auto max-w-[1360px] px-5 md:px-10";
+const direccion = "Av. Brasil 2450";
+
+function irA(id: string) {
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById(id)?.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
+}
 
 export function Barberia() {
   const mounted = useMounted();
@@ -44,10 +49,18 @@ export function Barberia() {
     .filter((x) => x.barbero === barbero && x.dia === (dia === 0 ? "Hoy" : dias[dia]?.label))
     .map((x) => x.hora);
 
+  // Se puede empezar por el corte o por el barbero: el paso que ya está resuelto se salta.
   function elegirCorte(id: Fade) {
+    setHecho(null);
     setCorte(id);
-    setPaso(1);
-    document.getElementById("reserva")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setPaso(barbero ? 2 : 1);
+  }
+
+  function elegirBarbero(id: string) {
+    setHecho(null);
+    if (id !== barbero) setHora(null);
+    setBarbero(id);
+    setPaso(corte ? 2 : 0);
   }
 
   function confirmar(adelanto: boolean) {
@@ -76,421 +89,492 @@ export function Barberia() {
   }
 
   return (
-    <div style={{ background: C.bg, color: C.fg }} className="min-h-screen">
-      {/* HERO ilustrado */}
-      <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-10 pb-16 md:grid-cols-[1.1fr_1fr] md:pt-16">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <Scissors className="size-5" style={{ color: C.brass }} aria-hidden />
-              <span className="font-display text-[22px]">Navaja &amp; Co.</span>
-            </div>
-            <h1 className="mt-10 font-display text-[clamp(3.2rem,8vw,6.4rem)] leading-[0.92]">
-              {["Tu silla,", "sin esperar."].map((t, i) => (
-                <span key={t} className="block overflow-hidden pb-2">
-                  <motion.em
-                    className={`block ${i ? "" : "not-italic"}`}
-                    style={{ color: i ? C.brass : undefined }}
-                    initial={{ y: "105%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.9, delay: 0.1 + i * 0.1, ease }}
-                  >
-                    {t}
-                  </motion.em>
-                </span>
-              ))}
-            </h1>
-            <p className="mt-6 max-w-sm text-[17px] leading-relaxed" style={{ color: C.mute }}>
-              Reserva en 30 segundos. Te recordamos por WhatsApp dos horas antes.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#menu"
-                className="flex min-h-13 items-center rounded-full px-7 text-[16px] font-semibold"
-                style={{ background: C.brass, color: C.bg }}
-              >
-                Ver cortes y reservar
-              </a>
-              <span className="flex min-h-13 items-center gap-2 rounded-full border px-5 text-[15px]" style={{ borderColor: C.line }}>
-                <Star className="size-4 fill-current" style={{ color: C.brass }} aria-hidden /> 4.9 · 860 reseñas
-              </span>
-            </div>
-          </div>
+    <div style={{ background: C.porcelana, color: C.tinta }} className="min-h-screen">
+      {/* Portada: la foto ocupa todo el celular; en PC se funde con el verde y el título la pisa */}
+      <section
+        className="relative flex min-h-[calc(100svh-48px)] flex-col overflow-hidden md:min-h-[min(calc(100svh-48px),900px)]"
+        style={{ background: C.botella, color: C.porcelana }}
+      >
+        <div className="absolute inset-x-0 top-0 h-[74%] md:left-[36%] md:h-full">
+          <Image
+            src="/demos/barberia/portada.webp"
+            alt="Barbero de Navaja & Co. dando el último toque a un corte clásico, con talco en el aire"
+            fill
+            fetchPriority="high"
+            loading="eager"
+            sizes="(min-width: 768px) 64vw, 100vw"
+            className="object-cover object-[60%_30%] md:object-[50%_38%]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 md:hidden"
+            style={{
+              background: `linear-gradient(180deg, ${C.botella}99, transparent 22%, transparent 55%, ${C.botella}CC 84%, ${C.botella})`,
+            }}
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 hidden md:block"
+            style={{ background: `linear-gradient(90deg, ${C.botella}, ${C.botella}99 22%, transparent 52%)` }}
+          />
+        </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease, delay: 0.2 }}
-            className="relative mx-auto w-full max-w-[420px]"
-          >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full border-[6px]" style={{ borderColor: C.brass }}>
-              <Image
-                src="/demos/barberia/barbero.webp"
-                alt="Kevin, barbero de Navaja & Co., junto a un sillón clásico"
-                fill
-                fetchPriority="high"
-                loading="eager"
-                sizes="(min-width: 768px) 420px, 90vw"
-                className="object-cover"
-              />
-            </div>
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="absolute -bottom-5 -left-4 rounded-2xl p-4 shadow-2xl sm:-left-10"
-              style={{ background: C.fg, color: C.bg }}
+        <header className={`${ancho} relative flex w-full items-center gap-8 pt-5 md:pt-8`}>
+          <span className={`${titulo} text-[30px] leading-none md:text-[34px]`}>Navaja &amp; Co.</span>
+          <nav aria-label="Secciones" className="hidden gap-2 text-[16px] font-medium md:flex">
+            {[
+              ["#cortes", "Cortes"],
+              ["#barberos", "Barberos"],
+              ["#local", "El local"],
+            ].map(([href, t]) => (
+              <a key={href} href={href} className="flex min-h-11 items-center px-3 underline-offset-4 hover:underline">
+                {t}
+              </a>
+            ))}
+          </nav>
+        </header>
+
+        <div className={`${ancho} relative mt-auto w-full pb-8 md:pb-14`}>
+          <h1 className={`${titulo} text-[clamp(5.2rem,14.5vw,13.5rem)] leading-[0.8]`}>
+            {["Tu silla,", "sin esperar"].map((t, i) => (
+              <span key={t} className="-mb-[0.1em] block overflow-hidden pt-[0.06em] pb-[0.14em]">
+                <motion.span
+                  className="block"
+                  initial={{ y: "115%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.05 + i * 0.09, ease }}
+                >
+                  {t}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
+          <p className="mt-5 max-w-[34ch] text-[17px] text-balance leading-relaxed md:mt-7 md:text-[19px]">
+            Elige tu corte, tu barbero y la hora. Llegas y te sientas.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 md:mt-8">
+            <button
+              onClick={() => irA("reserva")}
+              className="min-h-14 w-full rounded-lg px-8 text-[17px] font-semibold transition-colors hover:bg-[#ffc84d] sm:w-auto"
+              style={{ background: C.mostaza, color: C.tinta }}
             >
-              <p className="font-display text-[22px] leading-none">Kevin</p>
-              <p className="mt-1 text-[13px] font-medium">7 años de oficio · rey del taper</p>
-            </motion.div>
-          </motion.div>
+              Reservar mi silla
+            </button>
+            <p className="text-[16px]" style={{ color: C.niebla }}>
+              {direccion}, de lunes a sábado
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* MENÚ de cortes */}
-      <section id="menu" className="mx-auto max-w-6xl scroll-mt-14 px-5 py-16">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-[clamp(2.4rem,5vw,3.8rem)] leading-none">El menú</h2>
-          <p className="text-[15px]" style={{ color: C.mute }}>
-            Toca un corte para reservarlo
+      {/* Cortes: cada uno con su foto; el más pedido ocupa cuatro lugares */}
+      <section id="cortes" className={`${ancho} scroll-mt-12 py-16 md:py-24`}>
+        <div className="mb-8 md:mb-12">
+          <h2 className={`${titulo} max-w-[11ch] text-[clamp(3.6rem,8vw,7rem)] leading-[0.86]`}>Pide el corte por su foto</h2>
+          <p className="mt-4 max-w-[46ch] text-[17px] leading-relaxed" style={{ color: C.humo }}>
+            No tienes que saber cómo se llama. Toca el que te gusta y te guardamos la silla.
           </p>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {cortes.map((x, i) => (
-            <motion.li
-              key={x.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ delay: (i % 3) * 0.06, duration: 0.6, ease }}
-            >
-              <button
-                onClick={() => elegirCorte(x.id)}
-                className="group flex w-full items-center gap-4 rounded-3xl border p-3 text-left transition-colors hover:border-[#D2A852]"
-                style={{ borderColor: corte === x.id ? C.brass : C.line, background: C.card }}
-              >
-                <span
-                  className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-2xl transition-transform duration-500 group-hover:scale-[1.03]"
-                  style={{ background: x.top ? C.brass : "#2A2620" }}
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-5 md:gap-y-10 lg:grid-cols-4">
+          {cortes.map((x) => (
+            <li key={x.id} className={`group relative flex flex-col ${x.top ? "col-span-2 lg:row-span-2" : ""}`}>
+              <div className={`relative overflow-hidden rounded-md ${x.top ? "aspect-[4/5] lg:aspect-auto lg:flex-1" : "aspect-[4/5]"}`}>
+                <Image
+                  src={fotoCorte(x.id)}
+                  alt={x.alt}
+                  fill
+                  sizes={x.top ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                />
+                {x.top && (
+                  <p
+                    className="absolute top-3 left-3 rounded px-2.5 py-1 text-[14px] font-semibold"
+                    style={{ background: C.mostaza, color: C.tinta }}
+                  >
+                    El más pedido
+                  </p>
+                )}
+              </div>
+              <div className="flex items-baseline justify-between gap-2 pt-3">
+                <h3 className={`${titulo} leading-[0.95] ${x.top ? "text-[44px] md:text-[56px]" : "text-[27px] md:text-[32px]"}`}>
+                  {x.name}
+                </h3>
+                <p className={`shrink-0 font-semibold tabular-nums ${x.top ? "text-[22px]" : "text-[17px]"}`}>S/ {x.price}</p>
+              </div>
+              <p className="mt-1.5 text-[15px] leading-snug" style={{ color: C.humo }}>
+                {x.desc} {x.min}&nbsp;min.
+              </p>
+              <div className="mt-auto pt-3">
+                {/* El botón cubre toda la ficha: tocar la foto también reserva. */}
+                <button
+                  onClick={() => {
+                    elegirCorte(x.id);
+                    irA("reserva");
+                  }}
+                  aria-label={`Reservar ${x.name}`}
+                  className="min-h-11 w-full rounded-md border-2 px-4 text-[15px] font-semibold transition-colors group-hover:bg-[#0E2B25] group-hover:text-[#F0F3EE] after:absolute after:inset-0"
+                  style={{ borderColor: C.botella }}
                 >
-                  <CorteDiagrama fade={x.id} className="size-24" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2">
-                    <span className="font-display text-[22px] leading-tight">{x.name}</span>
-                    {x.top && (
-                      <span
-                        className="rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase"
-                        style={{ background: C.brass, color: C.bg }}
-                      >
-                        Más pedido
-                      </span>
-                    )}
-                  </span>
-                  <span className="mt-1 block text-[14px] leading-snug" style={{ color: C.mute }}>
-                    {x.desc}
-                  </span>
-                  <span className="mt-2 flex items-center gap-3 text-[14px]">
-                    <span className="font-semibold">S/ {x.price}</span>
-                    <span className="flex items-center gap-1" style={{ color: C.mute }}>
-                      <Clock className="size-3.5" aria-hidden />
-                      {x.min} min
-                    </span>
-                  </span>
-                </span>
-              </button>
-            </motion.li>
+                  Reservar
+                </button>
+              </div>
+            </li>
           ))}
         </ul>
       </section>
 
-      {/* Galería ilustrada */}
-      <section className="mx-auto grid max-w-6xl gap-3 px-5 pb-16 md:grid-cols-[1fr_1.4fr]">
-        {[
-          ["/demos/barberia/taper-fade.webp", "Taper fade recién hecho, visto de perfil", "Taper fade", "aspect-square"],
-          [
-            "/demos/barberia/low-fade.webp",
-            "Barbero haciendo un low fade con máquina",
-            "Low fade en proceso",
-            "aspect-[4/3] md:aspect-auto",
-          ],
-        ].map(([src, alt, cap, ratio]) => (
-          <motion.figure
-            key={src}
-            initial={{ opacity: 0, clipPath: "inset(8% 8% 8% 8% round 28px)" }}
-            whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 28px)" }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease }}
-            className={`relative overflow-hidden rounded-[28px] ${ratio}`}
+      {/* Afeitado: la foto es casi negra, así que el texto vive en su lado oscuro */}
+      <section className="relative overflow-hidden bg-black text-white">
+        <div className="relative aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:left-[22%] md:aspect-auto">
+          <Image
+            src="/demos/barberia/afeitado.webp"
+            alt="Afeitado a navaja con espuma, el cliente recostado bajo la capa a rayas"
+            fill
+            sizes="(min-width: 768px) 78vw, 100vw"
+            className="object-cover object-[60%_60%]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 hidden md:block"
+            style={{ background: "linear-gradient(90deg, #000, transparent 38%)" }}
+          />
+        </div>
+        <div className={`${ancho} relative flex flex-col justify-center pt-6 pb-14 md:min-h-[640px] md:py-20`}>
+          <h2 className={`${titulo} max-w-[9ch] text-[clamp(3.6rem,8vw,7rem)] leading-[0.86]`}>La barba, a navaja</h2>
+          <p className="mt-5 max-w-[32ch] text-[17px] leading-relaxed text-white/85">
+            Toalla caliente, espuma y perfilado. Con el corte incluido, 70 minutos y sales nuevo.
+          </p>
+          <button
+            onClick={() => {
+              elegirCorte("barba");
+              irA("reserva");
+            }}
+            className="mt-7 min-h-14 rounded-lg px-7 text-[17px] font-semibold transition-colors hover:bg-[#ffc84d] md:self-start"
+            style={{ background: C.mostaza, color: C.tinta }}
           >
-            <Cerca className="absolute inset-0">
-              <Image src={src} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-            </Cerca>
-            <figcaption
-              className="absolute bottom-4 left-4 rounded-full px-3 py-1.5 text-[13px] font-semibold"
-              style={{ background: C.bg, color: C.fg }}
-            >
-              {cap}
-            </figcaption>
-          </motion.figure>
-        ))}
+            Reservar corte y barba, S/ 55
+          </button>
+        </div>
       </section>
 
-      {/* RESERVA */}
-      <section id="reserva" className="mx-auto max-w-2xl scroll-mt-14 px-5 pb-24">
-        <div className="rounded-[30px] border p-6 md:p-8" style={{ background: C.card, borderColor: C.line }}>
-          {hecho ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="py-10 text-center"
-              role="status"
-            >
-              <motion.span
-                initial={{ scale: 0, rotate: -40 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: "spring", stiffness: 240, damping: 14 }}
-                className="mx-auto grid size-16 place-items-center rounded-full"
-                style={{ background: C.brass, color: C.bg }}
-              >
-                <Check className="size-8" aria-hidden />
-              </motion.span>
-              <h2 className="mt-6 font-display text-[36px] leading-tight">¡Te esperamos, {hecho.cliente.split(" ")[0]}!</h2>
-              <p className="mt-2 text-[16px]" style={{ color: C.mute }}>
-                {hecho.corte} con {b?.name} · {hecho.dia} a las {hecho.hora}
-              </p>
-              <p className="mt-1 text-[14px]" style={{ color: C.mute }}>
-                {hecho.adelanto ? "Adelanto de S/ 10 pagado." : "Pagas en el local."} Te escribiremos por WhatsApp.
-              </p>
-              <p className="mx-auto mt-6 max-w-sm rounded-2xl p-4 text-[14px]" style={{ background: "#ffffff0d" }}>
-                Mira cómo le aparece al dueño en la{" "}
-                <Link href="/demos/barberia/dueno" target="_blank" className="underline underline-offset-2" style={{ color: C.brass }}>
-                  Vista del dueño
-                </Link>
-                .
-              </p>
-              <button onClick={reiniciar} className="mt-6 min-h-12 rounded-full border px-6 text-[15px]" style={{ borderColor: C.line }}>
-                Hacer otra reserva
-              </button>
-            </motion.div>
-          ) : (
-            <>
-              <div className="flex items-center gap-3">
-                {paso > 0 && (
-                  <button
-                    aria-label="Paso anterior"
-                    onClick={() => setPaso(paso - 1)}
-                    className="grid size-11 place-items-center rounded-full"
-                    style={{ background: C.line }}
-                  >
-                    <ArrowLeft className="size-4" aria-hidden />
-                  </button>
-                )}
-                <div className="flex flex-1 gap-1.5" aria-hidden>
-                  {pasos.map((p, i) => (
-                    <div key={p} className="h-1.5 flex-1 overflow-hidden rounded-full" style={{ background: C.line }}>
-                      <div
-                        className="h-full transition-[width] duration-500"
-                        style={{ background: C.brass, width: i <= paso ? "100%" : "0%" }}
-                      />
-                    </div>
-                  ))}
-                </div>
-                <span className="text-[13px] tabular-nums" style={{ color: C.mute }}>
-                  Paso {paso + 1} de 4
-                </span>
+      {/* Barberos */}
+      <section id="barberos" className={`${ancho} scroll-mt-12 py-16 md:py-24`}>
+        <h2 className={`${titulo} text-[clamp(3.6rem,8vw,7rem)] leading-[0.86]`}>¿Con quién te cortas?</h2>
+        <ul className="mt-8 grid gap-10 md:mt-12 md:grid-cols-3 md:gap-5">
+          {barberos.map((x) => (
+            <li key={x.id}>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-md">
+                <Image src={x.foto} alt={x.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
               </div>
-              <h2 className="mt-6 font-display text-[34px]">{["Elige tu corte", "Elige barbero", "Elige día y hora", "Confirma"][paso]}</h2>
+              <h3 className={`${titulo} mt-4 text-[44px] leading-[0.9]`}>{x.name}</h3>
+              <p className="mt-1.5 text-[16px]" style={{ color: C.humo }}>
+                {x.spec}, {x.years} años de oficio
+              </p>
+              <button
+                onClick={() => {
+                  elegirBarbero(x.id);
+                  irA("reserva");
+                }}
+                className="mt-4 min-h-12 w-full rounded-md border-2 px-5 text-[16px] font-semibold transition-colors hover:bg-[#0E2B25] hover:text-[#F0F3EE] md:w-auto"
+                style={{ borderColor: C.botella }}
+              >
+                Reservar con {x.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={paso}
-                  initial={{ opacity: 0, x: 24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -24 }}
-                  transition={{ duration: 0.28, ease }}
-                  className="mt-5"
+      {/* Reserva */}
+      <section id="reserva" className="scroll-mt-12" style={{ background: C.botella, color: C.porcelana }}>
+        <div className={`${ancho} grid grid-cols-1 gap-8 py-16 md:py-24 lg:grid-cols-[5fr_7fr] lg:gap-16`}>
+          <div className="lg:sticky lg:top-24 lg:self-start">
+            <h2 className={`${titulo} text-[clamp(3.6rem,8vw,7rem)] leading-[0.86]`}>Reserva tu silla</h2>
+            <dl className="mt-8 hidden text-[18px] lg:block">
+              {[
+                ["Corte", c ? `${c.name}, S/ ${c.price}` : null],
+                ["Barbero", b?.name],
+                ["Día y hora", hora ? `${dias[dia]?.label}, ${hora}` : null],
+              ].map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-6 border-t py-4" style={{ borderColor: C.botella2 }}>
+                  <dt style={{ color: C.niebla }}>{k}</dt>
+                  <dd className={v ? "font-semibold first-letter:uppercase" : ""} style={{ color: v ? undefined : C.niebla }}>
+                    {v ?? "Por elegir"}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="min-w-0 rounded-xl p-5 md:p-9" style={{ background: C.porcelana, color: C.tinta }}>
+            {hecho ? (
+              <div role="status">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-md">
+                  {c && (
+                    <Image
+                      src={fotoCorte(c.id)}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className="object-cover object-[50%_25%]"
+                    />
+                  )}
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", stiffness: 240, damping: 16 }}
+                    className="absolute bottom-4 left-4 grid size-16 place-items-center rounded-full"
+                    style={{ background: C.mostaza, color: C.tinta }}
+                  >
+                    <Check className="size-8" aria-hidden />
+                  </motion.span>
+                </div>
+                <h3 className={`${titulo} mt-6 text-[clamp(2.8rem,6vw,4.4rem)] leading-[0.9]`}>
+                  ¡Te esperamos, {hecho.cliente.split(" ")[0]}!
+                </h3>
+                <p className="mt-3 text-[18px]">
+                  {hecho.corte} con {b?.name}, {hecho.dia.toLowerCase()} a las {hecho.hora}.
+                </p>
+                <p className="mt-1 text-[16px]" style={{ color: C.humo }}>
+                  {hecho.adelanto ? "Adelanto de S/ 10 pagado." : "Pagas en el local."} Te escribiremos por WhatsApp.
+                </p>
+                <p className="mt-6 text-[16px]">
+                  Mira cómo le aparece al dueño en la{" "}
+                  <Link href="/demos/barberia/dueno" target="_blank" className="font-semibold underline underline-offset-2">
+                    Vista del dueño
+                  </Link>
+                  .
+                </p>
+                <button
+                  onClick={reiniciar}
+                  className="mt-6 min-h-12 rounded-md border-2 px-6 text-[16px] font-semibold"
+                  style={{ borderColor: C.botella }}
                 >
-                  {paso === 0 && (
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {cortes.map((x) => (
-                        <button
-                          key={x.id}
-                          onClick={() => {
-                            setCorte(x.id);
-                            setPaso(1);
-                          }}
-                          className="flex flex-col items-center rounded-2xl border p-3 text-center"
-                          style={{ borderColor: corte === x.id ? C.brass : C.line }}
-                        >
-                          <CorteDiagrama fade={x.id} className="size-16" />
-                          <span className="mt-1 text-[15px] font-semibold">{x.name}</span>
-                          <span className="text-[13px]" style={{ color: C.mute }}>
-                            S/ {x.price}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
+                  Hacer otra reserva
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="flex min-h-11 items-center gap-3">
+                  {paso > 0 && (
+                    <button
+                      aria-label="Paso anterior"
+                      onClick={() => setPaso(paso - 1)}
+                      className="grid size-11 shrink-0 place-items-center rounded-md border-2"
+                      style={{ borderColor: C.linea }}
+                    >
+                      <ArrowLeft className="size-5" aria-hidden />
+                    </button>
                   )}
+                  <h3 className={`${titulo} flex-1 text-[34px] leading-none md:text-[42px]`}>
+                    {["Elige tu corte", "Elige barbero", "Elige día y hora", "Confirma"][paso]}
+                  </h3>
+                  <span className="shrink-0 text-[15px] tabular-nums" style={{ color: C.humo }}>
+                    Paso {paso + 1} de 4
+                  </span>
+                </div>
 
-                  {paso === 1 && (
-                    <div className="grid gap-2.5 sm:grid-cols-3">
-                      {barberos.map((x) => (
-                        <motion.button
-                          key={x.id}
-                          whileHover={{ y: -3 }}
-                          onClick={() => {
-                            setBarbero(x.id);
-                            setHora(null);
-                            setPaso(2);
-                          }}
-                          className="rounded-2xl border p-4 text-left"
-                          style={{ borderColor: barbero === x.id ? C.brass : C.line }}
-                        >
-                          <span
-                            className="relative grid size-16 place-items-center overflow-hidden rounded-full font-display text-[26px]"
-                            style={{ background: C.line, color: C.brass }}
-                          >
-                            {x.foto ? <Image src={x.foto} alt="" fill sizes="64px" className="object-cover object-[50%_18%]" /> : x.name[0]}
-                          </span>
-                          <span className="mt-3 block text-[18px] font-semibold">{x.name}</span>
-                          <span className="block text-[14px]" style={{ color: C.mute }}>
-                            {x.spec}
-                          </span>
-                          <span className="mt-1 block text-[13px]" style={{ color: C.brass }}>
-                            {x.years} años de oficio
-                          </span>
-                        </motion.button>
-                      ))}
-                    </div>
-                  )}
-
-                  {paso === 2 && (
-                    <div>
-                      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="radiogroup" aria-label="Día">
-                        {dias.map((d) => (
-                          <button
-                            key={d.i}
-                            role="radio"
-                            aria-checked={dia === d.i}
-                            disabled={d.domingo}
-                            onClick={() => {
-                              setDia(d.i);
-                              setHora(null);
-                            }}
-                            className="min-h-12 shrink-0 rounded-2xl px-4 text-[15px] capitalize disabled:opacity-35"
-                            style={{ background: dia === d.i ? C.brass : C.line, color: dia === d.i ? C.bg : C.fg }}
-                          >
-                            {d.label}
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={paso}
+                    initial={{ opacity: 0, x: 24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -24 }}
+                    transition={{ duration: 0.22, ease }}
+                    className="mt-6"
+                  >
+                    {paso === 0 && (
+                      <div className="grid grid-cols-3 gap-x-2 gap-y-4 md:gap-x-3">
+                        {cortes.map((x) => (
+                          <button key={x.id} onClick={() => elegirCorte(x.id)} className="flex flex-col text-left">
+                            <span
+                              className="relative block aspect-square w-full overflow-hidden rounded-md outline-3 outline-offset-2"
+                              style={{ outlineStyle: corte === x.id ? "solid" : "none", outlineColor: C.botella }}
+                            >
+                              <Image
+                                src={fotoCorte(x.id)}
+                                alt=""
+                                fill
+                                sizes="(min-width: 1024px) 220px, 30vw"
+                                className="object-cover object-[50%_20%]"
+                              />
+                            </span>
+                            <span className="mt-2 block text-[15px] leading-tight font-semibold">{x.name}</span>
+                            <span className="block text-[15px] tabular-nums" style={{ color: C.humo }}>
+                              S/ {x.price}
+                            </span>
                           </button>
                         ))}
                       </div>
-                      <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Hora">
-                        {horas.map((h) => {
-                          const busy = (barbero ? ocupado(barbero, dia, h) : false) || reservadas.includes(h);
-                          return (
+                    )}
+
+                    {paso === 1 && (
+                      <div className="grid gap-3 sm:grid-cols-3">
+                        {barberos.map((x) => (
+                          <button
+                            key={x.id}
+                            onClick={() => elegirBarbero(x.id)}
+                            className="flex items-center gap-4 rounded-md border-2 p-2 text-left transition-colors hover:border-[#0E2B25] sm:block"
+                            style={{ borderColor: barbero === x.id ? C.botella : C.linea, background: C.blanco }}
+                          >
+                            <span className="relative block size-24 shrink-0 overflow-hidden rounded sm:aspect-square sm:size-auto">
+                              <Image src={x.cara} alt="" fill sizes="(min-width: 640px) 220px, 96px" className="object-cover" />
+                            </span>
+                            <span className="block sm:p-2">
+                              <span className="block text-[19px] font-semibold">{x.name}</span>
+                              <span className="block text-[15px]" style={{ color: C.humo }}>
+                                {x.spec}
+                              </span>
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    {paso === 2 && (
+                      <div>
+                        <div
+                          className="flex gap-2 overflow-x-auto pb-2 [&>button]:focus-visible:-outline-offset-4"
+                          role="radiogroup"
+                          aria-label="Día"
+                        >
+                          {dias.map((d) => (
                             <button
-                              key={h}
+                              key={d.i}
                               role="radio"
-                              aria-checked={hora === h}
-                              disabled={busy}
-                              aria-label={`${h}${busy ? ", ocupado" : ""}`}
-                              onClick={() => setHora(h)}
-                              className="min-h-12 rounded-xl border text-[15px] tabular-nums transition-colors disabled:line-through disabled:opacity-35"
-                              style={{ borderColor: hora === h ? C.brass : C.line, background: hora === h ? "#D2A85226" : "transparent" }}
+                              aria-checked={dia === d.i}
+                              disabled={d.domingo}
+                              onClick={() => {
+                                setDia(d.i);
+                                setHora(null);
+                              }}
+                              className="min-h-12 shrink-0 rounded-md border-2 px-4 text-[16px] font-medium capitalize disabled:opacity-40"
+                              style={{
+                                borderColor: dia === d.i ? C.botella : C.linea,
+                                background: dia === d.i ? C.botella : C.blanco,
+                                color: dia === d.i ? C.porcelana : C.tinta,
+                              }}
                             >
-                              {h}
+                              {d.label}
                             </button>
-                          );
-                        })}
+                          ))}
+                        </div>
+                        <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Hora">
+                          {horas.map((h) => {
+                            const busy = (barbero ? ocupado(barbero, dia, h) : false) || reservadas.includes(h);
+                            return (
+                              <button
+                                key={h}
+                                role="radio"
+                                aria-checked={hora === h}
+                                disabled={busy}
+                                aria-label={`${h}${busy ? ", ocupado" : ""}`}
+                                onClick={() => setHora(h)}
+                                className="min-h-13 rounded-md border-2 text-[17px] font-medium tabular-nums transition-colors disabled:border-transparent disabled:line-through disabled:opacity-40"
+                                style={{
+                                  borderColor: busy ? undefined : hora === h ? C.botella : C.linea,
+                                  background: busy ? "transparent" : hora === h ? C.mostaza : C.blanco,
+                                }}
+                              >
+                                {h}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <button
+                          disabled={!hora}
+                          onClick={() => setPaso(3)}
+                          className="mt-6 min-h-14 w-full rounded-lg text-[17px] font-semibold disabled:opacity-40"
+                          style={{ background: C.botella, color: C.porcelana }}
+                        >
+                          Continuar
+                        </button>
                       </div>
-                      <button
-                        disabled={!hora}
-                        onClick={() => setPaso(3)}
-                        className="mt-6 min-h-13 w-full rounded-full text-[16px] font-semibold disabled:opacity-40"
-                        style={{ background: C.brass, color: C.bg }}
-                      >
-                        Continuar
-                      </button>
-                    </div>
-                  )}
+                    )}
 
-                  {paso === 3 && c && b && (
-                    <div>
-                      <div className="flex items-center gap-4 rounded-2xl border p-4" style={{ borderColor: C.line }}>
-                        <span className="grid size-16 shrink-0 place-items-center rounded-xl" style={{ background: "#2A2620" }}>
-                          <CorteDiagrama fade={c.id} className="size-16" />
-                        </span>
-                        <dl className="flex-1 text-[15px]">
-                          <dt className="sr-only">Corte</dt>
-                          <dd className="font-semibold">
-                            {c.name} · {c.min} min
-                          </dd>
-                          <dt className="sr-only">Barbero y fecha</dt>
-                          <dd className="capitalize" style={{ color: C.mute }}>
-                            Con {b.name} · {dias[dia]?.label} {hora}
-                          </dd>
-                          <dt className="sr-only">Precio</dt>
-                          <dd className="mt-1 font-display text-[22px]">S/ {c.price}</dd>
-                        </dl>
+                    {paso === 3 && c && b && (
+                      <div>
+                        <div className="flex items-center gap-4">
+                          <span className="relative block aspect-[4/5] w-28 shrink-0 overflow-hidden rounded-md">
+                            <Image src={fotoCorte(c.id)} alt="" fill sizes="112px" className="object-cover" />
+                          </span>
+                          <dl className="flex-1 text-[17px]">
+                            <dt className="sr-only">Corte</dt>
+                            <dd className="font-semibold">
+                              {c.name}, {c.min} min
+                            </dd>
+                            <dt className="sr-only">Barbero y fecha</dt>
+                            <dd style={{ color: C.humo }}>
+                              Con {b.name}, {dias[dia]?.label.toLowerCase()} a las {hora}
+                            </dd>
+                            <dt className="sr-only">Precio</dt>
+                            <dd className={`${titulo} mt-1 text-[36px] leading-none tabular-nums`}>S/ {c.price}</dd>
+                          </dl>
+                        </div>
+                        <label className="mt-6 block text-[16px] font-medium">
+                          Tu nombre
+                          <input
+                            value={nombre}
+                            onChange={(e) => setNombre(e.target.value)}
+                            autoComplete="given-name"
+                            className="mt-1.5 min-h-13 w-full rounded-md border-2 px-4 text-[17px] outline-none focus:border-[#0E2B25]"
+                            style={{ borderColor: C.linea, background: C.blanco }}
+                          />
+                        </label>
+                        <button
+                          onClick={() => setPagando(true)}
+                          className="mt-5 min-h-14 w-full rounded-lg text-[17px] font-semibold transition-colors hover:bg-[#ffc84d]"
+                          style={{ background: C.mostaza, color: C.tinta }}
+                        >
+                          Reservar con S/ 10 de adelanto
+                        </button>
+                        <button
+                          onClick={() => confirmar(false)}
+                          className="mt-2 min-h-12 w-full rounded-lg text-[16px] font-medium underline underline-offset-4"
+                        >
+                          Reservar y pagar todo en el local
+                        </button>
                       </div>
-                      <label className="mt-4 block text-[14px]" style={{ color: C.mute }}>
-                        Tu nombre
-                        <input
-                          value={nombre}
-                          onChange={(e) => setNombre(e.target.value)}
-                          autoComplete="given-name"
-                          className="mt-1 w-full rounded-xl border bg-transparent px-4 py-3 text-[16px] outline-none focus:border-[#D2A852]"
-                          style={{ borderColor: C.line, color: C.fg }}
-                        />
-                      </label>
-                      <button
-                        onClick={() => setPagando(true)}
-                        className="mt-5 min-h-13 w-full rounded-full text-[16px] font-semibold"
-                        style={{ background: C.brass, color: C.bg }}
-                      >
-                        Reservar con S/ 10 de adelanto
-                      </button>
-                      <button
-                        onClick={() => confirmar(false)}
-                        className="mt-2 min-h-12 w-full rounded-full text-[15px]"
-                        style={{ color: C.fg }}
-                      >
-                        Reservar y pagar todo en el local
-                      </button>
-                    </div>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </>
-          )}
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </>
+            )}
+          </div>
         </div>
       </section>
 
-      <section className="relative h-[46vh] min-h-[300px]">
-        <Cerca className="absolute inset-0">
+      {/* El local */}
+      <section id="local" className="grid scroll-mt-12 md:grid-cols-[7fr_5fr]">
+        <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[760px]">
           <Image
-            src="/demos/barberia/sillon.webp"
-            alt="Sillón de barbero clásico junto al espejo"
+            src="/demos/barberia/local.webp"
+            alt="Sillones de cuero frente a los espejos iluminados del local"
             fill
-            sizes="100vw"
-            className="object-cover opacity-70"
+            sizes="(min-width: 768px) 58vw, 100vw"
+            className="object-cover object-[50%_70%]"
           />
-        </Cerca>
-        <div
-          className="absolute inset-0 grid place-items-center"
-          style={{ background: `linear-gradient(180deg, ${C.bg}, transparent 40%, ${C.bg})` }}
-        >
-          <p className="px-5 text-center font-display text-[clamp(2rem,5vw,3.6rem)] leading-tight">
-            Av. Brasil 2450 · Mar–Dom
+        </div>
+        <div className="flex flex-col justify-end p-5 py-14 md:p-14" style={{ background: C.mostaza, color: C.tinta }}>
+          <h2 className={`${titulo} text-[clamp(3.6rem,7vw,6.4rem)] leading-[0.86]`}>{direccion}</h2>
+          <p className="mt-5 text-[19px] leading-relaxed">
+            Lunes a sábado, de 10:00 a 20:00.
             <br />
-            <em style={{ color: C.brass }}>10:00 a 20:00</em>
+            Domingos descansamos.
           </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Av.+Brasil+2450+Lima"
+            target="_blank"
+            rel="noreferrer"
+            className="mt-8 flex min-h-14 items-center justify-center gap-2.5 rounded-lg px-7 text-[17px] font-semibold md:self-start"
+            style={{ background: C.tinta, color: C.porcelana }}
+          >
+            <MapPin className="size-5" aria-hidden /> Cómo llegar
+          </a>
         </div>
       </section>
 
-      <DemoCredits dark />
+      <DemoCredits />
 
       <PagoSimulado
         open={pagando}

@@ -7,6 +7,8 @@ import sharp from "sharp";
 const demo = process.argv[2] ?? "discoteca";
 const base = process.argv[3] ?? "http://localhost:3000";
 
+const sinBarra = "body > div > div.sticky:first-child, .sticky.top-0.z-\\[70\\] { display: none !important; }";
+
 // Qué se captura de cada demo: [archivo, ancho, alto, preparar la página]
 const tomas = {
   discoteca: [
@@ -21,6 +23,23 @@ const tomas = {
       },
     ],
     ["discoteca-pc", "pc", async () => {}],
+  ],
+  barberia: [
+    ["navaja-inicio", "movil", async () => {}],
+    [
+      "navaja-menu",
+      "movil",
+      async (p) => p.locator("#cortes ul").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 16)),
+    ],
+    [
+      "navaja-dueno",
+      "pc",
+      async (p) => {
+        await p.goto(p.url() + "/dueno");
+        await p.waitForLoadState("networkidle");
+        await p.addStyleTag({ content: sinBarra });
+      },
+    ],
   ],
 };
 if (!tomas[demo]) throw new Error(`No hay capturas definidas para "${demo}". Agrégalas en scripts/capturas-portada.mjs.`);
@@ -38,7 +57,7 @@ for (const [archivo, equipo, preparar] of tomas[demo]) {
   const pagina = await (await navegador.newContext({ ...opciones, reducedMotion: "reduce" })).newPage();
   await pagina.goto(`${base}/demos/${demo}`);
   await pagina.waitForLoadState("networkidle");
-  await pagina.addStyleTag({ content: "body > div > div.sticky:first-child, .sticky.top-0.z-\\[70\\] { display: none !important; }" });
+  await pagina.addStyleTag({ content: sinBarra });
   await preparar(pagina);
   await pagina.waitForTimeout(900);
   const [w, h] = salida[equipo];

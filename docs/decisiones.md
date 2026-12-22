@@ -247,3 +247,16 @@ El 19 de diciembre de 2026 Piers notó que el fondo de Vie 18 y Mié 31 casi no 
 | 126 | Fondo | La foto desenfocada se queda como textura y detrás del flyer va un resplandor quieto del color del Evento, con intensidad calculada a partir del color (OKLCH), no a mano. Centrado en el flyer, sin pasar detrás del texto; cambia de color solo con la ola, sin sumar un momento de animación (104). CSS puro, sin versión aparte para celulares lentos. Una prueba mide la saturación junto al flyer en los 4 Eventos. Solo la portada: la Vista del dueño la decide el #9. El script de fotos no se toca (amplía la 59) |
 | 127 | Link por Evento | `export const instant = false` en `[evento]/page.tsx`: entre Eventos se cambia sin navegar (`replaceState`) y nadie llega a esas rutas con un link interno, así que un `<Suspense>` con carga parecida al flyer no lo vería ningún usuario. Cierra la Insight del #25 |
 | 128 | Orden | El fondo (#31) va antes del #7 por ser un defecto de la 59, no una idea nueva; la Insight (#32) va junto al #13 (ajusta la 123) |
+
+## Ronda 19: fotografías reales en las tres Demos (grill-with-docs)
+
+El 22 de diciembre de 2026 Piers vio una portada 3D («La cuadra») y una Demo de tienda de parlantes, y pidió volver a lo anterior: quiere mejorar las páginas de los tres negocios con fotografías reales en HD, sin dibujos y sin números que suben o bajan.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 129 | Portada 3D y tienda | Descartadas de la web. Quedan guardadas en la rama local `feat/rediseno-la-cuadra` |
+| 130 | Fotos | Solo fotografías reales, de Unsplash y Pexels, sin marcas ajenas a la vista. Claude las busca y descarga (cambia la regla de `CREDITOS.md`). Broaster: pollo de cerca con luz cálida y fondo oscuro. Barbería: cortes y barberos reales. Discoteca: gente bailando, DJ y luces, a todo color |
+| 131 | Alcance | Se rediseña lo visual (portada, carta o cortes, fotos, textos). La compra, la reserva, el Pase y el Modo puerta no se tocan |
+| 132 | Números | Ninguna cifra se anima, ni en la portada ni en la Vista del dueño: cambian al instante (reemplaza a la 112). Las ventas de ejemplo siguen llegando solas (113) |
+| 133 | Orden | Barbería → broaster → discoteca. Cada una se le muestra a Piers en local antes de seguir con la otra (reemplaza el orden de la 81) |
+| 134 | Navaja & Co. | «Pide el corte por su foto»: verde de botella, porcelana y mostaza; Sofia Sans Extra Condensed en títulos. Se puede empezar por el corte o por el barbero. Atiende de lunes a sábado, como ya decía la reserva |

@@ -71,3 +71,11 @@ test("los controles de la discoteca miden 44 px o más en celular: portada, hoja
   await page.waitForTimeout(600);
   expect(await controlesChicos(page), "Pase").toEqual([]);
 });
+
+test("los controles de la barbería miden 44 px o más en celular", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "La regla es para celular (calidad-visual.md); en PC el puntero es fino.");
+  await irA(page, "/demos/barberia", { reposo: 500 });
+  expect(await controlesChicos(page)).toEqual([]);
+  await irA(page, "/demos/barberia/dueno", { reposo: 500 });
+  expect(await controlesChicos(page)).toEqual([]);
+});

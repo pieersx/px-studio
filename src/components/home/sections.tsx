@@ -40,7 +40,7 @@ export function Marquee() {
 // Celular, navegador y leyenda de cada demo. Se generan con bun run capturas:portada <demo> (decisión 72).
 const capturas: Record<string, { movil: string; pc: string; leyenda: string }> = {
   brosteria: { movil: "brosteria-carta", pc: "brosteria-dueno", leyenda: "Carta con fotos y carrito + Vista del dueño" },
-  barberia: { movil: "barberia-menu", pc: "barberia-dueno", leyenda: "Menú de cortes y reserva + Vista del dueño" },
+  barberia: { movil: "navaja-menu", pc: "navaja-dueno", leyenda: "Menú de cortes y reserva + Vista del dueño" },
   discoteca: { movil: "discoteca-plano", pc: "discoteca-pc", leyenda: "Plano de Boxes + versión PC" },
 };
 

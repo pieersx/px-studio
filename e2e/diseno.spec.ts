@@ -2,11 +2,19 @@ import { expect, test, type Page } from "@playwright/test";
 import { irA, pagarConYape } from "./ayudantes";
 
 // Decisión 63: ningún texto se sale de su caja ni pisa a otro, en Android, iPhone y PC.
-const rutas = ["/", "/demos/discoteca", "/demos/discoteca/dueno", "/demos/discoteca/puerta", "/demos/brosteria", "/demos/barberia"];
+const rutas = [
+  "/",
+  "/demos/discoteca",
+  "/demos/discoteca/dueno",
+  "/demos/discoteca/puerta",
+  "/demos/brosteria",
+  "/demos/barberia",
+  "/demos/barberia/dueno",
+];
 
 // Revisa toda la página: textos que se salen de su caja, de su contenedor o de la pantalla, y textos encimados.
 // Incluye los textos decorativos (aria-hidden), como el título del flyer, y los dibujados con CSS (::before y
-// ::after, como los dígitos que ruedan en la Vista del dueño): también se ven.
+// ::after): también se ven.
 // dentroDe: un selector para revisar solo esa parte de la página (por defecto, toda, o la hoja abierta).
 async function textosConProblemas(page: Page, dentroDe?: string) {
   return page.evaluate((dentroDe) => {
@@ -107,16 +115,27 @@ test("sin textos desbordados ni encimados en el Modo puerta con un resultado en 
   }
 });
 
-// Ticket #23: las cifras de la Vista del dueño se revisan también a mitad de la vuelta de sus dígitos.
-test("sin textos desbordados ni encimados en la Vista del dueño mientras ruedan las cifras", async ({ page }) => {
-  await page.clock.install();
-  await irA(page, "/demos/discoteca/dueno", { conMovimiento: true });
-  // Llega una Venta simulada y se mide apenas aparece: la vuelta de los dígitos es una transición CSS de 0,9 s
-  // en tiempo real (el reloj falso solo adelanta los temporizadores de la página).
-  await page.clock.fastForward(10_400);
-  await expect(page.getByRole("region", { name: "Últimas ventas" }).getByText("Ejemplo")).toBeVisible();
-  // Solo las cifras: con el reloj falso, la animación de entrada de la lista (Motion) queda a medias.
-  expect(await textosConProblemas(page, "dl")).toEqual([]);
+// Los días de la reserva se deslizan de lado: si su caja no se encoge, empuja la tarjeta fuera de la pantalla del celular.
+test("sin textos desbordados en los 4 pasos de la reserva de la barbería", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-21T12:00:00"));
+  await irA(page, "/demos/barberia", { reposo: 500 });
+  const reserva = page.locator("#reserva");
+  const revisar = async (paso: string) => {
+    await expect(reserva.getByRole("heading", { name: paso })).toBeVisible();
+    await page.waitForTimeout(600);
+    expect(await textosConProblemas(page, "#reserva"), paso).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), paso).toBe(0);
+    const { x, width } = (await reserva.getByRole("heading", { name: paso }).locator("../..").boundingBox())!;
+    expect(x + width, `${paso}: la tarjeta cabe`).toBeLessThanOrEqual(page.viewportSize()!.width);
+  };
+  await revisar("Elige tu corte");
+  await reserva.getByRole("button", { name: /Mullet moderno/ }).click();
+  await revisar("Elige barbero");
+  await reserva.getByRole("button", { name: /José/ }).click();
+  await revisar("Elige día y hora");
+  await reserva.locator('[role="radio"][aria-label]:not([disabled])').first().click();
+  await reserva.getByRole("button", { name: "Continuar" }).click();
+  await revisar("Confirma");
 });
 
 test("sin textos encimados en las hojas de la discoteca: compra, Box y Pase", async ({ page }) => {
