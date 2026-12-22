@@ -144,6 +144,20 @@ export const fotosDePista = [
   { foto: "/demos/discoteca/pista-brazos.webp", alt: "La pista llena, con los brazos arriba" },
 ];
 
+/** Datos del local, de ejemplo: ni la dirección ni el usuario de Instagram existen (decisión 142). */
+export const local = {
+  direccion: "Jr. La Órbita 123, Barranco",
+  referencia: "A dos cuadras de la plaza, con paradero de taxis en la puerta",
+  mapa: "https://www.google.com/maps/search/?api=1&query=Plaza+de+Barranco+Lima",
+  instagram: "@orbita.ejemplo",
+  horario: [
+    { dia: "Viernes y sábados", horas: "De 10 p. m. a 5 a. m." },
+    { dia: "Víspera de feriado", horas: "De 10 p. m. a 6 a. m." },
+    { dia: "Boxes", horas: "Se guardan hasta las 12:30 a. m." },
+  ],
+  ingreso: ["Mayores de 18 años, con DNI físico", "Tu Pase con QR, en el celular o impreso", "La Entrada General vale hasta la 1 a. m."],
+};
+
 export const NOCHE_INICIAL = "neon";
 
 export const nochePorSlug = (slug: string) => noches.find((n) => n.slug === slug);

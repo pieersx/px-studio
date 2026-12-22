@@ -41,6 +41,7 @@ Fotos usadas en las Demos con licencias que permiten uso comercial. CC BY exige 
 | `demos/discoteca/pista-baile.webp` | Chica bailando de espaldas | Nereid Ndreu | Unsplash | https://unsplash.com/photos/5F1dhADm__o |
 | `demos/discoteca/pista-amigas.webp` | Dos amigas | Abstral Official | Unsplash | https://unsplash.com/photos/S0kXv-fo920 |
 | `demos/discoteca/pista-brazos.webp` | Pista con los brazos arriba | Samuel Regan-Asante | Unsplash | https://unsplash.com/photos/Bua93GE7agY |
+| `demos/discoteca/pie-luces.webp` | Siluetas frente a las luces naranjas | Krys Amon | Unsplash | https://unsplash.com/photos/vn8Falk7JbU |
 | `demos/discoteca/box-bengalas.webp` | Botellas con bengalas en alto | Shalom Ejiofor | Unsplash | https://unsplash.com/photos/OJy7bvww7Xc |
 | `demos/barberia/portada.webp` | Peinado clásico con talco | André Reis | Unsplash | https://unsplash.com/photos/z0Cyh9nGLFY |
 | `demos/barberia/taper.webp` | Retrato de perfil con chaqueta de cuero | Teodora Popa Photographer | Unsplash | https://unsplash.com/photos/znf0BA8SDU4 |
