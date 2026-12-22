@@ -22,6 +22,7 @@ import {
   type Noche,
   type TipoEntrada,
   type Venta,
+  type Encuadre,
   type Zona,
 } from "./data";
 import { Cabecera, SECCIONES } from "./cabecera";
@@ -308,7 +309,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
   const [menu, setMenu] = useState(false);
   const [tipoEntrada, setTipoEntrada] = useState<TipoEntrada>("general");
   const [cantidad, setCantidad] = useState(2);
-  const [zona, setZona] = useState<"todo" | Zona>("todo");
+  const [zona, setZona] = useState<Encuadre>("todo");
   const [boxElegido, setBoxElegido] = useState<Box | null>(null);
   const [pedido, setPedido] = useState<Pedido | null>(null);
   const [pase, setPase] = useState<Pase | null>(null);
@@ -395,7 +396,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
   }
 
   // Al cambiar de zona se suelta el Box: la vista va a la zona, no al Box anterior.
-  function verZona(z: "todo" | Zona) {
+  function verZona(z: Encuadre) {
     setZona(z);
     setBoxElegido(null);
   }

@@ -140,8 +140,8 @@ export const fotosDePista = [
   { foto: "/demos/discoteca/pista-amigos.webp", alt: "Cuatro amigos posan bajo la luz fucsia" },
   { foto: "/demos/discoteca/pista-bengalas.webp", alt: "Botellas con bengalas en alto entre la gente" },
   { foto: "/demos/discoteca/pista-baile.webp", alt: "Una chica baila de espaldas bajo luces celestes" },
+  { foto: "/demos/discoteca/pista-dj.webp", alt: "El DJ mezcla en la cabina, a contraluz de los neones" },
   { foto: "/demos/discoteca/pista-amigas.webp", alt: "Dos amigas sonríen con un trago en la mano" },
-  { foto: "/demos/discoteca/pista-brazos.webp", alt: "La pista llena, con los brazos arriba" },
 ];
 
 /** Datos del local, de ejemplo: ni la dirección ni el usuario de Instagram existen (decisión 142). */
@@ -179,6 +179,8 @@ export function textoSobre(hex: string) {
 
 export type Nivel = "silver" | "gold" | "black";
 export type Zona = "pista" | "mezzanine" | "terraza";
+/** Lo que encuadra el Plano: una zona o el local completo. */
+export type Encuadre = "todo" | Zona;
 
 // El Box se separa pagando el adelanto por la web; el resto del precio se paga en el local.
 // color: el del nivel en el Plano. Ninguno repite el color de un Evento: el Box elegido se pinta con ese (decisión 67).

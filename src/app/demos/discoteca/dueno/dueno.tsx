@@ -20,7 +20,7 @@ import {
   type Noche,
   type PaseUsado,
   type Venta,
-  type Zona,
+  type Encuadre,
 } from "../data";
 import { ChipsDeEvento } from "../chips";
 import { FlyerChico } from "../flyer";
@@ -106,8 +106,10 @@ function VentasPorFlyer({ enVivo, elegida, onElegir }: { enVivo: Venta[]; elegid
 
 /** El mismo Plano de la portada, pero aquí se tocan los Boxes separados: quién viene y cuánto falta cobrarle. */
 function BoxesDeLaNoche({ noche, ventas, ocupados }: { noche: Noche; ventas: Venta[]; ocupados: Set<string> }) {
-  const [zona, setZona] = useState<"todo" | Zona>("todo");
-  const [box, setBox] = useState<Box | null>(null);
+  const [zona, setZona] = useState<Encuadre>("todo");
+  // El Box abierto es de una noche: al cambiar de Evento se suelta, sin volver a montar el Plano (y su 3D).
+  const [abierto, setAbierto] = useState<{ noche: string; box: Box } | null>(null);
+  const box = abierto?.noche === noche.id ? abierto.box : null;
   const [estados, setEstados] = useState<{ clave: string; valor: Record<string, EstadoBox> }>({ clave: "-", valor: {} });
   // El Plano recibe el mismo objeto mientras no cambie ningún Box, para no volver a pintar la escena con cada venta.
   const clave = [...ocupados].sort().join();
@@ -133,11 +135,11 @@ function BoxesDeLaNoche({ noche, ventas, ocupados }: { noche: Noche; ventas: Ven
           zona={zona}
           onZona={(z) => {
             setZona(z);
-            setBox(null);
+            setAbierto(null);
           }}
           onElegir={(b) => {
             setZona(b.zona);
-            setBox(b);
+            setAbierto({ noche: noche.id, box: b });
           }}
           tocable={soloSeparados}
           ayuda="Toca un Box separado para ver quién viene"
@@ -290,7 +292,7 @@ export function DuenoDiscoteca() {
           </p>
         )}
 
-        <BoxesDeLaNoche key={noche.id} noche={noche} ventas={ventas} ocupados={ocupados} />
+        <BoxesDeLaNoche noche={noche} ventas={ventas} ocupados={ocupados} />
 
         <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_1.2fr]">
           <section className="rounded-[28px] border p-6" style={{ borderColor: C.line, background: C.card }} aria-label="Cupos">

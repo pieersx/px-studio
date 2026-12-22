@@ -83,10 +83,10 @@ export function Pie() {
         <div className="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/20 pt-6 text-[15px] text-white/80">
           <LogoOrbita />
           <p>Instagram: {local.instagram}</p>
-          <p>Pagas con Yape, Plin o tarjeta</p>
+          <p>Pagas con Yape o tarjeta</p>
         </div>
         <p className="mt-6 text-center text-[13px] text-white/70">
-          Órbita es un local inventado. Su dirección es de ejemplo y el botón de WhatsApp abre el chat de PX Studio.
+          Órbita es un local inventado. La dirección y el Instagram son de ejemplo, y el botón de WhatsApp abre el chat de PX Studio.
         </p>
         <DemoCredits dark />
       </div>

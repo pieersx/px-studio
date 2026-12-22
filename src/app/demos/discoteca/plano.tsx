@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { niveles, plano, zonas, type Box, type Noche, type Zona } from "./data";
+import { niveles, plano, zonas, type Box, type Noche, type Encuadre, type Zona } from "./data";
 
 // El Plano se ve en 3D (decisión 141, plano-3d.tsx). Este dibujo isométrico en SVG (decisión 50) es su respaldo: se ve
 // mientras el 3D carga y se queda en equipos sin gráficos, lentos, con ahorro de datos o con movimiento reducido.
@@ -12,9 +12,9 @@ const Plano3D = dynamic(() => import("./plano-3d"), { ssr: false });
 export type EstadoBox = "libre" | "apartado" | "ocupado";
 
 // Un Box libre lleva el color de su nivel (niveles en data.ts); los demás estados, el suyo, en el Box y en la leyenda.
-const ESTADOS_CON_COLOR = {
+export const ESTADOS_CON_COLOR = {
   apartado: { color: "#21D4FD", leyenda: "Alguien está pagando" },
-  ocupado: { color: "#2E2E2E", leyenda: "Separado" },
+  ocupado: { color: "#4A4650", leyenda: "Separado" },
 } satisfies Record<Exclude<EstadoBox, "libre">, { color: string; leyenda: string }>;
 
 /** Lo que un lector de pantalla dice de un Box, igual en el dibujo y en el 3D. */
@@ -98,14 +98,14 @@ function Rotulo({ gx, gy, z = 0, children, color = "#8a8a8a" }: { gx: number; gy
 const ELEVACION: Record<Zona, number> = { pista: 0, mezzanine: 22, terraza: 0 };
 
 // Encuadres por zona: rectángulos de la rejilla que el zoom muestra completos.
-const ENCUADRE: Record<"todo" | Zona, [number, number, number, number]> = {
+const ENCUADRE: Record<Encuadre, [number, number, number, number]> = {
   todo: [0.6, 12.2, 0, 12.4],
   pista: [1, 9.2, 1.6, 8.8],
   mezzanine: [9, 12, 1.2, 9.2],
   terraza: [1.2, 8.8, 9, 12.2],
 };
 
-function viewBox(z: "todo" | Zona) {
+function viewBox(z: Encuadre) {
   const [x0, x1, y0, y1] = ENCUADRE[z];
   const esquinas = [iso(x0, y0, 40), iso(x1, y0, 40), iso(x1, y1, 0), iso(x0, y1, 0)];
   const xs = esquinas.map((p) => p[0]);
@@ -207,8 +207,8 @@ export function Plano({
   noche: Noche;
   estados: Record<string, EstadoBox>;
   elegido: string | null;
-  zona: "todo" | Zona;
-  onZona: (z: "todo" | Zona) => void;
+  zona: Encuadre;
+  onZona: (z: Encuadre) => void;
   onElegir: (b: Box) => void;
   /** Qué Boxes responden al toque: en la portada, los libres; en la Vista del dueño, los separados. */
   tocable?: (estado: EstadoBox) => boolean;
@@ -260,7 +260,7 @@ export function Plano({
     // En celular el local llega a los bordes de la pantalla (-mx-5); los textos guardan su margen.
     <div className="-mx-5 sm:mx-0">
       <div className="flex gap-2 overflow-x-auto px-5 pb-1 sm:px-0" role="group" aria-label="Acercar una zona del Plano">
-        {([{ id: "todo", nombre: "Todo el local" }, ...zonas] as { id: "todo" | Zona; nombre: string }[]).map((z) => (
+        {([{ id: "todo", nombre: "Todo el local" }, ...zonas] as { id: Encuadre; nombre: string }[]).map((z) => (
           <button
             key={z.id}
             type="button"

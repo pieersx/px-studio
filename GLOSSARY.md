@@ -174,6 +174,10 @@ _Avoid_: Garantía, seña, depósito
 El mapa del local donde el Usuario final ve la pista, la barra y la cabina, y elige un Box tocándolo.
 _Avoid_: Mapa de mesas, layout, croquis
 
+**Cartelera**:
+Los Flyers de los próximos Eventos entre fotos de la pista, en la página de la discoteca. Tocar un Flyer abre su Evento.
+_Avoid_: Muro, galería, feed
+
 **Corte**:
 Un servicio de la barbería con nombre propio (taper fade, low fade…), foto, precio y duración.
 _Avoid_: Estilo, servicio de corte

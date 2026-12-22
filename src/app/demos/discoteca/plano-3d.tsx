@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef } from "react";
-import { niveles, plano, textoSobre, type Box, type Noche, type Zona } from "./data";
-import { etiquetaDeBox, type EstadoBox } from "./plano";
+import { niveles, plano, textoSobre, type Box, type Noche, type Encuadre } from "./data";
+import { ESTADOS_CON_COLOR, etiquetaDeBox, type EstadoBox } from "./plano";
 import { crearEscena, type EscenaDelPlano } from "./plano-escena";
 
 // El Plano en 3D (decisión 141). El lienzo solo se mira y se gira: lo que se toca son botones de verdad encima de cada Box,
@@ -23,7 +23,7 @@ export default function Plano3D({
   noche: Noche;
   estados: Record<string, EstadoBox>;
   elegido: string | null;
-  zona: "todo" | Zona;
+  zona: Encuadre;
   tocable: (estado: EstadoBox) => boolean;
   onElegir: (b: Box) => void;
   onListo: () => void;
@@ -118,13 +118,7 @@ export default function Plano3D({
         const estado = estados[b.id] ?? "libre";
         const activo = elegido === b.id;
         const puede = tocable(estado);
-        const color = activo
-          ? "var(--acento)"
-          : estado === "libre"
-            ? niveles[b.nivel].color
-            : estado === "apartado"
-              ? "#21D4FD"
-              : "#1d1b22";
+        const colorDeEstado = estado === "libre" ? niveles[b.nivel].color : ESTADOS_CON_COLOR[estado].color;
         return (
           <button
             key={b.id}
@@ -139,15 +133,12 @@ export default function Plano3D({
             aria-pressed={activo}
             aria-disabled={!puede}
             tabIndex={puede ? 0 : -1}
-            onClick={() => !arrastre.current?.movido && elegirSiSePuede(b)}
+            // `detail` es 0 cuando se activa con el teclado: ahí no cuenta si antes se giró el local.
+            onClick={(e) => (e.detail === 0 || !arrastre.current?.movido) && elegirSiSePuede(b)}
             className={`absolute top-0 left-0 grid place-items-center rounded-full font-display leading-none shadow-[0_2px_10px_rgba(0,0,0,0.6)] transition-[width,height,font-size] duration-300 ${cerca ? "size-11 text-[20px]" : "size-7 text-[14px] lg:size-9 lg:text-[17px]"} ${activo ? "outline-3 outline-white" : "focus-visible:outline-4 focus-visible:outline-white"}`}
             style={{
-              background: color,
-              color: activo
-                ? "var(--acento-fg)"
-                : estado === "ocupado"
-                  ? "#b5b5b5"
-                  : textoSobre(estado === "libre" ? niveles[b.nivel].color : "#21D4FD"),
+              background: activo ? "var(--acento)" : colorDeEstado,
+              color: activo ? "var(--acento-fg)" : textoSobre(colorDeEstado),
             }}
           >
             {b.id}
