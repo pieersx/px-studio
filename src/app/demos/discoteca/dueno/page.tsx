@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DemoBar } from "@/components/demos/demo-bar";
 import { generalSans, tanker } from "../fuentes";
+import "../orbita.css";
 import { DuenoDiscoteca } from "./dueno";
 
 export const metadata: Metadata = { title: "Vista del dueño · Órbita" };
