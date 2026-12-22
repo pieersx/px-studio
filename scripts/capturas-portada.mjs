@@ -12,17 +12,15 @@ const sinBarra = "body > div > div.sticky:first-child, .sticky.top-0.z-\\[70\\] 
 // Qué se captura de cada demo: [archivo, ancho, alto, preparar la página]
 const tomas = {
   discoteca: [
-    ["discoteca-inicio", "movil", async () => {}],
+    ["orbita-inicio", "movil", async () => {}],
     [
-      "discoteca-plano",
+      "orbita-cartelera",
       "movil",
       async (p) => {
-        await p.getByRole("button", { name: "Pista", exact: true }).click();
-        // El Plano queda al centro de la pantalla, con el título del bloque arriba.
-        await p.locator("#boxes").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 170));
+        await p.locator("#titulo-cartelera").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 110));
       },
     ],
-    ["discoteca-pc", "pc", async () => {}],
+    ["orbita-pc", "pc", async () => {}],
   ],
   brosteria: [
     ["don-lucho-inicio", "movil", async () => {}],

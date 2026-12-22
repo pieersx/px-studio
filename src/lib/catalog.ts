@@ -3,6 +3,8 @@
 
 export type Demo = {
   slug: string;
+  /** Captura en celular para la portada (bun run capturas:portada). Va escrita aquí porque su nombre cambia al renovarla. */
+  captura: string;
   rubro: string;
   nombre: string;
   resumen: string;
@@ -19,6 +21,7 @@ export type Demo = {
 export const demos: Demo[] = [
   {
     slug: "brosteria",
+    captura: "/home/don-lucho-inicio.webp",
     rubro: "Brostería · Pollería",
     nombre: "Don Lucho Broaster",
     resumen: "Carta con fotos, carrito, pago con Yape o tarjeta y seguimiento del pedido.",
@@ -32,6 +35,7 @@ export const demos: Demo[] = [
   },
   {
     slug: "barberia",
+    captura: "/home/navaja-inicio.webp",
     rubro: "Barbería · Salón",
     nombre: "Navaja & Co.",
     resumen: "Reserva en 4 pasos: servicio, barbero, día y hora. El cliente recibe la confirmación y el recordatorio.",
@@ -45,6 +49,7 @@ export const demos: Demo[] = [
   },
   {
     slug: "discoteca",
+    captura: "/home/orbita-inicio.webp",
     rubro: "Discoteca · Lounge",
     nombre: "Órbita",
     resumen:
