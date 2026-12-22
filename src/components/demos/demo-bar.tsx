@@ -47,7 +47,7 @@ export function DemoBar({ rubro, slug, vista }: { rubro: string; slug: string; v
 export function DemoCredits({ dark = false }: { dark?: boolean }) {
   return (
     <p className={`px-5 py-8 text-center text-[12px] ${dark ? "text-white/60" : "text-black/60"}`}>
-      Demo de PX Studio con datos de ejemplo. Fotos de Unsplash y Creative Commons:{" "}
+      Demo de PX Studio con datos de ejemplo. Fotos de Unsplash:{" "}
       <a
         className="underline underline-offset-2"
         href="https://github.com/pieersx/px-studio/blob/main/CREDITOS.md"

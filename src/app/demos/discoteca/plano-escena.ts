@@ -37,10 +37,10 @@ import {
   WebGLRenderer,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { niveles, plano, type Box, type Noche, type Zona } from "./data";
-import type { EstadoBox } from "./plano";
+import { niveles, plano, type Box, type Noche, type Encuadre, type Zona } from "./data";
+import { ESTADOS_CON_COLOR, type EstadoBox } from "./plano";
 
-export type VistaDelPlano = "todo" | Zona | Box;
+export type VistaDelPlano = Encuadre | Box;
 export type EscenaDelPlano = {
   ver: (vista: VistaDelPlano) => void;
   poner: (estados: Record<string, EstadoBox>, elegido: string | null) => void;
@@ -55,7 +55,7 @@ export type EscenaDelPlano = {
 
 const ALTURA: Record<Zona, number> = { pista: 0, mezzanine: 0.95, terraza: 0 };
 /** Centro y radio de lo que muestra cada vista. */
-const VISTAS: Record<"todo" | Zona, [number, number, number, number]> = {
+const VISTAS: Record<Encuadre, [number, number, number, number]> = {
   todo: [5.9, 0.7, 5.7, 7.1],
   pista: [5, 0.5, 5, 4.7],
   mezzanine: [10.4, 1, 5.2, 4.2],
@@ -65,8 +65,6 @@ const GIRO = 0.62; // ángulo de partida, desde el frente de la cabina
 const GIRO_MAX = 0.85;
 const ALZADA = 0.62;
 const FOV = 30;
-const SEPARADO = "#4a4650";
-const PAGANDO = "#21D4FD";
 
 /** Números al azar pero siempre iguales: el público no cambia de sitio en cada visita. */
 function azar(semilla: number) {
@@ -478,7 +476,14 @@ export function crearEscena(
 
   function pintarBoxes() {
     for (const p of puestos) {
-      const color = p.estado === "ocupado" ? SEPARADO : p.elegido ? acento : p.estado === "apartado" ? PAGANDO : niveles[p.box.nivel].color;
+      const color =
+        p.estado === "ocupado"
+          ? ESTADOS_CON_COLOR.ocupado.color
+          : p.elegido
+            ? acento
+            : p.estado === "apartado"
+              ? ESTADOS_CON_COLOR.apartado.color
+              : niveles[p.box.nivel].color;
       p.tela.color.set(color).multiplyScalar(p.estado === "ocupado" ? 0.6 : 0.85);
       p.borde.color.set(color).multiplyScalar(p.estado === "ocupado" ? 0.35 : 1.4);
       p.suelo.color.set(color);
@@ -531,7 +536,7 @@ export function crearEscena(
     bola.rotation.y = t * 0.5;
     focoPista.intensity = 52 + Math.sin(t * 3.1) * 12;
     for (const p of puestos) {
-      if (p.estado === "apartado") p.borde.color.set(PAGANDO).multiplyScalar(0.8 + Math.sin(t * 5) * 0.6);
+      if (p.estado === "apartado") p.borde.color.set(ESTADOS_CON_COLOR.apartado.color).multiplyScalar(0.8 + Math.sin(t * 5) * 0.6);
       punto.set(p.box.gx, ALTURA[p.box.zona] + 1.02 * p.escala, p.box.gy).project(camera);
       opciones.alPintar(p.box.id, ((punto.x + 1) / 2) * ancho, ((1 - punto.y) / 2) * alto);
     }
@@ -543,8 +548,8 @@ export function crearEscena(
   let tiempo = 0;
   let lentos = 0;
   let contados = 0;
-  function paso_(ms: number) {
-    cuadro = requestAnimationFrame(paso_);
+  function cuadroSiguiente(ms: number) {
+    cuadro = requestAnimationFrame(cuadroSiguiente);
     const dt = previo ? (ms - previo) / 1000 : 0.016;
     previo = ms;
     tiempo += Math.min(dt, 0.05);
@@ -628,7 +633,7 @@ export function crearEscena(
     andar(si) {
       cancelAnimationFrame(cuadro);
       previo = contados = lentos = 0;
-      if (si) cuadro = requestAnimationFrame(paso_);
+      if (si) cuadro = requestAnimationFrame(cuadroSiguiente);
     },
     cerrar() {
       cancelAnimationFrame(cuadro);
