@@ -123,8 +123,8 @@ test("sin textos desbordados en los 4 pasos de la reserva de la barbería", asyn
   const reserva = page.locator("#reserva");
   const revisar = async (paso: string) => {
     await expect(reserva.getByRole("heading", { name: paso })).toBeVisible();
-    await page.waitForTimeout(600);
-    expect(await textosConProblemas(page, "#reserva"), paso).toEqual([]);
+    // El paso entra con una transición corta: se mide cuando ya se asentó.
+    await expect.poll(() => textosConProblemas(page, "#reserva"), { message: paso }).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), paso).toBe(0);
     const { x, width } = (await reserva.getByRole("heading", { name: paso }).locator("../..").boundingBox())!;
     expect(x + width, `${paso}: la tarjeta cabe`).toBeLessThanOrEqual(page.viewportSize()!.width);

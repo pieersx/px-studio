@@ -101,9 +101,9 @@ export const barberos = [
     name: "Kevin",
     spec: "Fades y taper",
     years: 7,
-    foto: "/demos/barberia/kevin.webp",
+    foto: "/demos/barberia/kevin-retrato.webp",
     cara: "/demos/barberia/kevin-cara.webp",
-    alt: "Kevin con la navaja y las tijeras en la mano",
+    alt: "Kevin de delantal, mirando a la cámara",
   },
   {
     id: "jose",

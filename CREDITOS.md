@@ -40,7 +40,7 @@ Fotos usadas en las Demos con licencias que permiten uso comercial. CC BY exige 
 | `demos/discoteca/pista-bengalas.webp` | Botellas con bengalas | Shalom Ejiofor | Unsplash | https://unsplash.com/photos/CphBt_efS04 |
 | `demos/discoteca/pista-baile.webp` | Chica bailando de espaldas | Nereid Ndreu | Unsplash | https://unsplash.com/photos/5F1dhADm__o |
 | `demos/discoteca/pista-amigas.webp` | Dos amigas | Abstral Official | Unsplash | https://unsplash.com/photos/S0kXv-fo920 |
-| `demos/discoteca/pista-brazos.webp` | Pista con los brazos arriba | Samuel Regan-Asante | Unsplash | https://unsplash.com/photos/Bua93GE7agY |
+| `demos/discoteca/pista-dj.webp` | DJ mezclando en la cabina | Aleksandr Popov | Unsplash | https://unsplash.com/photos/tnfmwaj-nuo |
 | `demos/discoteca/pie-luces.webp` | Siluetas frente a las luces naranjas | Krys Amon | Unsplash | https://unsplash.com/photos/vn8Falk7JbU |
 | `demos/discoteca/box-bengalas.webp` | Botellas con bengalas en alto | Shalom Ejiofor | Unsplash | https://unsplash.com/photos/OJy7bvww7Xc |
 | `demos/barberia/portada.webp` | Peinado clásico con talco | André Reis | Unsplash | https://unsplash.com/photos/z0Cyh9nGLFY |
@@ -53,8 +53,8 @@ Fotos usadas en las Demos con licencias que permiten uso comercial. CC BY exige 
 | `demos/barberia/buzz.webp` | Nuca con chompa mostaza | GN Group | Unsplash | https://unsplash.com/photos/1FvgDPKNOUw |
 | `demos/barberia/diseno.webp` | Diseño a navaja | Amritpal Singh | Unsplash | https://unsplash.com/photos/wE-GAKR9WaY |
 | `demos/barberia/barba.webp` | Barba a tijera | Mr Shave | Unsplash | https://unsplash.com/photos/4k60yfGy7fU |
-| `demos/barberia/afeitado.webp` | Afeitado a navaja | Mitchell Orr | Unsplash | https://unsplash.com/photos/iDbTDUzQTxY |
-| `demos/barberia/kevin.webp` | Barbero con navaja y tijeras | Israel Velis | Unsplash | https://unsplash.com/photos/mjLq6EL8260 |
+| `demos/barberia/afeitado-navaja.webp` | Afeitado a navaja | Mitchell Orr | Unsplash | https://unsplash.com/photos/iDbTDUzQTxY |
+| `demos/barberia/kevin-retrato.webp` | Barbero mirando a cámara | Israel Velis | Unsplash | https://unsplash.com/photos/mjLq6EL8260 |
 | `demos/barberia/jose.webp` | Barbero de sombrero | Salah Regouane | Unsplash | https://unsplash.com/photos/8HkPnJhC5Ic |
 | `demos/barberia/andre.webp` | Barbero definiendo rizos | Obi | Unsplash | https://unsplash.com/photos/-sRVfY0f2d8 |
 | `demos/barberia/local.webp` | Sillones frente al espejo | T (@tanyabarrow) | Unsplash | https://unsplash.com/photos/fa0DqQ91dWU |
