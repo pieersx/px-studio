@@ -1,127 +1,130 @@
 "use client";
 
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { useLive } from "@/components/demos/live";
-import { C, KEY, estados, seed, type EstadoPedido, type Pedido } from "../data";
+import { C, KEY, estados, menu, pen, seed, titulo, type EstadoPedido, type Pedido } from "../data";
 
-const pen = (n: number) => `S/ ${n.toFixed(2)}`;
 const siguiente: Record<EstadoPedido, EstadoPedido | null> = { nuevo: "cocina", cocina: "camino", camino: "entregado", entregado: null };
 const accion: Record<EstadoPedido, string> = { nuevo: "A cocina", cocina: "Despachar", camino: "Entregado", entregado: "" };
+const vacio: Record<EstadoPedido, string> = {
+  nuevo: "Aquí caen los pedidos de la web.",
+  cocina: "Nada en el aceite.",
+  camino: "Ningún pedido en la calle.",
+  entregado: "Todavía no se entrega ninguno.",
+};
 
 export function DuenoBrosteria() {
   const { items: live, update, clear } = useLive<Pedido>(KEY);
   const pedidos = [...live.slice().reverse(), ...seed];
   const ventas = pedidos.reduce((a, p) => a + p.total, 0);
-  const kpis = [
-    ["Pedidos hoy", String(pedidos.length)],
-    ["Ventas", pen(ventas)],
-    ["Ticket promedio", pen(ventas / pedidos.length)],
-    ["Por la web", `${live.length}`],
-  ];
 
   return (
-    <div className="min-h-screen font-display" style={{ background: "#F4EEE3", color: C.ink }}>
-      <div className="mx-auto max-w-7xl px-5 py-8">
+    <div className="min-h-screen" style={{ background: C.tostado, color: C.masa }}>
+      <div className="mx-auto max-w-[1360px] px-5 pt-8 pb-14 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-[12px] font-extrabold tracking-[0.18em] uppercase" style={{ color: C.brown }}>
-              Vista del dueño · hoy
-            </p>
-            <h1 className="mt-1 text-[clamp(2rem,5vw,3.2rem)] leading-none font-extrabold tracking-tight">Pedidos en vivo</h1>
-          </div>
+          <h1 className={`${titulo} text-[clamp(2.7rem,5.6vw,5rem)] leading-[0.9]`}>Pedidos de hoy</h1>
           <button
             onClick={clear}
-            className="flex min-h-11 items-center gap-2 rounded-full border-2 px-4 text-[14px] font-bold"
-            style={{ borderColor: C.line }}
+            className="flex min-h-11 items-center gap-2 rounded-full border-2 px-5 text-[15px] font-medium"
+            style={{ borderColor: `${C.arena}59` }}
           >
             <RotateCcw className="size-4" aria-hidden /> Reiniciar demo
           </button>
         </div>
 
-        <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {kpis.map(([k, v]) => (
-            <div key={k} className="rounded-3xl bg-white p-5">
-              <dt className="text-[13px] font-semibold" style={{ color: C.brown }}>
+        {/* Las cifras cambian al instante, sin animación (decisión 132). */}
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-4">
+          {[
+            ["Ventas", pen(ventas)],
+            ["Pedidos", String(pedidos.length)],
+            ["Ticket promedio", pen(ventas / pedidos.length)],
+            ["Llegaron por la web", String(live.length)],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <dt className="text-[16px]" style={{ color: C.arena }}>
                 {k}
               </dt>
-              <motion.dd
-                key={v}
-                initial={{ opacity: 0.3, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-1 text-[30px] font-extrabold tracking-tight tabular-nums"
-              >
-                {v}
-              </motion.dd>
+              <dd className={`${titulo} mt-1 text-[clamp(1.9rem,3.4vw,2.9rem)] leading-none tabular-nums`}>{v}</dd>
             </div>
           ))}
         </dl>
 
         {live.length === 0 && (
-          <p className="mt-6 rounded-3xl p-5 text-[15px] font-semibold" style={{ background: C.mustard }}>
+          <p className="mt-8 rounded-2xl p-5 text-[17px] font-medium" style={{ background: C.aji, color: C.tostado }}>
             Haz un pedido en la vista del cliente (otra pestaña) y aparecerá aquí al instante, sin recargar.
           </p>
         )}
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-10 grid gap-x-5 gap-y-10 md:grid-cols-2 xl:grid-cols-4">
           {estados.map((col) => {
             const lista = pedidos.filter((p) => p.estado === col.id);
             return (
-              <section key={col.id} aria-label={col.label} className="rounded-[28px] p-3" style={{ background: "#24120A0a" }}>
-                <h2 className="flex items-center justify-between px-2 py-2 text-[15px] font-extrabold">
-                  {col.label} <span className="rounded-full bg-white px-2.5 py-0.5 text-[13px] tabular-nums">{lista.length}</span>
+              <section key={col.id} aria-label={col.label}>
+                <h2 className={`${titulo} flex items-baseline justify-between text-[26px] leading-none`}>
+                  {col.label} <span className="tabular-nums">{lista.length}</span>
                 </h2>
-                <ul className="space-y-3">
+                {lista.length === 0 && (
+                  <p className="mt-4 text-[16px]" style={{ color: C.arena }}>
+                    {vacio[col.id]}
+                  </p>
+                )}
+                <ul className="mt-4 space-y-3">
                   <AnimatePresence initial={false}>
-                    {lista.map((p) => (
-                      <motion.li
-                        key={p.id}
-                        layout
-                        initial={{ opacity: 0, scale: 0.9, y: -10 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.9 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 28 }}
-                        className="rounded-3xl bg-white p-4"
-                        style={{ boxShadow: p.live && p.estado === "nuevo" ? `0 0 0 3px ${C.red}` : undefined }}
-                      >
-                        <div className="flex items-center justify-between text-[13px] font-semibold" style={{ color: C.brown }}>
-                          <span>
-                            #{p.id} · {p.hora}
-                          </span>
-                          {p.live && (
-                            <span
-                              className="rounded-full px-2 py-0.5 text-[11px] font-extrabold text-white uppercase"
-                              style={{ background: C.red }}
-                            >
-                              Web
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-1 text-[17px] font-extrabold">{p.cliente}</p>
-                        <p className="text-[13px] font-semibold" style={{ color: C.brown }}>
-                          {p.zona} · {p.pago}
-                        </p>
-                        <ul className="mt-2 text-[14px] font-medium">
-                          {p.items.map((it) => (
-                            <li key={it.name}>
-                              {it.q} × {it.name}
-                            </li>
-                          ))}
-                        </ul>
-                        <div className="mt-3 flex items-center justify-between">
-                          <span className="text-[17px] font-extrabold tabular-nums">{pen(p.total)}</span>
-                          {siguiente[p.estado] && p.live && (
-                            <button
-                              onClick={() => update(p.id, { estado: siguiente[p.estado]! })}
-                              className="flex min-h-10 items-center gap-1 rounded-full px-4 text-[13px] font-bold text-white"
-                              style={{ background: C.ink }}
-                            >
-                              {accion[p.estado]} <ArrowRight className="size-3.5" aria-hidden />
-                            </button>
-                          )}
-                        </div>
-                      </motion.li>
-                    ))}
+                    {lista.map((p) => {
+                      const nuevo = p.live && p.estado === "nuevo";
+                      return (
+                        <motion.li
+                          key={p.id}
+                          layout
+                          initial={{ opacity: 0, scale: 0.94 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.94 }}
+                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                          className="rounded-2xl p-4"
+                          style={{ background: nuevo ? C.aji : C.caoba, color: nuevo ? C.tostado : C.masa }}
+                        >
+                          <div className="flex items-baseline justify-between gap-3">
+                            <p className="min-w-0 text-[19px] font-semibold break-words">{p.cliente}</p>
+                            <p className="text-[16px] tabular-nums">{p.hora}</p>
+                          </div>
+                          <p className="text-[15px]" style={{ color: nuevo ? C.tostado : C.arena }}>
+                            {p.zona},{" "}
+                            {p.pago === "Efectivo" ? "paga en efectivo" : `pagado con ${p.pago === "Tarjeta" ? "tarjeta" : p.pago}`}
+                          </p>
+                          <ul className="mt-3 space-y-2">
+                            {p.items.map((it) => {
+                              const plato = menu.find((m) => m.name === it.name);
+                              return (
+                                <li key={it.name} className="flex items-center gap-3 text-[16px] font-medium">
+                                  {plato && (
+                                    <span className="relative block size-13 shrink-0 overflow-hidden rounded-xl">
+                                      <Image src={plato.img} alt="" fill sizes="52px" className="object-cover" />
+                                    </span>
+                                  )}
+                                  <span>
+                                    {it.q} × {it.name}
+                                  </span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                          <div className="mt-4 flex min-h-11 items-center justify-between gap-3">
+                            <span className={`${titulo} text-[22px] leading-none tabular-nums`}>{pen(p.total)}</span>
+                            {siguiente[p.estado] && p.live && (
+                              <button
+                                onClick={() => update(p.id, { estado: siguiente[p.estado]! })}
+                                className="min-h-11 rounded-full px-5 text-[16px] font-semibold"
+                                style={nuevo ? { background: C.tostado, color: C.masa } : { background: C.aji, color: C.tostado }}
+                              >
+                                {accion[p.estado]}
+                              </button>
+                            )}
+                          </div>
+                        </motion.li>
+                      );
+                    })}
                   </AnimatePresence>
                 </ul>
               </section>

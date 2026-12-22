@@ -24,6 +24,28 @@ const tomas = {
     ],
     ["discoteca-pc", "pc", async () => {}],
   ],
+  brosteria: [
+    ["don-lucho-inicio", "movil", async () => {}],
+    [
+      "don-lucho-carta",
+      "movil",
+      async (p) => {
+        // Sin la barra de la demo, las categorías se pegan al borde de arriba.
+        await p.addStyleTag({ content: "nav.sticky { top: 0 !important; }" });
+        await p.getByRole("button", { name: "Agregar Broaster x6" }).click();
+        await p.locator("#carta-broaster").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 40));
+      },
+    ],
+    [
+      "don-lucho-dueno",
+      "pc",
+      async (p) => {
+        await p.goto(p.url() + "/dueno");
+        await p.waitForLoadState("networkidle");
+        await p.addStyleTag({ content: sinBarra });
+      },
+    ],
+  ],
   barberia: [
     ["navaja-inicio", "movil", async () => {}],
     [

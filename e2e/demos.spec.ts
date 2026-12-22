@@ -36,6 +36,17 @@ test("brostería: pedido pagado llega a la Vista del dueño y avanza de estado",
   await expect(page.getByRole("region", { name: "En cocina" }).getByText("Prueba E2E")).toBeVisible();
 });
 
+test("brostería: la barra marca la categoría que se está viendo y vuelve a Combos arriba", async ({ page }) => {
+  await irA(page, "/demos/brosteria");
+  const barra = page.getByRole("navigation", { name: "Categorías de la carta" });
+  const marcada = barra.locator("[aria-current]");
+  await expect(marcada).toHaveText("Combos");
+  await barra.getByRole("button", { name: "Extras" }).click();
+  await expect(marcada).toHaveText("Extras");
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(marcada).toHaveText("Combos");
+});
+
 // La barbería no abre los domingos: ese día "Hoy" está deshabilitado y se reserva para "Mañana". La fecha va fija para que
 // el resultado no dependa del día en que corre la CI (PR #37).
 const diasDeBarberia = [

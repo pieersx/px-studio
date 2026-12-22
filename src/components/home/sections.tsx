@@ -39,7 +39,7 @@ export function Marquee() {
 /* ---------- Catálogo de demos: capturas grandes ---------- */
 // Celular, navegador y leyenda de cada demo. Se generan con bun run capturas:portada <demo> (decisión 72).
 const capturas: Record<string, { movil: string; pc: string; leyenda: string }> = {
-  brosteria: { movil: "brosteria-carta", pc: "brosteria-dueno", leyenda: "Carta con fotos y carrito + Vista del dueño" },
+  brosteria: { movil: "don-lucho-carta", pc: "don-lucho-dueno", leyenda: "Carta con fotos y carrito + Vista del dueño" },
   barberia: { movil: "navaja-menu", pc: "navaja-dueno", leyenda: "Menú de cortes y reserva + Vista del dueño" },
   discoteca: { movil: "discoteca-plano", pc: "discoteca-pc", leyenda: "Plano de Boxes + versión PC" },
 };

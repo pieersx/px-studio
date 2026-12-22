@@ -13,18 +13,21 @@ Fotos usadas en las Demos con licencias que permiten uso comercial. CC BY exige 
 
 | Archivo | Título | Autor | Licencia | Fuente |
 |---|---|---|---|---|
-| `demos/brosteria/pollo-crocante.webp` | Fried Chicken | delgaudm | by 2.0 | https://www.flickr.com/photos/51176304@N00/25200172 |
-| `demos/brosteria/canasta.webp` | Sweet Chick Bucket: Fried Chicken, Buttermilk Biscuit, Kohlrabi Slaw Slaw | T.Tseng | by 2.0 | https://www.flickr.com/photos/68147320@N02/35638749852 |
-| `demos/brosteria/balde.webp` | Sweet Chick Bucket: Fried Chicken, Buttermilk Biscuit, Kohlrabi Slaw Slaw | T.Tseng | by 2.0 | https://www.flickr.com/photos/68147320@N02/35675911831 |
-| `demos/brosteria/cuarto.webp` | Classic Fried Chicken | TheCulinaryGeek | by 2.0 | https://www.flickr.com/photos/72949902@N00/4808613736 |
-| `demos/brosteria/piezas.webp` | Basic Fried Chicken | Cooking With Lon | by 2.0 | https://www.flickr.com/photos/47123049@N07/6050446406 |
-| `demos/brosteria/alitas.webp` | Crispy Chicken Wings | Pavel Sigarteu | by 2.0 | https://www.flickr.com/photos/66963465@N00/3120867417 |
-| `demos/brosteria/alitas-bbq.webp` | Fried chicken wings | rick | by 2.0 | https://www.flickr.com/photos/35034361412@N01/2441131691 |
-| `demos/brosteria/papas.webp` | Chips / French Fries / Frites / Pommes / Sglodion / Patatas Fritas | Richard Allaway | by 2.0 | https://www.flickr.com/photos/16287002@N00/7433812616 |
-| `demos/brosteria/salchipapa.webp` | French fries are not from France. | Cristy Valencia | by 2.0 | https://www.flickr.com/photos/24522216@N03/7412082724 |
-| `demos/brosteria/sanguche.webp` | Pièce De Résistance. Fried Chicken Sandwich, Sunchoke Hot Sauce, Chamomile Mayo | loustejskal.com | by 2.0 | https://www.flickr.com/photos/63311602@N08/29401208003 |
-| `demos/brosteria/sanguche-2.webp` | Fried chicken sandwich, spicy b&b pickle slaw, rooster aioli | T.Tseng | by 2.0 | https://www.flickr.com/photos/68147320@N02/8432364906 |
-| `demos/brosteria/chicha.webp` | Chicha Morada 2017 | young shanahan from Bogotá, Colombia | by 2.0 | https://commons.wikimedia.org/w/index.php?curid=74246103 |
+| `demos/brosteria/portada.webp` | Torre de pollo frito con limón | Ömer Taha Çetin | Unsplash | https://unsplash.com/photos/Btn4vCmczlU |
+| `demos/brosteria/combo-familiar.webp` | Pollo frito con mostaza y kétchup | Ömer Taha Çetin | Unsplash | https://unsplash.com/photos/KWoq-eLsIEs |
+| `demos/brosteria/combo-duo.webp` | Pollo frito con papas en fuente | ELIO Cesaro | Unsplash | https://unsplash.com/photos/dhVKnh5C9qY |
+| `demos/brosteria/combo-personal.webp` | Pollo y papas en plato de madera | Robby McCullough | Unsplash | https://unsplash.com/photos/HNObIv6zmN0 |
+| `demos/brosteria/cuarto-broaster.webp` | Pierna de pollo frito con papas | Charles Chen | Unsplash | https://unsplash.com/photos/pGXWFGOAk9s |
+| `demos/brosteria/broaster-seis.webp` | Pollo frito apilado en un plato | Gennady Zakharin | Unsplash | https://unsplash.com/photos/xdcr4Z-KTcU |
+| `demos/brosteria/salchipapa-huevo.webp` | Canasta de papas con salchicha y huevo | Diego Arenas de Rodrigo | Unsplash | https://unsplash.com/photos/i4TmRAAp_fQ |
+| `demos/brosteria/alitas-sarten.webp` | Alitas glaseadas en sartén | Jim Sosengphet | Unsplash | https://unsplash.com/photos/CgXEzyC2fNA |
+| `demos/brosteria/alitas-acevichadas.webp` | Alitas fritas con salsa para mojar | Max Griss | Unsplash | https://unsplash.com/photos/B3b8dsSfoqg |
+| `demos/brosteria/sanguche-broaster.webp` | Sánguche de pollo sobre fondo negro | David Foodphototasty | Unsplash | https://unsplash.com/photos/sxapiJ8zbq0 |
+| `demos/brosteria/sanguche-doble.webp` | Hamburguesa de pollo frito sobre tabla | Katrine Lucas | Unsplash | https://unsplash.com/photos/jcJAlUd9-9c |
+| `demos/brosteria/chicha-jarra.webp` | Jarra y vaso con bebida morada | Alimentos Fotogénicos | Unsplash | https://unsplash.com/photos/Z124kt2Sp6E |
+| `demos/brosteria/papas-canasta.webp` | Canastilla de papas fritas | Wahid Sadiq | Unsplash | https://unsplash.com/photos/W10EFJvbu4c |
+| `demos/brosteria/fritura.webp` | Pollo friéndose en aceite | Alpha Perspective | Unsplash | https://unsplash.com/photos/vaSppoVw_wc |
+| `demos/brosteria/salsa.webp` | Salsa sobre pollo frito | Diego Arenas de Rodrigo | Unsplash | https://unsplash.com/photos/s37V0Qj6YPo |
 | `demos/discoteca/multitud.webp` | File:Pure Nightclub Las Vegas Dance Floor.jpg | www.bluewaikiki.com | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Pure_Nightclub_Las_Vegas_Dance_Floor.jpg |
 | `demos/discoteca/neon.webp` | File:Charlie Nightclub Munich Dance Floor 1.jpg | PFNKIS | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Charlie_Nightclub_Munich_Dance_Floor_1.jpg |
 | `demos/discoteca/pista.webp` | File:Stoney's Rockin' Country Nightclub Las Vegas Dance Floor 1.jpg | Robcowboy | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Stoney%27s_Rockin%27_Country_Nightclub_Las_Vegas_Dance_Floor_1.jpg |
@@ -59,6 +62,7 @@ Las fuentes de terceros viven en `src/fonts/` (las de la web también se cargan 
 
 | Fuente | Dónde se usa | Autor | Licencia | Fuente |
 |---|---|---|---|---|
+| Bagel Fat One | Don Lucho Broaster (Demo de brostería) | Kyungwon Kim y JAMO | SIL OFL 1.1 | https://fonts.google.com/specimen/Bagel+Fat+One |
 | Sofia Sans Extra Condensed | Navaja & Co. (Demo de barbería) | Lettersoup | SIL OFL 1.1 | https://fonts.google.com/specimen/Sofia+Sans+Extra+Condensed |
 | Geist | Landing y documentos para Clientes | Vercel y Basement Studio | SIL OFL 1.1 | https://fonts.google.com/specimen/Geist |
 | Instrument Serif | Landing y documentos para Clientes | Rodrigo Fuenzalida y Jordan Egstad | SIL OFL 1.1 | https://fonts.google.com/specimen/Instrument+Serif |

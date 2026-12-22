@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Bagel_Fat_One } from "next/font/google";
 import { DemoBar } from "@/components/demos/demo-bar";
 import { DuenoBrosteria } from "./dueno";
 
-const font = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display-demo" });
+const font = Bagel_Fat_One({ weight: "400", subsets: ["latin"], variable: "--font-display-demo" });
 
 export const metadata: Metadata = { title: "Vista del dueño · Don Lucho Broaster" };
 
