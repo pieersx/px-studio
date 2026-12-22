@@ -39,6 +39,13 @@ export function PuertaDiscoteca() {
   const reanudacion = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [camara, setCamara] = useState<"cerrada" | "abriendo" | "abierta">("cerrada");
   const [falla, setFalla] = useState<string | null>(null);
+  const zonaResultado = useRef<HTMLDivElement>(null);
+  const enPantalla = useRef(true);
+
+  // En un celular con la cámara abierta el resultado cae bajo el borde: se trae a la vista.
+  useEffect(() => {
+    if (resultado) zonaResultado.current?.scrollIntoView({ block: "nearest" });
+  }, [resultado]);
 
   // Un Pase bueno queda marcado como usado en ese mismo momento: nadie entra dos veces con el mismo QR.
   function validarCodigo(escrito: string) {
@@ -74,12 +81,16 @@ export function PuertaDiscoteca() {
     try {
       // La librería de QR y la cámara se piden solo aquí: la portada de Órbita no las carga.
       const { abrirLector } = await import("../lector");
-      lector.current = await abrirLector(video.current!, (texto) => {
+      if (!enPantalla.current) return;
+      const abierto = await abrirLector(video.current!, (texto) => {
         ultimaValidacion.current(texto);
         // El resultado se queda en pantalla un momento con la cámara quieta; después vuelve a leer.
         lector.current?.pausar();
         reanudacion.current = setTimeout(() => lector.current?.reanudar(), PAUSA_TRAS_LEER_MS);
       });
+      // El portero pudo salir mientras la cámara abría: la limpieza ya pasó y hay que apagarla aquí.
+      if (!enPantalla.current) return abierto.cerrar();
+      lector.current = abierto;
       setCamara("abierta");
     } catch (error) {
       lector.current?.cerrar();
@@ -91,13 +102,14 @@ export function PuertaDiscoteca() {
   }
 
   // Al salir de la pantalla la cámara se apaga: no queda encendida en segundo plano.
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    enPantalla.current = true;
+    return () => {
+      enPantalla.current = false;
       clearTimeout(reanudacion.current);
       lector.current?.cerrar();
-    },
-    [],
-  );
+    };
+  }, []);
 
   const texto = resultado && textosDe(resultado);
   return (
@@ -175,7 +187,7 @@ export function PuertaDiscoteca() {
         </form>
 
         {/* Región viva: el lector de pantalla anuncia cada resultado nuevo. Siempre está en la página para que se anuncie. */}
-        <div role="status" aria-live="polite" className="mt-6">
+        <div ref={zonaResultado} role="status" aria-live="polite" className="mt-6">
           {texto && (
             <section
               className="rounded-3xl p-6 text-center"

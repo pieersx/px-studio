@@ -68,3 +68,50 @@ test("modo puerta: lee el QR con la cámara, pausa mientras muestra el resultado
   await page.getByRole("button", { name: "Cerrar la cámara" }).click();
   await expect(page.getByLabel("Cámara para leer el QR del Pase")).toBeHidden();
 });
+
+// Guarda el último flujo que entregó la cámara falsa, para comprobar que alguien lo apaga.
+const espiarCamara = (page: Page, demoraMs = 0) =>
+  page.addInitScript((demora) => {
+    const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    Object.defineProperty(navigator.mediaDevices, "getUserMedia", {
+      configurable: true,
+      value: async (pedido: MediaStreamConstraints) => {
+        const flujo = await real(pedido);
+        await new Promise((listo) => setTimeout(listo, demora));
+        (window as unknown as { flujo: MediaStream }).flujo = flujo;
+        return flujo;
+      },
+    });
+  }, demoraMs);
+
+const estadoDeLaCamara = (page: Page) =>
+  page.evaluate(() => (window as unknown as { flujo?: MediaStream }).flujo?.getTracks()[0].readyState ?? "sin abrir");
+
+test("modo puerta: salir de la pantalla mientras la cámara abre la deja apagada", async ({ page }) => {
+  await espiarCamara(page, 2000);
+  await irA(page, "/demos/discoteca/puerta");
+  await page.getByRole("button", { name: "Escanear con la cámara" }).click();
+  await page.getByRole("link", { name: "Vista del dueño" }).first().click();
+  await expect(page).toHaveURL(/dueno/);
+  await expect.poll(() => estadoDeLaCamara(page), { timeout: 10_000 }).toBe("ended");
+});
+
+test("modo puerta: si el video no arranca, la cámara se apaga", async ({ page }) => {
+  await espiarCamara(page);
+  await page.addInitScript(() => {
+    HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException("no", "AbortError"));
+  });
+  await irA(page, "/demos/discoteca/puerta");
+  await page.getByRole("button", { name: "Escanear con la cámara" }).click();
+  await expect(page.locator("p[role=alert]")).toBeVisible();
+  await expect.poll(() => estadoDeLaCamara(page)).toBe("ended");
+});
+
+test("modo puerta: el resultado de una lectura queda a la vista, con la cámara abierta", async ({ page }) => {
+  // El alto útil de un iPhone 15 en Safari: el caso más bajo de los que se prueban.
+  await page.setViewportSize({ width: 393, height: 659 });
+  await irA(page, "/demos/discoteca/puerta");
+  await page.getByRole("button", { name: "Escanear con la cámara" }).click();
+  await expect(resultado(page)).toContainText("Válido", { timeout: 10_000 });
+  await expect(page.locator("[data-resultado]")).toBeInViewport({ ratio: 1 });
+});

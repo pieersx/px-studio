@@ -16,12 +16,22 @@ const ANCHO_MAX = 480;
 
 /** Abre la cámara trasera en `video` y llama a `alLeer` con el texto de cada QR. Rechaza con el error de getUserMedia. */
 export async function abrirLector(video: HTMLVideoElement, alLeer: (texto: string) => void): Promise<Lector> {
-  const [{ default: jsQR }, flujo] = await Promise.all([
-    import("jsqr"),
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false }),
-  ]);
-  video.srcObject = flujo;
-  await video.play();
+  const libreria = import("jsqr");
+  libreria.catch(() => {}); // Si la cámara falla primero, este rechazo no queda suelto.
+  const flujo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+  const apagar = () => {
+    flujo.getTracks().forEach((t) => t.stop());
+    video.srcObject = null;
+  };
+  // Con el permiso ya dado, cualquier falla apaga la cámara: nadie más tiene el flujo para cerrarlo.
+  const { default: jsQR } = await (async () => {
+    video.srcObject = flujo;
+    await video.play();
+    return libreria;
+  })().catch((error: unknown) => {
+    apagar();
+    throw error;
+  });
 
   const lienzo = document.createElement("canvas");
   const ctx = lienzo.getContext("2d", { willReadFrequently: true })!;
@@ -46,7 +56,8 @@ export async function abrirLector(video: HTMLVideoElement, alLeer: (texto: strin
     // ~10 lecturas por segundo bastan para un QR y no calientan el celular.
     setTimeout(() => requestAnimationFrame(mirar), 100);
   }
-  mirar();
+  // La primera lectura espera un cuadro: así quien llama ya tiene el Lector y puede pausarlo.
+  requestAnimationFrame(mirar);
 
   return {
     pausar() {
@@ -60,8 +71,7 @@ export async function abrirLector(video: HTMLVideoElement, alLeer: (texto: strin
     cerrar() {
       abierto = false;
       leyendo = false;
-      flujo.getTracks().forEach((t) => t.stop());
-      video.srcObject = null;
+      apagar();
     },
   };
 }
