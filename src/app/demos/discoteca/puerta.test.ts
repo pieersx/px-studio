@@ -5,7 +5,7 @@ import { codigoPase, resumenDelEvento } from "./cuentas";
 import { noches, plano, tiposDeEntrada, ventasEjemplo, type Venta } from "./data";
 import { cubreElPase, normalizarCodigo, todasLasVentas, validarPase } from "./puerta";
 
-const [salsa, neon] = noches;
+const [perreo, neon] = noches;
 
 const venta = (v: Partial<Venta>): Venta => ({
   id: "AB12C",
@@ -47,7 +47,7 @@ describe("validarPase", () => {
   });
 
   test("un Pase de otro Evento dice para qué noche es", () => {
-    const r = validarPase("ORB-AB12C", salsa, ventas);
+    const r = validarPase("ORB-AB12C", perreo, ventas);
     expect(r.resultado).toBe("otroEvento");
     if (r.resultado === "otroEvento") expect(r.noche.id).toBe(neon.id);
   });
@@ -59,7 +59,7 @@ describe("validarPase", () => {
 
   test("un Pase de otro Evento ya usado dice de qué noche es, no que se usó", () => {
     const usadas = todasLasVentas([venta({})], { AB12C: "23:41" });
-    expect(validarPase("ORB-AB12C", salsa, usadas).resultado).toBe("otroEvento");
+    expect(validarPase("ORB-AB12C", perreo, usadas).resultado).toBe("otroEvento");
   });
 
   test("los códigos de las ventas de ejemplo también se validan", () => {

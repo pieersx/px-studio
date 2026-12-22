@@ -166,7 +166,7 @@ test("sin textos encimados en las hojas de la discoteca: compra, Box y Pase", as
   expect(await textosConProblemas(page), "portada de Año Nuevo").toEqual([]);
 
   await page
-    .getByRole("button", { name: /Comprar Entrada/ })
+    .getByRole("button", { name: /^Comprar Entrada desde/ })
     .first()
     .click();
   await expect(page.getByRole("dialog")).toBeVisible();
