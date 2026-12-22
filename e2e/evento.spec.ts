@@ -6,7 +6,7 @@ import { irA } from "./ayudantes";
 
 const comprar = (page: Page) =>
   page
-    .getByRole("button", { name: /^Comprar Entrada/ })
+    .getByRole("button", { name: /^Comprar Entrada desde/ })
     .filter({ visible: true })
     .first();
 const fondo = (page: Page) => comprar(page).evaluate((el) => getComputedStyle(el).backgroundColor);
@@ -50,15 +50,15 @@ test("deslizar el flyer pasa al Evento siguiente", async ({ page }) => {
   await page.mouse.move(caja.x + caja.width * 0.5, y, { steps: 6 });
   await page.mouse.move(caja.x + caja.width * 0.15, y, { steps: 6 });
   await page.mouse.up();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("PERREO NAVIDEÑO");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("AÑO NUEVO");
 });
 
 test("las flechas del teclado cambian de Evento", async ({ page, isMobile }) => {
   test.skip(isMobile, "Las flechas son para PC (decisión 69); en celular se desliza.");
   await irA(page, "/demos/discoteca");
   await page.keyboard.press("ArrowLeft");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("SALSA BRAVA");
-  await expect(page).toHaveURL(/\/demos\/discoteca\/salsa-brava$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("PERREO NAVIDEÑO");
+  await expect(page).toHaveURL(/\/demos\/discoteca\/perreo-navideno$/);
 });
 
 test("tocar un flyer de la cartelera abre ese Evento arriba", async ({ page }) => {

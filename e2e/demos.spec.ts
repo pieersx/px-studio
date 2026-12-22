@@ -79,7 +79,7 @@ for (const { nombre, fecha, dia, dondeSale } of diasDeBarberia) {
 test("discoteca: compra de Entradas en 2 toques genera el Pase y baja los cupos", async ({ page }) => {
   await irA(page, "/demos/discoteca");
   await expect(page.getByText("Quedan 18 de 60")).toBeVisible();
-  await page.getByRole("button", { name: /Comprar Entrada/ }).click();
+  await page.getByRole("button", { name: /^Comprar Entrada desde/ }).click();
   await page.getByRole("button", { name: "Pagar S/ 70" }).click();
   await pagarConYape(page);
 
@@ -118,7 +118,7 @@ test("discoteca: el Box se separa con un adelanto y el resto se paga en el local
 
 test("discoteca: la Vista del dueño separa las Entradas VIP de las General", async ({ page }) => {
   await irA(page, "/demos/discoteca");
-  await page.getByRole("button", { name: /Comprar Entrada/ }).click();
+  await page.getByRole("button", { name: /^Comprar Entrada desde/ }).click();
   await page.getByRole("radio", { name: /VIP/ }).click();
   await page.getByRole("button", { name: "Pagar S/ 120" }).click();
   await pagarConYape(page);
@@ -132,7 +132,7 @@ test("discoteca: la Vista del dueño separa las Entradas VIP de las General", as
 
 test("discoteca: un Box de otra noche no cuenta en la Vista del dueño", async ({ page }) => {
   await irA(page, "/demos/discoteca");
-  await page.getByRole("button", { name: "Vie 18" }).click();
+  await page.getByRole("button", { name: "Sáb 9" }).click();
   await page.getByRole("button", { name: "Pista", exact: true }).click();
   await page.getByRole("button", { name: /^Box P2, Silver/ }).click();
   await page.getByRole("button", { name: /^Separar Box P2/ }).click();
@@ -150,7 +150,7 @@ const cupo = (page: Page, nombre: string) => page.getByRole("region", { name: "C
 test("discoteca: una Entrada VIP de otro Evento sube su Cupo solo en la Vista del dueño de ese Evento", async ({ page }) => {
   await irA(page, "/demos/discoteca/ano-nuevo");
   await page
-    .getByRole("button", { name: /Comprar Entrada/ })
+    .getByRole("button", { name: /^Comprar Entrada desde/ })
     .filter({ visible: true })
     .first()
     .click();
@@ -161,7 +161,7 @@ test("discoteca: una Entrada VIP de otro Evento sube su Cupo solo en la Vista de
 
   await irA(page, "/demos/discoteca/dueno");
   // Por defecto, el Evento inicial (Noche Neón): no cambia nada.
-  await expect(page.getByRole("button", { name: "Sáb 19" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Sáb 26" })).toHaveAttribute("aria-pressed", "true");
   await expect(cupo(page, "Entradas VIP")).toContainText("14/20");
 
   await page.getByRole("button", { name: "Jue 31" }).click();
@@ -200,8 +200,8 @@ test("discoteca: un Box suma a los Ingresos solo su Adelanto y el resto queda po
 
 // Lo vendido de ejemplo en cada Evento antes de que llegue el Usuario final (General contra su Cupo).
 const generalDeEjemplo = [
-  { chip: "Vie 18", general: "51/60" },
-  { chip: "Sáb 19", general: "42/60" },
+  { chip: "Sáb 9", general: "51/60" },
+  { chip: "Sáb 26", general: "42/60" },
   { chip: "Vie 25", general: "20/60" },
   { chip: "Jue 31", general: "38/120" },
 ];
@@ -259,7 +259,7 @@ test("discoteca: una compra en la portada llega a la Vista del dueño encima de 
   // por eso se busca la venta de la web por su marca, no por ser la primera de la lista.
   const portada = await context.newPage();
   await irA(portada, "/demos/discoteca");
-  await portada.getByRole("button", { name: /Comprar Entrada/ }).click();
+  await portada.getByRole("button", { name: /^Comprar Entrada desde/ }).click();
   await portada.getByRole("button", { name: "Pagar S/ 70" }).click();
   await pagarConYape(portada);
   await expect(portada.getByRole("dialog", { name: "Tu pase" }).getByRole("img", { name: /Código QR/ })).toBeVisible({ timeout: 10_000 });
@@ -277,7 +277,7 @@ test("discoteca: las ventas de ejemplo llenan el Evento sin pasar ningún Cupo n
   await page.clock.install();
   await irA(page, "/demos/discoteca/dueno");
   // Salsa Brava ya tiene las VIP agotadas (20/20) y 6 de 12 Boxes separados.
-  await page.getByRole("button", { name: "Vie 18" }).click();
+  await page.getByRole("button", { name: "Sáb 9" }).click();
   await expect(cupo(page, "Entradas VIP")).toContainText("20/20");
   // Cada salto dispara al menos una venta: 30 bastan para llenar lo que queda.
   for (let i = 0; i < 30; i++) await page.clock.fastForward(15_000);
@@ -313,7 +313,7 @@ for (const demo of ["discoteca", "brosteria", "barberia"]) {
 
 test("discoteca: el código impreso en el Pase es el mismo que lee el QR", async ({ page }) => {
   await irA(page, "/demos/discoteca");
-  await page.getByRole("button", { name: /Comprar Entrada/ }).click();
+  await page.getByRole("button", { name: /^Comprar Entrada desde/ }).click();
   await page.getByRole("button", { name: "Pagar S/ 70" }).click();
   await pagarConYape(page);
 

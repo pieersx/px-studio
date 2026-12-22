@@ -41,7 +41,7 @@ test("los controles de la discoteca miden 44 px o más en celular: portada, hoja
   expect(await controlesChicos(page), "portada").toEqual([]);
 
   await page
-    .getByRole("button", { name: /Comprar Entrada/ })
+    .getByRole("button", { name: /^Comprar Entrada desde/ })
     .first()
     .click();
   await expect(page.getByRole("dialog")).toBeVisible();

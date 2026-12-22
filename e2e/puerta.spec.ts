@@ -7,7 +7,7 @@ import { irA, pagarConYape } from "./ayudantes";
 /** Compra 2 Entradas General de la noche inicial y devuelve el código impreso en su Pase. */
 async function comprarYLeerCodigo(page: Page) {
   await irA(page, "/demos/discoteca");
-  await page.getByRole("button", { name: /Comprar Entrada/ }).click();
+  await page.getByRole("button", { name: /^Comprar Entrada desde/ }).click();
   await page.getByRole("button", { name: "Pagar S/ 70" }).click();
   await pagarConYape(page);
   const pase = page.getByRole("dialog", { name: "Tu pase" });
@@ -49,7 +49,7 @@ test("modo puerta: un Pase de otro Evento dice para qué noche es y un código i
   await expect(resultado(page)).toContainText("Otra noche");
   await expect(resultado(page)).toContainText("Noche Neón");
   // Entrar con un Pase de otra noche no lo gasta: en su noche sigue válido.
-  await page.getByRole("button", { name: "Sáb 19" }).click();
+  await page.getByRole("button", { name: "Sáb 26" }).click();
   await validar(page, codigo);
   await expect(resultado(page)).toContainText("Válido");
 
