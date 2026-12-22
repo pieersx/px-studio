@@ -7,7 +7,6 @@ import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStor
 import { Minus, Plus, Share2, X } from "lucide-react";
 import type { Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive } from "@/components/demos/live";
-import { DemoCredits } from "@/components/demos/demo-bar";
 import {
   C,
   KEY,
@@ -25,11 +24,12 @@ import {
   type Venta,
   type Zona,
 } from "./data";
+import { Cabecera, SECCIONES } from "./cabecera";
 import { Cartelera } from "./cartelera";
 import { ChipsDeEvento } from "./chips";
 import { codigoPase, horaDeVenta, resumenDelEvento, restoPorCobrar } from "./cuentas";
 import { Flyer } from "./flyer";
-import { LogoOrbita } from "./logo";
+import { Pie } from "./pie";
 import { Plano, type EstadoBox } from "./plano";
 
 // El pago y el QR solo se descargan cuando alguien compra: la portada carga más liviana.
@@ -305,6 +305,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
   const [ola, setOla] = useState<{ id: number; x: number; y: number; color: string } | null>(null);
   const flyerRef = useRef<HTMLDivElement>(null);
   const [hojaEntrada, setHojaEntrada] = useState(false);
+  const [menu, setMenu] = useState(false);
   const [tipoEntrada, setTipoEntrada] = useState<TipoEntrada>("general");
   const [cantidad, setCantidad] = useState(2);
   const [zona, setZona] = useState<"todo" | Zona>("todo");
@@ -455,13 +456,15 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
 
   return (
     <div
-      className="acento relative isolate min-h-screen overflow-x-clip pb-28 font-[family-name:var(--font-general)] lg:pb-0"
+      id="inicio"
+      className="acento relative isolate min-h-screen scroll-mt-12 overflow-x-clip pb-28 font-[family-name:var(--font-general)] lg:pb-0"
       style={
         {
           background: C.bg,
           color: C.fg,
           "--acento": noche.tinta.titulo,
           "--acento-fg": textoSobre(noche.tinta.titulo),
+          "--logo-acento": noche.tinta.banda,
         } as React.CSSProperties
       }
     >
@@ -509,22 +512,11 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
         />
       </div>
 
-      <header
-        className="mx-auto flex max-w-[1440px] items-center justify-between px-5 pt-5 lg:px-10 lg:pt-8"
-        style={{ "--logo-acento": noche.tinta.banda } as React.CSSProperties}
-      >
-        <LogoOrbita />
-        <a
-          href="#boxes"
-          className="hidden min-h-11 items-center rounded-full border border-white/25 px-5 text-[15px] font-semibold transition-colors hover:bg-white/10 lg:inline-flex"
-        >
-          Ver el Plano
-        </a>
-      </header>
+      <Cabecera onComprar={() => setHojaEntrada(true)} onMenu={() => setMenu(true)} />
 
       {/* ---------- Portada: el flyer es la portada ---------- */}
       <section
-        className="mx-auto grid max-w-[1440px] gap-8 px-5 pt-6 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-20 lg:px-10 lg:pt-10"
+        className="mx-auto grid max-w-[1440px] gap-8 px-5 pt-2 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-20 lg:px-10 lg:pt-4"
         aria-labelledby="titulo-noche"
       >
         <div>
@@ -623,7 +615,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
       </section>
 
       {/* ---------- Cartelera: los Flyers de cada fecha entre fotos de la pista ---------- */}
-      <section className="mx-auto mt-20 max-w-[1440px] lg:mt-32 lg:px-10" aria-labelledby="titulo-cartelera">
+      <section id="eventos" className="mx-auto mt-20 max-w-[1440px] scroll-mt-36 lg:mt-32 lg:px-10" aria-labelledby="titulo-cartelera">
         <div className="px-5 lg:px-0">
           <h2 id="titulo-cartelera" className={T.h2}>
             LO QUE SE VIENE
@@ -636,7 +628,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
       </section>
 
       {/* ---------- Plano de Boxes ---------- */}
-      <section id="boxes" className="mx-auto mt-24 max-w-[1440px] scroll-mt-8 px-5 lg:mt-32 lg:px-10" aria-labelledby="titulo-boxes">
+      <section id="boxes" className="mx-auto mt-24 max-w-[1440px] scroll-mt-36 px-5 lg:mt-32 lg:px-10" aria-labelledby="titulo-boxes">
         <h2 id="titulo-boxes" className={T.h2}>
           ELIGE TU BOX
         </h2>
@@ -646,7 +638,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
 
           {/* Panel lateral solo en PC (decisión 61) */}
           <aside
-            className="hidden rounded-[18px] border border-white/10 bg-white/[0.04] p-6 lg:sticky lg:top-8 lg:block"
+            className="hidden rounded-[18px] border border-white/10 bg-white/[0.04] p-6 lg:sticky lg:top-36 lg:block"
             aria-live="polite"
           >
             {boxElegido ? (
@@ -683,9 +675,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
         </div>
       </section>
 
-      <footer className="mx-auto mt-24 max-w-[1440px] px-5 pb-10 text-[13px] text-white/60 lg:px-10">
-        <DemoCredits />
-      </footer>
+      <Pie />
 
       {/* ---------- Barra fija: solo en celular ---------- */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-black/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
@@ -702,6 +692,19 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
           </a>
         </div>
       </div>
+
+      {/* ---------- Menú: solo en celular ---------- */}
+      <Hoja abierta={menu} titulo="MENÚ" onCerrar={() => setMenu(false)}>
+        <ul className="mt-4 divide-y divide-white/10">
+          {SECCIONES.map((s) => (
+            <li key={s.href}>
+              <a href={s.href} onClick={() => setMenu(false)} className="flex min-h-16 items-center text-[22px] font-semibold">
+                {s.nombre}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Hoja>
 
       {/* ---------- Hoja de compra: elegir y pagar en 2 toques ---------- */}
       <Hoja abierta={hojaEntrada} titulo={noche.titulo.join(" ")} onCerrar={() => setHojaEntrada(false)}>

@@ -7,7 +7,8 @@ import sharp from "sharp";
 const demo = process.argv[2] ?? "discoteca";
 const base = process.argv[3] ?? "http://localhost:3000";
 
-const sinBarra = "body > div > div.sticky:first-child, .sticky.top-0.z-\\[70\\] { display: none !important; }";
+const sinBarra =
+  "body > div > div.sticky:first-child, .sticky.top-0.z-\\[70\\] { display: none !important; } header.sticky { top: 0 !important; }";
 
 // Qué se captura de cada demo: [archivo, ancho, alto, preparar la página]
 const tomas = {
@@ -17,7 +18,7 @@ const tomas = {
       "orbita-cartelera",
       "movil",
       async (p) => {
-        await p.locator("#titulo-cartelera").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 110));
+        await p.locator("#titulo-cartelera").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 100));
       },
     ],
     ["orbita-pc", "pc", async () => {}],
