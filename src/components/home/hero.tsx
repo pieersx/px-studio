@@ -89,7 +89,7 @@ export function Hero() {
       {/* Tres celulares con las demos reales */}
       <div className="relative mx-auto h-[440px] w-full max-w-[560px] sm:h-[560px]">
         {demos.map((d, i) => (
-          <HeroPhone key={d.slug} i={i} sx={sx} sy={sy} slug={d.slug} nombre={d.nombre} />
+          <HeroPhone key={d.slug} i={i} sx={sx} sy={sy} slug={d.slug} captura={d.captura} nombre={d.nombre} />
         ))}
       </div>
     </section>
@@ -107,12 +107,14 @@ function HeroPhone({
   sx,
   sy,
   slug,
+  captura,
   nombre,
 }: {
   i: number;
   sx: MotionValue<number>;
   sy: MotionValue<number>;
   slug: string;
+  captura: string;
   nombre: string;
 }) {
   const depth = [10, 22, 14][i];
@@ -133,7 +135,7 @@ function HeroPhone({
           aria-label={`Abrir la demo ${nombre}`}
           className="block rounded-[2.4rem] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-signal"
         >
-          <Phone src={`/home/${slug}-inicio.webp`} alt="" eager high={i === 1} />
+          <Phone src={captura} alt="" eager high={i === 1} />
         </Link>
       </div>
     </motion.div>
