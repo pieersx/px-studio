@@ -8,6 +8,7 @@ import { ArrowLeft, Check, MapPin } from "lucide-react";
 import { PagoSimulado, type Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive, useMounted } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
+import { irA } from "@/components/demos/ir-a";
 import { C, KEY, barberos, cortes, fotoCorte, horas, ocupado, seed, type Cita, type Fade } from "./data";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -15,11 +16,7 @@ const tema: Tema = { bg: C.blanco, fg: C.tinta, accent: C.botella, accentFg: C.p
 const titulo = "font-display font-extrabold tracking-[-0.015em]";
 const ancho = "mx-auto max-w-[1360px] px-5 md:px-10";
 const direccion = "Av. Brasil 2450";
-
-function irA(id: string) {
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.getElementById(id)?.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
-}
+const corteYBarba = cortes.find((x) => x.id === "barba")!;
 
 export function Barberia() {
   const mounted = useMounted();
@@ -27,7 +24,7 @@ export function Barberia() {
   const [paso, setPaso] = useState(0);
   const [corte, setCorte] = useState<Fade | null>(null);
   const [barbero, setBarbero] = useState<string | null>(null);
-  const [dia, setDia] = useState(0);
+  const [diaElegido, setDia] = useState<number | null>(null);
   const [hora, setHora] = useState<string | null>(null);
   const [nombre, setNombre] = useState("");
   const [pagando, setPagando] = useState(false);
@@ -43,21 +40,30 @@ export function Barberia() {
     });
   }, [mounted]);
 
+  // Los domingos la barbería cierra: ese día se empieza en "Mañana", no en un "Hoy" que no se puede tocar.
+  const dia = diaElegido ?? (dias[0]?.domingo ? 1 : 0);
+
   const c = cortes.find((x) => x.id === corte);
   const b = barberos.find((x) => x.id === barbero);
   const reservadas = [...(dia === 0 ? seed : []), ...citas.items]
     .filter((x) => x.barbero === barbero && x.dia === (dia === 0 ? "Hoy" : dias[dia]?.label))
     .map((x) => x.hora);
 
+  // Tras una reserva, la hora elegida ya está tomada: la siguiente vuelve a elegirla.
+  function empezarOtra() {
+    if (hecho) setHora(null);
+    setHecho(null);
+  }
+
   // Se puede empezar por el corte o por el barbero: el paso que ya está resuelto se salta.
   function elegirCorte(id: Fade) {
-    setHecho(null);
+    empezarOtra();
     setCorte(id);
     setPaso(barbero ? 2 : 1);
   }
 
   function elegirBarbero(id: string) {
-    setHecho(null);
+    empezarOtra();
     if (id !== barbero) setHora(null);
     setBarbero(id);
     setPaso(corte ? 2 : 0);
@@ -227,7 +233,7 @@ export function Barberia() {
       <section className="relative overflow-hidden bg-black text-white">
         <div className="relative aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:left-[22%] md:aspect-auto">
           <Image
-            src="/demos/barberia/afeitado.webp"
+            src="/demos/barberia/afeitado-navaja.webp"
             alt="Afeitado a navaja con espuma, el cliente recostado bajo la capa a rayas"
             fill
             sizes="(min-width: 768px) 78vw, 100vw"
@@ -242,17 +248,17 @@ export function Barberia() {
         <div className={`${ancho} relative flex flex-col justify-center pt-6 pb-14 md:min-h-[640px] md:py-20`}>
           <h2 className={`${titulo} max-w-[9ch] text-[clamp(3.6rem,8vw,7rem)] leading-[0.86]`}>La barba, a navaja</h2>
           <p className="mt-5 max-w-[32ch] text-[17px] leading-relaxed text-white/85">
-            Toalla caliente, espuma y perfilado. Con el corte incluido, 70 minutos y sales nuevo.
+            Toalla caliente, espuma y perfilado. Con el corte incluido, {corteYBarba.min} minutos y sales nuevo.
           </p>
           <button
             onClick={() => {
-              elegirCorte("barba");
+              elegirCorte(corteYBarba.id);
               irA("reserva");
             }}
             className="mt-7 min-h-14 rounded-lg px-7 text-[17px] font-semibold transition-colors hover:bg-[#ffc84d] md:self-start"
             style={{ background: C.mostaza, color: C.tinta }}
           >
-            Reservar corte y barba, S/ 55
+            Reservar corte y barba, S/ {corteYBarba.price}
           </button>
         </div>
       </section>

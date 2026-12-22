@@ -62,6 +62,8 @@ for (const { nombre, fecha, dia, dondeSale } of diasDeBarberia) {
     await reserva.getByRole("button", { name: /Taper fade/ }).click();
     await reserva.getByRole("button", { name: /Kevin/ }).click();
     if (dia === "Mañana") await expect(reserva.getByRole("radio", { name: "Hoy" })).toBeDisabled();
+    // El primer día abierto ya viene elegido: un domingo no se puede reservar "Hoy".
+    await expect(reserva.getByRole("radio", { name: dia })).toBeChecked();
     await reserva.getByRole("radio", { name: dia }).click();
     await reserva.locator('[role="radio"][aria-label]:not([disabled])').first().click();
     await reserva.getByRole("button", { name: "Continuar" }).click();
@@ -75,6 +77,23 @@ for (const { nombre, fecha, dia, dondeSale } of diasDeBarberia) {
     await expect(dondeSale(page).getByText("Cliente E2E")).toBeVisible();
   });
 }
+
+test("barbería: al reservar otra vez hay que elegir una hora nueva", async ({ page }) => {
+  await irA(page, "/demos/barberia");
+  const reserva = page.locator("#reserva");
+  await reserva.getByRole("button", { name: /Taper fade/ }).click();
+  await reserva.getByRole("button", { name: /Kevin/ }).click();
+  await reserva.locator('[role="radio"]:not([aria-label]):not([disabled])').last().click();
+  await reserva.locator('[role="radio"][aria-label]:not([disabled])').first().click();
+  await reserva.getByRole("button", { name: "Continuar" }).click();
+  await reserva.getByLabel("Tu nombre").fill("Cliente E2E");
+  await reserva.getByRole("button", { name: /adelanto/ }).click();
+  await pagarConYape(page);
+  await expect(page.getByText("¡Te esperamos, Cliente!")).toBeVisible({ timeout: 10_000 });
+  // La hora anterior ya es de esa reserva: sin elegir otra no se puede seguir.
+  await page.locator("#cortes").getByRole("button", { name: "Reservar Mid fade" }).click();
+  await expect(reserva.getByRole("button", { name: "Continuar" })).toBeDisabled();
+});
 
 test("discoteca: compra de Entradas en 2 toques genera el Pase y baja los cupos", async ({ page }) => {
   await irA(page, "/demos/discoteca");

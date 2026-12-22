@@ -8,6 +8,7 @@ import { Bike, ChefHat, MapPin, PackageCheck, X } from "lucide-react";
 import { PagoSimulado, type Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
+import { irA } from "@/components/demos/ir-a";
 import { C, KEY, cats, estados, menu, pen, titulo, zonas, type Cat, type Pedido } from "./data";
 import { Plato, type Forma } from "./plato";
 
@@ -29,11 +30,6 @@ const lugar: Record<string, { forma: Forma; className: string }> = {
 };
 
 type Vuelo = { key: number; src: string; x: number; y: number; hastaX: number; hastaY: number };
-
-function irA(id: string) {
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.getElementById(id)?.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
-}
 
 export function Brosteria() {
   const [cat, setCat] = useState<Cat>("combos");
