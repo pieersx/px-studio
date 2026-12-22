@@ -39,9 +39,9 @@ export const demos: Demo[] = [
     paquete: "Pro",
     desde: 2800,
     semanas: "3–5 semanas",
-    bg: "#1C1A17",
-    fg: "#EDE6DA",
-    accent: "#C8A25A",
+    bg: "#0E2B25",
+    fg: "#F0F3EE",
+    accent: "#F2B632",
   },
   {
     slug: "discoteca",
