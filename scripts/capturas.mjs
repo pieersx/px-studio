@@ -1,4 +1,4 @@
-// Capturas de una ruta en iPhone (WebKit), Android y PC 1920×1080, con movimiento reducido.
+// Capturas de una ruta en iPhone (WebKit), Android, un celular angosto de 360 px y PC 1920×1080, con movimiento reducido.
 // Uso: bun run capturas [ruta] [base], p. ej. bun run capturas demos/discoteca   (por defecto /demos/discoteca en http://localhost:3000; el servidor debe estar corriendo)
 // Sirve también cuando el panel del navegador está oculto: ahí las animaciones se congelan y la página se ve vacía.
 import { chromium, devices, webkit } from "@playwright/test";
@@ -12,9 +12,11 @@ const carpeta = "capturas";
 mkdirSync(carpeta, { recursive: true });
 
 const equipos = [
-  ["iphone", webkit, devices["iPhone 15"]],
   ["android", chromium, devices["Pixel 7"]],
+  ["angosto", chromium, { ...devices["Pixel 7"], viewport: { width: 360, height: 740 } }],
   ["pc", chromium, { viewport: { width: 1920, height: 1080 } }],
+  // Al final: en Windows WebKit no corre y así quedan hechas las demás.
+  ["iphone", webkit, devices["iPhone 15"]],
 ];
 
 const nombre = ruta.replace(/^\//, "").replace(/\//g, "-") || "inicio";
