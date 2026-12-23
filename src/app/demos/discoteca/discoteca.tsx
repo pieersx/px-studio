@@ -634,7 +634,7 @@ export function Discoteca({ inicial = NOCHE_INICIAL }: { inicial?: string }) {
           ELIGE TU BOX
         </h2>
         <p className={`mt-3 ${T.cuerpo} text-white/75`}>Toca un Box con color en el Plano para ver qué incluye.</p>
-        <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
           <Plano noche={noche} estados={estados} elegido={boxElegido?.id ?? null} zona={zona} onZona={verZona} onElegir={elegirBox} />
 
           {/* Panel lateral solo en PC (decisión 61) */}
