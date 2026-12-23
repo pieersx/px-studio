@@ -9,7 +9,12 @@ const eslintConfig = defineConfig([
   {
     files: ["e2e/**/*.spec.ts"],
     rules: {
-      "no-restricted-properties": ["error", { object: "page", property: "goto", message: "Usa irA(page, ruta) de e2e/ayudantes.ts." }],
+      "no-restricted-properties": [
+        "error",
+        { object: "page", property: "goto", message: "Usa irA(page, ruta) de e2e/ayudantes.ts." },
+        // En la CI, más lenta, un número fijo falla a veces: se espera lo que se quiere ver.
+        { property: "waitForTimeout", message: "Espera lo que quieres ver: expect.poll(...) o expect(...).toHaveCount(...)." },
+      ],
       // En WebKit asignar a navigator.* no siempre se respeta y corre el real: la prueba pasa o falla por otra causa (#40).
       "no-restricted-syntax": [
         "error",
