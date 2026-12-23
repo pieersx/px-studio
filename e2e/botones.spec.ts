@@ -68,8 +68,7 @@ test("los controles de la discoteca miden 44 px o más en celular: portada, hoja
   expect(await controlesChicos(page), "pago").toEqual([]);
   await pagarConYape(page);
   await expect(page.getByRole("dialog", { name: "Tu pase" }).getByRole("img", { name: /Código QR/ })).toBeVisible({ timeout: 10_000 });
-  await page.waitForTimeout(600);
-  expect(await controlesChicos(page), "Pase").toEqual([]);
+  await expect.poll(() => controlesChicos(page), { message: "Pase" }).toEqual([]);
 });
 
 test("los controles de la brostería miden 44 px o más en celular: carta, cantidad, hoja y Vista del dueño", async ({ page, isMobile }) => {

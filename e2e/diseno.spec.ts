@@ -191,6 +191,5 @@ test("sin textos encimados en las hojas de la discoteca: compra, Box y Pase", as
   await page.getByRole("button", { name: /^Separar Box P3/ }).click();
   await pagarConYape(page);
   await expect(page.getByRole("dialog", { name: "Tu pase" }).getByRole("img", { name: /Código QR/ })).toBeVisible({ timeout: 10_000 });
-  await page.waitForTimeout(600);
-  expect(await textosConProblemas(page), "Pase").toEqual([]);
+  await expect.poll(() => textosConProblemas(page), { message: "Pase" }).toEqual([]);
 });
