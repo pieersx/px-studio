@@ -99,6 +99,16 @@ for (const ruta of rutas) {
   });
 }
 
+// Los tres dispositivos miden 393 px o más; muchos Android miden 360, y ahí el Plano de Órbita se cortaba (PR 43).
+for (const ruta of rutas) {
+  test(`sin textos desbordados en un celular angosto en ${ruta}`, async ({ page }) => {
+    test.skip(test.info().project.name === "pc", "Solo celulares");
+    await page.setViewportSize({ width: 360, height: 740 });
+    await irA(page, ruta, { reposo: 800 });
+    expect(await textosConProblemas(page)).toEqual([]);
+  });
+}
+
 // #7: el Modo puerta con un resultado en pantalla, uno por cada color y palabra.
 test("sin textos desbordados ni encimados en el Modo puerta con un resultado en pantalla", async ({ page }) => {
   await irA(page, "/demos/discoteca/puerta", { reposo: 500 });
