@@ -14,9 +14,12 @@ async function sinExigirGrafica(page: Page) {
     } as typeof original;
   });
 }
+// Dos maquetas pintadas por CPU a la vez dejan sin turno a las demás pruebas (retro del PR 43): se turnan, también entre
+// dispositivos.
+const POR_TURNO = { lock: "maqueta-3d" };
 const lienzo = (page: Page) => page.getByRole("group", { name: /^Plano de Órbita/ }).locator("canvas");
 
-test("el Plano pasa a 3D al acercarse y tocar un Box abre su paquete", async ({ page }) => {
+test("el Plano pasa a 3D al acercarse y tocar un Box abre su paquete", POR_TURNO, async ({ page }) => {
   test.setTimeout(60_000);
   await sinExigirGrafica(page);
   await irA(page, "/demos/discoteca", { conMovimiento: true });
@@ -34,7 +37,7 @@ test("el Plano pasa a 3D al acercarse y tocar un Box abre su paquete", async ({ 
   await expect(page.getByRole("button", { name: "Separar Box T1 con S/ 300" })).toBeVisible();
 });
 
-test("después de girar el local, un Box se sigue eligiendo con el teclado", async ({ page, isMobile }) => {
+test("después de girar el local, un Box se sigue eligiendo con el teclado", POR_TURNO, async ({ page, isMobile }) => {
   test.skip(isMobile, "El arrastre con mouse y el teclado son de PC.");
   test.setTimeout(60_000);
   await sinExigirGrafica(page);
