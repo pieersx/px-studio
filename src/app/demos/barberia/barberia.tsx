@@ -4,11 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
-import { ArrowLeft, Check, MapPin } from "lucide-react";
+import { ArrowLeft, Check, MapPin, MessageCircle } from "lucide-react";
 import { PagoSimulado, type Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive, useMounted } from "@/components/demos/live";
 import { DemoCredits } from "@/components/demos/demo-bar";
 import { irA } from "@/components/demos/ir-a";
+import { waLink } from "@/lib/site";
 import { C, KEY, barberos, cortes, fotoCorte, horas, ocupado, seed, type Cita, type Fade } from "./data";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -580,7 +581,24 @@ export function Barberia() {
         </div>
       </section>
 
-      <DemoCredits />
+      <footer className={`${ancho} pt-14 md:pt-20`}>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <p className={`${titulo} text-[clamp(5rem,16vw,14rem)] leading-[0.8]`}>Navaja &amp; Co.</p>
+          <a
+            href={waLink("Hola Piers, te escribo desde la demo de la barbería Navaja & Co.")}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-14 items-center gap-2.5 rounded-lg border-2 px-7 text-[17px] font-semibold transition-colors hover:bg-[#0E2B25] hover:text-[#F0F3EE]"
+            style={{ borderColor: C.botella }}
+          >
+            <MessageCircle className="size-5" aria-hidden /> Escríbenos
+          </a>
+        </div>
+        <p className="mt-10 text-center text-[13px]" style={{ color: C.humo }}>
+          Navaja &amp; Co. es un local inventado. El botón de WhatsApp abre el chat de PX Studio.
+        </p>
+        <DemoCredits />
+      </footer>
 
       <PagoSimulado
         open={pagando}
