@@ -24,8 +24,9 @@ import {
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import type { Demo } from "@/lib/catalog";
 
-export type Pantallas = { usuario: string; dueno: string };
+export type Pantallas = Demo["pantallas"];
 /** El lienzo con su contexto ya abierto: así se sabe si hay tarjeta gráfica antes de descargar `three`. */
 export type Lienzo = { canvas: OffscreenCanvas; context: WebGL2RenderingContext; densidad: number };
 export type EscenaDeCelulares = {

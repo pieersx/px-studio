@@ -33,11 +33,11 @@ async function textosConProblemas(page: Page, dentroDe?: string) {
     // Con una hoja abierta solo se revisa la hoja: lo de atrás queda tapado a propósito.
     const modales = [...document.querySelectorAll("[role='dialog'][aria-modal='true']")];
     const raiz = (dentroDe && document.querySelector(dentroDe)) || modales.at(-1) || document.body;
-    // Hojas de texto: elementos con texto propio o dibujado con CSS, fuera de SVG y de cintas que se desplazan.
+    // Hojas de texto: elementos con texto propio o dibujado con CSS, fuera de SVG y de [data-sin-chequeo].
     const hojas = [...raiz.querySelectorAll("*")].filter(
       (el) =>
         !(el instanceof SVGElement) &&
-        !el.closest("svg, script, style, .marquee, [data-sin-chequeo]") &&
+        !el.closest("svg, script, style, [data-sin-chequeo]") &&
         (textoPropio(el) || textoDeCss(el)) &&
         visibles(el),
     );
