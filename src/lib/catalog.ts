@@ -8,7 +8,6 @@ export type Demo = {
   nombre: string;
   /** Lo que hace el Usuario final, en una línea. */
   resumen: string;
-  paquete: "Básico" | "Pro" | "Premium";
   desde: number;
   semanas: string;
   /** Capturas en celular para la portada (bun run capturas:portada). Van escritas aquí porque su nombre cambia al renovarlas. */
@@ -25,7 +24,6 @@ export const demos: Demo[] = [
     negocio: "pollería",
     nombre: "Don Lucho",
     resumen: "Elige, paga con Yape y mira cómo avanza su pedido.",
-    paquete: "Pro",
     desde: 2500,
     semanas: "3–4 semanas",
     pantallas: { usuario: "/home/don-lucho-inicio.webp", dueno: "/home/don-lucho-dueno-movil.webp" },
@@ -37,7 +35,6 @@ export const demos: Demo[] = [
     negocio: "barbería",
     nombre: "Navaja & Co.",
     resumen: "Elige el corte por su foto, su barbero y la hora.",
-    paquete: "Pro",
     desde: 2800,
     semanas: "3–5 semanas",
     pantallas: { usuario: "/home/navaja-inicio.webp", dueno: "/home/navaja-dueno-movil.webp" },
@@ -49,7 +46,6 @@ export const demos: Demo[] = [
     negocio: "discoteca",
     nombre: "Órbita",
     resumen: "Compra su Entrada en 2 toques o separa un Box en el Plano 3D.",
-    paquete: "Premium",
     desde: 6500,
     semanas: "6–8 semanas",
     pantallas: { usuario: "/home/orbita-inicio.webp", dueno: "/home/orbita-dueno-movil.webp" },

@@ -8,7 +8,10 @@ import { site } from "@/lib/site";
 import { letraDe, pesoDe } from "./letra-de";
 
 const ancho = "mx-auto w-full max-w-[1440px] px-5 md:px-10";
-const [donLucho, navaja, orbita] = demos;
+const demoDe = (slug: Demo["slug"]) => demos.find((d) => d.slug === slug)!;
+const donLucho = demoDe("brosteria");
+const navaja = demoDe("barberia");
+const orbita = demoDe("discoteca");
 
 /** Nombre, qué hace y por dónde entrar. Lo que cambia de una Demo a otra es el escenario, no estos datos. */
 async function Ficha({ demo, boton, qr, className = "" }: { demo: Demo; boton: string; qr: string; className?: string }) {
