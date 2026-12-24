@@ -7,9 +7,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Bike, ChefHat, MapPin, PackageCheck, X } from "lucide-react";
 import { PagoSimulado, type Tema } from "@/components/demos/pago-simulado";
 import { shortId, useLive } from "@/components/demos/live";
-import { DemoCredits } from "@/components/demos/demo-bar";
 import { irA } from "@/components/demos/ir-a";
 import { C, KEY, cats, estados, menu, pen, titulo, zonas, type Cat, type Pedido } from "./data";
+import { Pie } from "./pie";
 import { Plato, type Forma } from "./plato";
 
 const tema: Tema = { bg: C.papel, fg: C.tostado, accent: C.tostado, accentFg: C.masa, muted: C.canela, line: C.linea };
@@ -195,7 +195,7 @@ export function Brosteria() {
           </h1>
           <div className="mt-5 flex flex-col gap-5 md:mt-9 md:flex-row-reverse md:items-center md:justify-end md:gap-8">
             <p className="text-[17px] leading-snug md:max-w-[36ch] md:text-[18px]">
-              Pollo broaster en Pueblo Libre desde 1998. Te llega en 30 a 40 minutos, con delivery desde S/ 4.
+              Pollo broaster en Pueblo Libre desde 1998. Te llega en 30 a 40 minutos, con delivery desde S/&nbsp;4.
             </p>
             <button
               onClick={() => irA("carta-combos")}
@@ -289,9 +289,7 @@ export function Brosteria() {
         </div>
       </section>
 
-      <div className="pb-20">
-        <DemoCredits dark />
-      </div>
+      <Pie />
 
       {/* Foto que vuela al pedido */}
       {vuelos.map((v) => (
