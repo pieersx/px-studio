@@ -1,28 +1,22 @@
-/* Estilo de los documentos para Clientes: la misma identidad de la landing (papel, tinta y un solo acento; Geist e Instrument Serif). */
+/* Estilo de los documentos para Clientes: la misma identidad de la landing (blanco, tinta y un solo acento; Archivo ancha en títulos y Geist en lo demás). */
 @font-face {
   font-family: "Geist";
   font-weight: 100 900;
   src: url("__FUENTES__/geist-latin-variable.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Instrument Serif";
-  font-weight: 400;
-  font-style: normal;
-  src: url("__FUENTES__/instrument-serif-400-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Instrument Serif";
-  font-weight: 400;
-  font-style: italic;
-  src: url("__FUENTES__/instrument-serif-400-italic.woff2") format("woff2");
+  font-family: "Archivo";
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("__FUENTES__/archivo-latin-variable.woff2") format("woff2");
 }
 
 :root {
-  --tinta: #141310;
-  --tinta-2: #55524a;
-  --linea: #d4ccbb;
-  --papel: #f3efe6;
-  --papel-2: #e9e3d6;
+  --tinta: #111110;
+  --tinta-2: #565652;
+  --linea: #d9d9d4;
+  --papel: #ffffff;
+  --papel-2: #f0f0ed;
   --acento: #ff4a1c;
 }
 
@@ -104,9 +98,9 @@ body {
 
 h1 {
   font:
-    400 32pt/1.02 "Instrument Serif",
-    Georgia,
-    serif;
+    760 25.6pt/1.02 "Archivo",
+    sans-serif;
+  font-stretch: 114%;
   letter-spacing: -0.01em;
   margin: 0 0 2mm;
 }
@@ -117,9 +111,9 @@ h1 {
 }
 h2 {
   font:
-    400 20pt/1.15 "Instrument Serif",
-    Georgia,
-    serif;
+    760 16pt/1.15 "Archivo",
+    sans-serif;
+  font-stretch: 114%;
   margin: 0 0 3.5mm;
 }
 h3 {
@@ -139,7 +133,7 @@ strong {
 }
 h1 em,
 h2 em {
-  font-style: italic;
+  font-style: normal;
   color: var(--tinta-2);
 }
 
@@ -175,9 +169,9 @@ h2 em {
 .mirada b {
   display: block;
   font:
-    400 19pt/1.1 "Instrument Serif",
-    Georgia,
-    serif;
+    760 15.2pt/1.1 "Archivo",
+    sans-serif;
+  font-stretch: 114%;
 }
 .mirada span {
   display: block;
@@ -240,9 +234,9 @@ table.firmas .raya small {
 }
 .clausula > b {
   font:
-    400 11pt/1.4 "Instrument Serif",
-    Georgia,
-    serif;
+    760 8.8pt/1.4 "Archivo",
+    sans-serif;
+  font-stretch: 114%;
   color: var(--acento);
 }
 .clausula.larga {
