@@ -16,17 +16,23 @@ const sinPedirTarjeta = (page: Page) =>
   });
 
 // Las capturas de las Demos cambian de nombre al renovarse: ninguna referencia vieja puede quedar en la portada.
-test("todas las imágenes de la portada cargan", async ({ page }) => {
+test("todas las imágenes de la portada cargan", async ({ page, isMobile }) => {
   await irA(page, "/");
   const imagenes = page.locator("main img");
   // Los 2 celulares, Don Lucho, los cortes, los 4 flyers, la tableta y «Ponle tu nombre».
   expect(await imagenes.count()).toBeGreaterThanOrEqual(13);
+  let ocultas = 0;
   for (const img of await imagenes.all()) {
-    if (!(await img.isVisible())) continue;
+    if (!(await img.isVisible())) {
+      ocultas++;
+      continue;
+    }
     await img.scrollIntoViewIfNeeded();
     const src = await img.getAttribute("src");
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), { message: `${src}` }).toBe(true);
   }
+  // En celular la portada esconde 2; en PC se ven todas.
+  expect(ocultas, "imágenes ocultas a propósito").toBe(isMobile ? 2 : 0);
 });
 
 test("al tocar un Rubro, la portada cambia de palabra, de Demo y de aviso", async ({ page }) => {
@@ -112,6 +118,19 @@ test("el nombre del negocio aparece en la app y viaja en el mensaje de WhatsApp"
   const href = (await cierre.getByRole("link", { name: "Quiero mi demo gratis" }).getAttribute("href"))!;
   const texto = new URL(href).searchParams.get("text");
   expect(texto).toBe("Hola Piers, quiero mi demo gratis. Mi negocio es una barbería y se llama Pollos El Tumbesino.");
+});
+
+test("«Ponle tu nombre» recuerda el Rubro que se tocó arriba", async ({ page }) => {
+  await irA(page, "/");
+  await rubro(page, "barbería").click();
+  const cierre = page.locator("#tu-demo");
+  await expect(cierre.getByRole("button", { name: "barbería" })).toHaveAttribute("aria-pressed", "true");
+  const enlace = cierre.getByRole("link", { name: "Quiero mi demo gratis" });
+  await expect(enlace).toHaveAttribute("href", new RegExp(encodeURIComponent("una barbería")));
+  // Quien no tiene ninguno de los tres no debe mandar un mensaje falso.
+  await cierre.getByRole("button", { name: "Otro" }).click();
+  await expect(cierre.getByRole("button", { name: "barbería" })).toHaveAttribute("aria-pressed", "false");
+  await expect(enlace).toHaveAttribute("href", new RegExp(encodeURIComponent("de otro rubro")));
 });
 
 test("un nombre largo no se sale del celular de muestra", async ({ page }) => {
