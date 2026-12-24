@@ -79,6 +79,5 @@ Las fuentes de terceros viven en `src/fonts/` (las de la web también se cargan 
 | Archivo | Landing, Tarjeta y documentos para Clientes | Omnibus-Type | SIL OFL 1.1 | https://fonts.google.com/specimen/Archivo |
 | Tanker | Órbita (Demo de discoteca) | Indian Type Foundry | ITF Free Font License (Fontshare) · **verificar** | https://www.fontshare.com/fonts/tanker |
 | General Sans | Órbita (Demo de discoteca) | Indian Type Foundry | ITF Free Font License (Fontshare) · **verificar** | https://www.fontshare.com/fonts/general-sans |
-| Gambetta | Sin uso actual (archivos en `src/fonts/`) | Indian Type Foundry | ITF Free Font License (Fontshare) · **verificar** | https://www.fontshare.com/fonts/gambetta |
 
 **Pendiente:** leer la ITF Free Font License de Fontshare y confirmar que cubre el uso en sitios de Clientes; si no, cambiar la fuente o borrar el archivo.

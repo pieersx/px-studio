@@ -24,7 +24,6 @@
     "test": "bun test"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
     "jsqr": "^1.4.0",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
