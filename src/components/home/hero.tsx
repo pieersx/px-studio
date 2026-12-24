@@ -23,7 +23,15 @@ export function Hero() {
     const raiz = document.documentElement.style;
     raiz.setProperty("--ola-x", `${r.left + r.width / 2}px`);
     raiz.setProperty("--ola-y", `${r.top + r.height / 2}px`);
-    document.startViewTransition(() => flushSync(() => setI(n)));
+    const ola = document.startViewTransition(() => flushSync(() => setI(n)));
+    // Mientras crece, el navegador no entrega los toques a la página: el toque la corta y llega a su botón.
+    const tocar = (t: globalThis.MouseEvent) => {
+      if (t.target !== document.documentElement) return;
+      ola.skipTransition();
+      document.elementFromPoint(t.clientX, t.clientY)?.closest<HTMLElement>("a, button")?.click();
+    };
+    window.addEventListener("click", tocar);
+    ola.finished.finally(() => window.removeEventListener("click", tocar));
   }
 
   return (
