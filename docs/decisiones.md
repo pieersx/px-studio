@@ -254,7 +254,7 @@ El 22 de diciembre de 2026 Piers vio una portada 3D («La cuadra») y una Demo d
 
 | # | Decisión | Elegido |
 |---|---|---|
-| 129 | Portada 3D y tienda | Descartadas de la web. Quedan guardadas en la rama local `feat/rediseno-la-cuadra` |
+| 129 | Portada 3D y tienda | Descartadas de la web. Quedan guardadas en la etiqueta local `archivo/la-cuadra` (`git switch -c <rama> archivo/la-cuadra`) |
 | 130 | Fotos | Solo fotografías reales, de Unsplash y Pexels, sin marcas ajenas a la vista. Claude las busca y descarga (cambia la regla de `CREDITOS.md`). Broaster: pollo de cerca con luz cálida y fondo oscuro. Barbería: cortes y barberos reales. Discoteca: gente bailando, DJ y luces, a todo color |
 | 131 | Alcance | Se rediseña lo visual (portada, carta o cortes, fotos, textos). La compra, la reserva, el Pase y el Modo puerta no se tocan |
 | 132 | Números | Ninguna cifra se anima, ni en la portada ni en la Vista del dueño: cambian al instante (reemplaza a la 112). Las ventas de ejemplo siguen llegando solas (113) |
