@@ -312,6 +312,8 @@ test("discoteca: las ventas de ejemplo llenan el Evento sin pasar ningún Cupo n
 // Decisión 132: ninguna cifra sube, baja ni rueda. Se mira con movimiento normal, que es donde se vería.
 for (const demo of ["discoteca", "brosteria", "barberia"]) {
   test(`las cifras de la Vista del dueño cambian sin animación (${demo})`, async ({ page }) => {
+    // Sin el Plano 3D: aquí solo se miran cifras, y pintado por CPU deja la página sin turno para la venta.
+    await page.addInitScript(() => Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 2 }));
     await page.clock.install();
     await irA(page, `/demos/${demo}/dueno`, { conMovimiento: true });
     const cifras = page.locator("dl").first();
