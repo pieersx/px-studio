@@ -15,7 +15,7 @@
 
 - [ ] Número de WhatsApp y correo en `src/lib/site.ts` (hecho); correo con dominio y Cal.com siguen pendientes; Instagram se quitó hasta que exista la cuenta
 - [ ] Comprar dominio (ej. `pxstudio.pe`) y conectarlo en Vercel
-- [ ] Publicar el repo en GitHub y desplegar en Vercel
+- [x] Publicar el repo en GitHub y desplegar en Vercel (`px-studio.vercel.app`, sin dominio propio todavía)
 - [ ] Pedir permiso al dueño de la discoteca (caso en curso) para nombrarlo en el portafolio
 - [ ] Crear el espacio de Notion con la estructura de `docs/negocio/herramientas.md`
 
@@ -277,3 +277,17 @@ El 22 de diciembre de 2026 Piers preguntó si la Demo de la discoteca ya era lo 
 | 142 | Cabecera y pie | Cabecera fija con Eventos, Boxes, Cómo llegar y Comprar Entrada; en celular, un menú. El pie dice dónde queda, el horario y qué piden en la puerta. La dirección y el Instagram son inventados y el pie lo aclara; WhatsApp abre el chat de PX Studio |
 | 143 | Vista del dueño | Cuánto vendió cada Flyer, los Ingresos en grande con el color del Evento y el mismo Plano: al tocar un Box separado se ve quién viene y cuánto falta cobrarle |
 | 144 | Fechas | Vie 25, Sáb 26 y Jue 31 de diciembre de 2026, y Sáb 9 de enero de 2027. Se cambian en `data.ts` cuando pasen y luego se corre `bun run og` y `bun run capturas:portada discoteca` |
+
+## Ronda 21: la portada de PX Studio al nivel de las Demos
+
+El 23 de diciembre de 2026 Pieers pidió dejar todo listo para enseñarlo a Clientes: menos texto, más impacto, celular primero y que nada parezca hecho por IA. Las tres Demos ya estaban a ese nivel; la portada no. Papel crema, serif cursiva, etiquetas «01 · 02» y tres tarjetas de precios son la plantilla que `calidad-visual.md` pide evitar.
+
+| # | Decisión | Elegido |
+|---|---|---|
+| 145 | Idea de la portada | «El estudio se calla y habla tu negocio»: el dueño toca pollería, barbería o discoteca y la portada toma el color, la letra y la Demo de su Rubro. El estudio queda en blanco, tinta y naranja, con Archivo ancha en títulos (reemplaza el papel crema y la Instrument Serif de la 99, también en la Tarjeta y los PDF). Marca nueva: PX dibujado con píxeles |
+| 146 | 3D de la portada | Dos celulares en 3D que se giran con el dedo: en uno compra el Usuario final y al otro le cae la venta al dueño (cumple el golpe de la 124). Con `three` directo, como el Plano (141), modelados en código. Se arman en un worker (un hilo aparte) con la página ya cargada: en el hilo de la página la trababan unos 3,5 s en un celular simulado y Lighthouse daba 71; así da entre 91 y 100. Solo si hay tarjeta gráfica; si no, se quedan en imagen |
+| 147 | Cierre | «Ponle tu nombre»: el dueño escribe el nombre de su negocio y lo ve puesto en una app de su Rubro; el botón «Quiero mi demo gratis» abre WhatsApp con ese nombre (82 y 124) |
+| 148 | Qué se quitó | La cinta de rubros, la lista de tecnologías (al dueño no le dice nada), la etiqueta «El más pedido» del Paquete Pro (aún no hay ventas que lo respalden, como en la 137) y el Caso de la discoteca, que vuelve con nombre y fotos cuando haya permiso (13) |
+| 149 | Momentos de animación | Tres, como en las Demos (104): la ola de color al cambiar de Rubro, los celulares que giran con el aviso de venta, y las Demos que se cubren una a otra al bajar, con la tableta que se endereza al final. Las dos últimas son CSS, sin JavaScript |
+| 150 | Para que lo encuentren | Vista previa propia al compartir la portada, la pollería y la barbería; descripción en cada una, `sitemap.xml`, `robots.txt`, datos del estudio para Google y página 404 |
+| 151 | Librerías | Todo en su última versión estable, salvo TypeScript: se queda en la 6 porque `typescript-eslint` aún no admite la 7 |
