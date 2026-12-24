@@ -1,5 +1,6 @@
 "use client";
 
+import { puede3D } from "@/lib/puede-3d";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
@@ -21,17 +22,6 @@ export const ESTADOS_CON_COLOR = {
 export function etiquetaDeBox(box: Box, estado: EstadoBox) {
   const n = niveles[box.nivel];
   return `Box ${box.id}, ${n.nombre}, hasta ${n.personas} personas, S/ ${n.precio}, ${estado === "libre" ? "libre" : ESTADOS_CON_COLOR[estado].leyenda.toLowerCase()}`;
-}
-
-/** Si vale la pena descargar el 3D en este equipo. */
-function puede3D() {
-  const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-  return (
-    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-    !n.connection?.saveData &&
-    (n.deviceMemory ?? 8) >= 4 &&
-    (n.hardwareConcurrency ?? 8) >= 4
-  );
 }
 
 const TOQUE_MIN = 44; // px de pantalla: área de toque mínima en celular (calidad-visual.md)
