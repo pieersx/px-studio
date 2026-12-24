@@ -4,6 +4,17 @@ import { irA } from "./ayudantes";
 const hero = (page: Page) => page.locator("section.hero");
 const rubro = (page: Page, nombre: string) => hero(page).getByRole("button", { name: nombre });
 
+// La CI pinta sin tarjeta gráfica: se quita solo esa condición, a un cuarto de definición.
+const sinPedirTarjeta = (page: Page) =>
+  page.addInitScript(() => {
+    Object.defineProperty(window, "devicePixelRatio", { get: () => 0.25 });
+    Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 8 });
+    const original = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function (this: Worker, orden: object, traspaso: Transferable[]) {
+      return original.call(this, { ...orden, porSoftware: true }, { transfer: traspaso });
+    } as typeof original;
+  });
+
 // Las capturas de las Demos cambian de nombre al renovarse: ninguna referencia vieja puede quedar en la portada.
 test("todas las imágenes de la portada cargan", async ({ page }) => {
   await irA(page, "/");
@@ -38,23 +49,36 @@ test("al tocar un Rubro, la portada cambia de palabra, de Demo y de aviso", asyn
   }
 });
 
+test("un segundo toque mientras crece el color también cuenta", async ({ page }) => {
+  await irA(page, "/", { conMovimiento: true });
+  // Toques en el punto de la pantalla, como un dedo: click() espera a que nada tape el botón y no vería el fallo.
+  const tocar = async (nombre: string) => {
+    const r = (await rubro(page, nombre).boundingBox())!;
+    await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+  };
+  await tocar("barbería");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("barbería");
+  await tocar("discoteca");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("discoteca");
+});
+
 // Comparte turno con el Plano: dos escenas pintadas por CPU a la vez ahogan la máquina.
 test("los celulares pasan a 3D y siguen vivos tras cambiar de Rubro", { lock: "maqueta-3d" }, async ({ page }) => {
   test.setTimeout(60_000);
   const errores: string[] = [];
-  page.on("pageerror", (e) => errores.push(e.message));
-  // La CI pinta sin tarjeta gráfica: se quita solo esa condición, a un cuarto de definición.
-  await page.addInitScript(() => {
-    Object.defineProperty(window, "devicePixelRatio", { get: () => 0.25 });
-    Object.defineProperty(navigator, "hardwareConcurrency", { get: () => 8 });
-    const original = Worker.prototype.postMessage;
-    Worker.prototype.postMessage = function (this: Worker, orden: object, traspaso: Transferable[]) {
-      return original.call(this, { ...orden, porSoftware: true }, { transfer: traspaso });
-    } as typeof original;
+  let motivo = "todavía no avisó";
+  page.on("console", (m) => {
+    if (m.text().startsWith("Portada sin 3D")) motivo = m.text();
   });
+  page.on("pageerror", (e) => errores.push(e.message));
+  await sinPedirTarjeta(page);
   await irA(page, "/", { conMovimiento: true });
   const lienzo = page.getByTestId("celulares-3d");
-  await expect(lienzo).toHaveCSS("opacity", "1", { timeout: 20_000 });
+  await expect(lienzo)
+    .toHaveCSS("opacity", "1", { timeout: 20_000 })
+    .catch((e) => {
+      throw new Error(motivo, { cause: e });
+    });
   for (const nombre of ["barbería", "discoteca", "pollería"]) {
     await rubro(page, nombre).click();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(nombre);
@@ -64,7 +88,8 @@ test("los celulares pasan a 3D y siguen vivos tras cambiar de Rubro", { lock: "m
 });
 
 test("con movimiento reducido los celulares se quedan en imagen", async ({ page }) => {
-  await irA(page, "/", { reposo: 1000 });
+  await sinPedirTarjeta(page); // si no, sin tarjeta gráfica pasaría siempre
+  await irA(page, "/", { reposo: 4000 });
   await expect(page.getByTestId("celulares-3d")).toHaveCSS("opacity", "0");
   await expect(page.locator(".celulares img").first()).toBeVisible();
 });
