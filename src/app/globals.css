@@ -2,23 +2,31 @@
 
 /* inline: cada Demo define --font-display-demo en su página y la clase lo lee en ese elemento. */
 @theme inline {
-  --font-display: var(--font-display-demo, var(--font-geist)), sans-serif;
+  --font-display: var(--font-display-demo, var(--font-archivo)), sans-serif;
 }
 
-/* Identidad PX Studio: papel, tinta y un solo acento. Sin degradados morados. */
+/* Identidad PX Studio: blanco, tinta y naranja señal. El color lo ponen los negocios, no el estudio (decisión 145). */
 @theme {
-  --color-paper: #f3efe6;
-  --color-paper-2: #e9e3d6;
-  --color-ink: #141310;
-  --color-ink-2: #55524a;
-  --color-line: #d4ccbb;
+  --color-paper: #ffffff;
+  --color-paper-2: #f0f0ed;
+  --color-ink: #111110;
+  --color-ink-2: #565652;
+  --color-line: #d9d9d4;
   --color-signal: #ff4a1c;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Titulares del estudio: Archivo ancha y pesada, como un rótulo. */
+@utility rotulo {
+  font-family: var(--font-archivo), sans-serif;
+  font-stretch: 116%;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  text-wrap: balance;
 }
 
 html {
@@ -38,46 +46,8 @@ body {
   color: var(--color-paper);
 }
 
-/* Grano de papel sutil: da textura y evita el look "plano generado". */
-.grain::after {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  animation: marquee 38s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .marquee {
-    animation: none;
-  }
-}
-
-/* Flotación suave de los celulares del hero: en CSS para no ocupar el hilo principal. */
-@keyframes flotar {
-  50% {
-    translate: 0 -10px;
-  }
-}
-.flotar {
-  animation: flotar 5s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .flotar {
-    animation: none;
   }
 }

@@ -1,0 +1,57 @@
+/* Cada letra tiene otro ancho: con su tamaño, las tres palabras llenan la pantalla. El alto es el mismo para las tres:
+   al cambiar de Rubro, los botones no se mueven de debajo del dedo. */
+.hero-palabra {
+  height: min(60vw, 26rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+.hero[data-rubro="brosteria"] .hero-palabra {
+  font-size: min(26vw, 11rem);
+}
+.hero[data-rubro="barberia"] .hero-palabra {
+  font-size: min(32vw, 14rem);
+}
+.hero[data-rubro="discoteca"] .hero-palabra {
+  font-size: min(25vw, 11.5rem);
+}
+@media (min-width: 1024px) {
+  .hero-palabra {
+    height: min(24vw, 33svh, 20rem);
+  }
+  .hero[data-rubro="brosteria"] .hero-palabra {
+    font-size: min(17.6vw, 29svh, 16.5rem);
+  }
+  .hero[data-rubro="barberia"] .hero-palabra {
+    font-size: min(23vw, 33svh, 20rem);
+  }
+  .hero[data-rubro="discoteca"] .hero-palabra {
+    font-size: min(20.5vw, 31svh, 18rem);
+  }
+}
+
+/* La ola: el color nuevo crece en círculo desde el botón. Los celulares van aparte para que se vean girar encima. */
+.celulares {
+  view-transition-name: celulares;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: ola 0.75s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+::view-transition-old(celulares) {
+  display: none;
+}
+::view-transition-new(celulares) {
+  animation: none;
+}
+@keyframes ola {
+  from {
+    clip-path: circle(0 at var(--ola-x) var(--ola-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--ola-x) var(--ola-y));
+  }
+}
