@@ -3,6 +3,7 @@ import { Hero } from "@/components/home/hero";
 import { letras } from "@/components/home/letras";
 import { Nav } from "@/components/home/nav";
 import { LoQueVesTu, Pie, Precios, Proceso } from "@/components/home/secciones";
+import { RubroElegido } from "@/components/home/rubro";
 import { Trabajo } from "@/components/home/trabajo";
 import { TuDemo } from "@/components/home/tu-demo";
 import { paquetes } from "@/lib/catalog";
@@ -37,12 +38,14 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datos).replace(/</g, "\\u003c") }} />
       <Nav />
       <main>
-        <Hero />
-        <Trabajo />
-        <LoQueVesTu />
-        <Precios />
-        <Proceso />
-        <TuDemo />
+        <RubroElegido>
+          <Hero />
+          <Trabajo />
+          <LoQueVesTu />
+          <Precios />
+          <Proceso />
+          <TuDemo />
+        </RubroElegido>
       </main>
       <Pie />
     </div>

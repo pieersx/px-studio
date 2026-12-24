@@ -5,6 +5,7 @@ import { useState } from "react";
 import { demos, type Demo } from "@/lib/catalog";
 import { waLink } from "@/lib/site";
 import { letraDe, pesoDe } from "./letra-de";
+import { useRubro } from "./rubro";
 
 // El cierre: el dueño escribe el nombre de su negocio y lo ve puesto en una app de su Rubro (decisión 147).
 const vistas: Record<Demo["slug"], { foto: string; donde: string; accion: string; velo: string; frase: string }> = {
@@ -34,8 +35,9 @@ const LARGO = 24;
 
 export function TuDemo() {
   const [nombre, setNombre] = useState("");
-  const [i, setI] = useState(0);
-  const demo = demos[i];
+  const { demo, elegir } = useRubro();
+  // Quien tiene otro negocio lo dice en el mensaje; la app de muestra se queda con el último Rubro.
+  const [otro, setOtro] = useState(false);
   const v = vistas[demo.slug];
   const limpio = nombre.trim();
   const visible = limpio || "Tu negocio";
@@ -44,7 +46,7 @@ export function TuDemo() {
   const letra = { brosteria: 0.68, barberia: 0.42, discoteca: 0.5 }[demo.slug];
   const tamano = Math.min(21, 84 / (larga * letra));
 
-  const mensaje = `Hola Piers, quiero mi demo gratis. Mi negocio es una ${demo.negocio}${limpio ? ` y se llama ${limpio}` : ""}.`;
+  const mensaje = `Hola Piers, quiero mi demo gratis. Mi negocio es ${otro ? "de otro rubro" : `una ${demo.negocio}`}${limpio ? ` y se llama ${limpio}` : ""}.`;
 
   return (
     <section id="tu-demo" aria-labelledby="titulo-tu-demo" className="scroll-mt-14 overflow-hidden bg-signal text-ink">
@@ -65,17 +67,28 @@ export function TuDemo() {
             />
           </label>
           <div role="group" aria-label="Tipo de negocio" className="mt-8 flex flex-wrap gap-2">
-            {demos.map((d, n) => (
+            {demos.map((d) => (
               <button
                 key={d.slug}
                 type="button"
-                aria-pressed={n === i}
-                onClick={() => setI(n)}
-                className={`min-h-12 rounded-full border-2 border-ink px-5 text-[16px] font-semibold transition-colors first-letter:uppercase ${n === i ? "bg-ink text-paper" : ""}`}
+                aria-pressed={!otro && d === demo}
+                onClick={() => {
+                  setOtro(false);
+                  elegir(d.slug);
+                }}
+                className={`min-h-12 rounded-full border-2 border-ink px-5 text-[16px] font-semibold transition-colors first-letter:uppercase ${!otro && d === demo ? "bg-ink text-paper" : ""}`}
               >
                 {d.negocio}
               </button>
             ))}
+            <button
+              type="button"
+              aria-pressed={otro}
+              onClick={() => setOtro(true)}
+              className={`min-h-12 rounded-full border-2 border-ink px-5 text-[16px] font-semibold transition-colors ${otro ? "bg-ink text-paper" : ""}`}
+            >
+              Otro
+            </button>
           </div>
           <a
             href={waLink(mensaje)}
@@ -85,7 +98,7 @@ export function TuDemo() {
           >
             Quiero mi demo gratis
           </a>
-          <p className="mt-4 text-[16px] font-medium">Se abre WhatsApp con tu mensaje listo. ¿Otro tipo de negocio? Escríbeme igual.</p>
+          <p className="mt-4 text-[16px] font-medium">Se abre WhatsApp con tu mensaje listo.</p>
         </div>
 
         {/* La app con su nombre, asomada desde abajo */}

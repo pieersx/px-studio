@@ -3,27 +3,27 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { flushSync } from "react-dom";
-import { useState, type CSSProperties, type MouseEvent } from "react";
-import { demos } from "@/lib/catalog";
+import { type CSSProperties, type MouseEvent } from "react";
+import { demos, type Demo } from "@/lib/catalog";
 import { Celulares } from "./celulares";
 import "./hero.css";
 import { letraDe, pesoDe } from "./letra-de";
+import { useRubro } from "./rubro";
 
 // «El estudio se calla y habla tu negocio» (decisión 145): al tocar un Rubro, la portada toma su color, su letra y su Demo.
 export function Hero() {
-  const [i, setI] = useState(0);
-  const demo = demos[i];
+  const { demo, elegir: cambiar } = useRubro();
 
-  function elegir(n: number, e: MouseEvent) {
-    if (n === i) return;
+  function elegir(slug: Demo["slug"], e: MouseEvent) {
+    if (slug === demo.slug) return;
     const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!document.startViewTransition || quieto) return setI(n);
+    if (!document.startViewTransition || quieto) return cambiar(slug);
     // El color sale del botón que se tocó y cubre la pantalla.
     const r = e.currentTarget.getBoundingClientRect();
     const raiz = document.documentElement.style;
     raiz.setProperty("--ola-x", `${r.left + r.width / 2}px`);
     raiz.setProperty("--ola-y", `${r.top + r.height / 2}px`);
-    const ola = document.startViewTransition(() => flushSync(() => setI(n)));
+    const ola = document.startViewTransition(() => flushSync(() => cambiar(slug)));
     // Mientras crece, el navegador no entrega los toques a la página: el toque la corta y llega a su botón.
     const tocar = (t: globalThis.MouseEvent) => {
       if (t.target !== document.documentElement) return;
@@ -61,14 +61,14 @@ export function Hero() {
             ¿Qué negocio tienes?
           </p>
           <div role="group" aria-labelledby="que-negocio" className="mt-3 flex flex-wrap gap-2">
-            {demos.map((d, n) => (
+            {demos.map((d) => (
               <button
                 key={d.slug}
                 type="button"
-                aria-pressed={n === i}
-                onClick={(e) => elegir(n, e)}
+                aria-pressed={d === demo}
+                onClick={(e) => elegir(d.slug, e)}
                 className="min-h-12 rounded-full border-2 border-current px-4 text-[16px] font-semibold transition-colors first-letter:uppercase sm:px-5"
-                style={n === i ? { background: demo.color.tinta, color: demo.color.fondo, borderColor: demo.color.tinta } : undefined}
+                style={d === demo ? { background: demo.color.tinta, color: demo.color.fondo, borderColor: demo.color.tinta } : undefined}
               >
                 {d.negocio}
               </button>
