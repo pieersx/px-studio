@@ -5,7 +5,10 @@ import { Barberia } from "./barberia";
 
 const font = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], variable: "--font-display-demo" });
 
-export const metadata: Metadata = { title: "Demo barbería · Navaja & Co." };
+export const metadata: Metadata = {
+  title: "Demo de barbería · Navaja & Co.",
+  description: "Elige el corte por su foto, tu barbero y la hora. Demo de reservas en línea para barberías, hecha por PX Studio en Lima.",
+};
 
 export default function Page() {
   return (

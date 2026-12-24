@@ -17,6 +17,7 @@
     "capturas:portada": "bun scripts/capturas-portada.mjs",
     "flyers": "bun scripts/orbita-flyers.mjs",
     "og": "bun scripts/orbita-og.mjs",
+    "og:paginas": "bun scripts/og-paginas.mjs",
     "documentos": "bun scripts/documentos.mjs",
     "comprobar:docs": "bun scripts/comprobar-docs.mjs",
     "prepare": "git config core.hooksPath .githooks",
