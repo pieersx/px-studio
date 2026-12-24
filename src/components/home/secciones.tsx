@@ -24,7 +24,7 @@ export function LoQueVesTu() {
         <div className="tableta mx-auto -mb-[9%] max-w-[1180px] rounded-[clamp(14px,2.2vw,30px)] bg-ink p-[clamp(7px,1vw,14px)] shadow-[0_50px_90px_-30px_rgba(17,17,16,0.55)]">
           <div className="relative aspect-[1280/800] overflow-hidden rounded-[clamp(8px,1.4vw,18px)]">
             <Image
-              src="/home/don-lucho-dueno.webp"
+              src="/home/don-lucho-pedidos.webp"
               alt="Vista del dueño de Don Lucho: ventas del día y pedidos nuevos, en cocina, en camino y entregados"
               fill
               sizes="(min-width: 1240px) 1160px, 94vw"
