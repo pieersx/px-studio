@@ -13,13 +13,9 @@ export function DemoBar({ rubro, slug, vista }: { rubro: string; slug: string; v
     // `data-fuera-44px`: esta franja es de PX Studio, no de la Demo; el revisor de 44 px (e2e/botones.spec.ts) no la mide.
     <div
       data-fuera-44px
-      className="sticky top-0 z-[70] flex h-12 items-center justify-between gap-2 bg-[#141310] px-3 font-sans text-[13px] text-[#f3efe6] sm:px-4"
+      className="sticky top-0 z-[70] flex h-12 items-center justify-between gap-2 bg-[#111110] px-3 font-sans text-[13px] text-[#ffffff] sm:px-4"
     >
-      <Link
-        href="/#trabajo"
-        aria-label="Volver a PX Studio"
-        className="flex min-h-11 items-center gap-1.5 px-1 opacity-85 hover:opacity-100"
-      >
+      <Link href="/#demos" aria-label="Volver a PX Studio" className="flex min-h-11 items-center gap-1.5 px-1 opacity-85 hover:opacity-100">
         <ArrowLeft className="size-4" aria-hidden />{" "}
         <span className="hidden sm:inline" aria-hidden>
           PX Studio
@@ -36,7 +32,7 @@ export function DemoBar({ rubro, slug, vista }: { rubro: string; slug: string; v
         href={waLink(`Hola Piers, vi la demo de ${rubro} y quiero una para mi negocio.`)}
         target="_blank"
         rel="noreferrer"
-        className="flex min-h-9 items-center rounded-full bg-[#ff4a1c] px-3 font-semibold text-[#141310]"
+        className="flex min-h-9 items-center rounded-full bg-[#ff4a1c] px-3 font-semibold text-[#111110]"
       >
         Quiero uno así
       </a>

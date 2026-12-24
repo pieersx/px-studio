@@ -17,6 +17,8 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 
 ## Portada de PX Studio
 
+- El estudio es neutro y el color, la letra y las fotos los pone cada Demo (decisión 145). Un Rubro nuevo entra en `src/lib/catalog.ts` con su color, su letra (`src/components/home/letras.ts`) y su aviso; no se inventa un color del estudio para él.
+- Lo que devuelve una promesa no se pasa como cuerpo de un `useEffect` (`useEffect(() => escena.mostrar(x))`): React la toma por la limpieza y la página se cae en el siguiente cambio. Va entre llaves.
 - Si un cambio altera lo que se ve de una demo, el mismo cambio renueva sus capturas de la portada (`bun run capturas:portada <demo>`, en `public/home/`) y su texto en `src/lib/catalog.ts`. La portada es lo primero que ve un cliente: una captura vieja vende una demo que ya no existe. `next/image` guarda en caché cada imagen optimizada por su nombre: si una captura nueva reemplaza a una ya publicada y la portada sigue mostrando la vieja, publícala con otro nombre.
 
 ## Pruebas
@@ -31,11 +33,12 @@ Reglas que se aplican al **revisar** un cambio. Lo que una máquina puede revisa
 
 ## Material para Clientes
 
-- Todo documento o pantalla para un Cliente usa la identidad de la landing (`src/app/globals.css`: papel, tinta y señal; Geist e Instrument Serif). Se compara contra ella antes de darlo por bueno.
+- Todo documento o pantalla para un Cliente usa la identidad de la landing (`src/app/globals.css`: blanco, tinta y señal; Archivo ancha en títulos y Geist en lo demás). Se compara contra ella antes de darlo por bueno.
 - Los PDF se revisan abiertos, página por página, no solo con el comando que los genera.
 
 ## Rendimiento de la portada
 
+- Un 3D que se ve al entrar se arma en un worker con `OffscreenCanvas` (`src/components/home/celulares-worker.ts`), no en el hilo de la página: compilar sus materiales la traba varios segundos en un celular. La CI no lo ve porque no tiene tarjeta gráfica y se queda con las imágenes: se mide en una PC con ella, con `bun run lh http://localhost:3000/`.
 - Lighthouse da un LCP **simulado** (red lenta calculada) y uno **observado**; lo que ve una persona se parece al observado. Antes de perseguir un LCP alto, mira el observado en el JSON de `bun run lh` y no cambies código por la simulación sola.
 - Lo que se pinta primero (portada, flyer, fondo) no usa filtros ni mezclas en el navegador (`blur`, `backdrop-blur`, `mix-blend-*`, `grayscale`, transformaciones 3D fijas). El efecto se prepara en la imagen de antemano, como en `scripts/orbita-flyers.mjs`. En celulares lentos esos filtros retrasan la primera pintura y bajan Lighthouse de 90. Una sombra quieta (`box-shadow`, como la del flyer o el resplandor del #31) sí se permite: no es un filtro y Lighthouse se quedó en 94 con ella.
 

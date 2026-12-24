@@ -2,65 +2,59 @@
 // La explicación de cada precio está en docs/negocio/precios.md.
 
 export type Demo = {
-  slug: string;
-  /** Captura en celular para la portada (bun run capturas:portada). Va escrita aquí porque su nombre cambia al renovarla. */
-  captura: string;
-  rubro: string;
+  slug: "brosteria" | "barberia" | "discoteca";
+  /** Cómo llama el dueño a su negocio: completa «Tu … vende mientras tú atiendes». */
+  negocio: string;
   nombre: string;
+  /** Lo que hace el Usuario final, en una línea. */
   resumen: string;
-  funciones: string[];
   paquete: "Básico" | "Pro" | "Premium";
   desde: number;
   semanas: string;
-  // colores de la miniatura del catálogo
-  bg: string;
-  fg: string;
-  accent: string;
+  /** Capturas en celular para la portada (bun run capturas:portada). Van escritas aquí porque su nombre cambia al renovarlas. */
+  pantallas: { usuario: string; dueno: string };
+  /** El aviso que le llega al dueño en la portada. */
+  aviso: { titulo: string; detalle: string };
+  /** Colores con los que la portada se pinta de este Rubro. */
+  color: { fondo: string; tinta: string; boton: string; botonTinta: string };
 };
 
 export const demos: Demo[] = [
   {
     slug: "brosteria",
-    captura: "/home/don-lucho-inicio.webp",
-    rubro: "Brostería · Pollería",
-    nombre: "Don Lucho Broaster",
-    resumen: "Carta con fotos, carrito, pago con Yape o tarjeta y seguimiento del pedido.",
-    funciones: ["Carta con fotos", "Pago con Yape", "Seguimiento del pedido", "Pedidos en vivo"],
+    negocio: "pollería",
+    nombre: "Don Lucho",
+    resumen: "Elige, paga con Yape y mira cómo avanza su pedido.",
     paquete: "Pro",
     desde: 2500,
     semanas: "3–4 semanas",
-    bg: "#170D07",
-    fg: "#FFF1D6",
-    accent: "#FFB81C",
+    pantallas: { usuario: "/home/don-lucho-inicio.webp", dueno: "/home/don-lucho-dueno-movil.webp" },
+    aviso: { titulo: "Nuevo pedido, S/ 74.90", detalle: "Combo Familiar, pagado con Yape" },
+    color: { fondo: "#FFB81C", tinta: "#170D07", boton: "#170D07", botonTinta: "#FFF1D6" },
   },
   {
     slug: "barberia",
-    captura: "/home/navaja-inicio.webp",
-    rubro: "Barbería · Salón",
+    negocio: "barbería",
     nombre: "Navaja & Co.",
-    resumen: "Reserva en 4 pasos: servicio, barbero, día y hora. El cliente recibe la confirmación y el recordatorio.",
-    funciones: ["Menú de cortes", "Reserva por barbero", "Adelanto con Yape", "Agenda del día"],
+    resumen: "Elige el corte por su foto, su barbero y la hora.",
     paquete: "Pro",
     desde: 2800,
     semanas: "3–5 semanas",
-    bg: "#0E2B25",
-    fg: "#F0F3EE",
-    accent: "#F2B632",
+    pantallas: { usuario: "/home/navaja-inicio.webp", dueno: "/home/navaja-dueno-movil.webp" },
+    aviso: { titulo: "Nueva reserva, hoy 16:15", detalle: "Taper fade con Kevin" },
+    color: { fondo: "#0E2B25", tinta: "#F0F3EE", boton: "#F2B632", botonTinta: "#10201C" },
   },
   {
     slug: "discoteca",
-    captura: "/home/orbita-inicio.webp",
-    rubro: "Discoteca · Lounge",
+    negocio: "discoteca",
     nombre: "Órbita",
-    resumen:
-      "Cada Evento con su flyer y su link para WhatsApp, Entradas con cupos en vivo y Boxes que se separan con adelanto sobre el Plano.",
-    funciones: ["Flyer de cada Evento", "Compra en 2 toques", "Plano de Boxes", "Pase con QR"],
+    resumen: "Compra su Entrada en 2 toques o separa un Box en el Plano 3D.",
     paquete: "Premium",
     desde: 6500,
     semanas: "6–8 semanas",
-    bg: "#000000",
-    fg: "#FFFFFF",
-    accent: "#FF2E93",
+    pantallas: { usuario: "/home/orbita-inicio.webp", dueno: "/home/orbita-dueno-movil.webp" },
+    aviso: { titulo: "Box P3 separado, S/ 350", detalle: "Noche Neón, zona Pista" },
+    color: { fondo: "#FF2E93", tinta: "#000000", boton: "#000000", botonTinta: "#FFFFFF" },
   },
 ];
 
@@ -75,7 +69,7 @@ export type Paquete = {
 export const paquetes: Paquete[] = [
   {
     nombre: "Básico",
-    para: "Negocios que necesitan aparecer y vender por WhatsApp",
+    para: "Para aparecer en Google y vender por WhatsApp",
     rango: "S/ 900 – 1,500",
     semanas: "1–2 semanas",
     incluye: [
@@ -88,7 +82,7 @@ export const paquetes: Paquete[] = [
   },
   {
     nombre: "Pro",
-    para: "Negocios que quieren pedidos o reservas sin llamadas",
+    para: "Para recibir pedidos o reservas sin llamadas",
     rango: "S/ 2,500 – 4,500",
     semanas: "3–5 semanas",
     incluye: [
@@ -101,7 +95,7 @@ export const paquetes: Paquete[] = [
   },
   {
     nombre: "Premium",
-    para: "Negocios con caja, inventario o varios locales",
+    para: "Para manejar caja, inventario o varios locales",
     rango: "S/ 6,000 – 15,000+",
     semanas: "6–12 semanas",
     incluye: [

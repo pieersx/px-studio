@@ -1,143 +1,83 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
-import { ArrowDownRight } from "lucide-react";
+import { flushSync } from "react-dom";
+import { useState, type CSSProperties, type MouseEvent } from "react";
 import { demos } from "@/lib/catalog";
-import { site, waLink } from "@/lib/site";
-import { Phone } from "./phone";
+import { Celulares } from "./celulares";
+import "./hero.css";
+import { letraDe, pesoDe } from "./letra-de";
 
-const ease = [0.16, 1, 0.3, 1] as const;
-
+// «El estudio se calla y habla tu negocio» (decisión 145): al tocar un Rubro, la portada toma su color, su letra y su Demo.
 export function Hero() {
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 80, damping: 18 });
-  const sy = useSpring(my, { stiffness: 80, damping: 18 });
+  const [i, setI] = useState(0);
+  const demo = demos[i];
+
+  function elegir(n: number, e: MouseEvent) {
+    if (n === i) return;
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || quieto) return setI(n);
+    // El color sale del botón que se tocó y cubre la pantalla.
+    const r = e.currentTarget.getBoundingClientRect();
+    const raiz = document.documentElement.style;
+    raiz.setProperty("--ola-x", `${r.left + r.width / 2}px`);
+    raiz.setProperty("--ola-y", `${r.top + r.height / 2}px`);
+    document.startViewTransition(() => flushSync(() => setI(n)));
+  }
 
   return (
     <section
-      className="relative mx-auto grid min-h-[100svh] max-w-[1280px] items-center gap-14 px-5 pt-28 pb-16 md:px-10 lg:grid-cols-[1fr_1.05fr]"
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        mx.set((e.clientX - r.left) / r.width - 0.5);
-        my.set((e.clientY - r.top) / r.height - 0.5);
-      }}
+      className="hero relative overflow-hidden"
+      data-rubro={demo.slug}
+      style={
+        {
+          background: demo.color.fondo,
+          color: demo.color.tinta,
+          "--boton": demo.color.boton,
+          "--boton-tinta": demo.color.botonTinta,
+          ...letraDe(demo.slug),
+        } as CSSProperties
+      }
     >
-      <div>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          className="mb-8 flex items-center gap-2 font-mono text-[12px] tracking-wide text-ink-2 uppercase"
-        >
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-60" />
-            <span className="relative inline-flex size-2 rounded-full bg-signal" />
-          </span>
-          Agenda abierta · enero 2027 · {site.city}
-        </motion.p>
-
-        <h1 className="font-serif text-[clamp(3rem,8.2vw,7.4rem)] leading-[0.92] tracking-[-0.02em]">
-          {["Webs que venden", "mientras tú", "atiendes."].map((line, i) => (
-            <span key={line} className="block overflow-hidden pb-1">
-              <motion.span
-                className={`block ${i === 1 ? "text-ink-2 italic" : ""}`}
-                initial={{ y: "105%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.1 + i * 0.09, ease }}
-              >
-                {line}
-              </motion.span>
-            </span>
-          ))}
+      <div className="mx-auto grid max-w-[1440px] px-5 md:px-10 lg:min-h-[min(calc(100svh-56px),940px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_auto_1fr]">
+        <h1 className="contents">
+          <span className={`hero-palabra z-10 col-span-full pt-6 font-display lg:pt-9 ${pesoDe[demo.slug]}`}>
+            Tu <span className="inline-block">{demo.negocio}</span>
+          </span>{" "}
+          <span className="rotulo mt-2 text-[clamp(1.9rem,3.5vw,3.4rem)] lg:mt-6">vende mientras tú atiendes.</span>
         </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5, ease }}
-          className="mt-8 max-w-[30rem] text-[18px] leading-relaxed text-ink-2"
-        >
-          Pedidos, reservas y entradas con pago, para tu negocio.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.62, ease }}
-          className="mt-10 flex flex-wrap items-center gap-3"
-        >
-          <a
-            href="#trabajo"
-            className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-paper"
+        <div className="mt-6 lg:col-start-1 lg:row-start-3 lg:mt-12 lg:pb-14">
+          <p id="que-negocio" className="text-[17px] font-medium">
+            ¿Qué negocio tienes?
+          </p>
+          <div role="group" aria-labelledby="que-negocio" className="mt-3 flex flex-wrap gap-2">
+            {demos.map((d, n) => (
+              <button
+                key={d.slug}
+                type="button"
+                aria-pressed={n === i}
+                onClick={(e) => elegir(n, e)}
+                className="min-h-12 rounded-full border-2 border-current px-4 text-[16px] font-semibold transition-colors first-letter:uppercase sm:px-5"
+                style={n === i ? { background: demo.color.tinta, color: demo.color.fondo, borderColor: demo.color.tinta } : undefined}
+              >
+                {d.negocio}
+              </button>
+            ))}
+          </div>
+          <Link
+            href={`/demos/${demo.slug}`}
+            className="mt-6 flex min-h-15 items-center justify-center gap-3 rounded-full bg-(--boton) px-8 text-[18px] font-semibold text-(--boton-tinta) transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
-            Probar las demos
-            <ArrowDownRight className="size-4 transition-transform group-hover:rotate-[-45deg]" aria-hidden />
-          </a>
-          <a
-            href={waLink("Hola Piers, vi tu portafolio y quiero conversar sobre mi negocio.")}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-12 items-center rounded-full border border-ink/25 px-6 text-[15px] font-medium transition-colors hover:border-ink"
-          >
-            WhatsApp
-          </a>
-        </motion.div>
-      </div>
+            Probar la demo <ArrowRight className="size-5" aria-hidden />
+          </Link>
+        </div>
 
-      {/* Tres celulares con las demos reales */}
-      <div className="relative mx-auto h-[440px] w-full max-w-[560px] sm:h-[560px]">
-        {demos.map((d, i) => (
-          <HeroPhone key={d.slug} i={i} sx={sx} sy={sy} slug={d.slug} captura={d.captura} nombre={d.nombre} />
-        ))}
+        <div className="-mx-5 mt-2 h-[min(96vw,460px)] md:mx-0 md:h-[600px] lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:-mt-12 lg:h-auto lg:min-h-[560px]">
+          <Celulares demo={demo} />
+        </div>
       </div>
     </section>
-  );
-}
-
-const poses = [
-  { left: "0%", top: 60, rotate: -8, z: 1 },
-  { left: "31%", top: 0, rotate: 0, z: 3 },
-  { left: "62%", top: 70, rotate: 8, z: 2 },
-];
-
-function HeroPhone({
-  i,
-  sx,
-  sy,
-  slug,
-  captura,
-  nombre,
-}: {
-  i: number;
-  sx: MotionValue<number>;
-  sy: MotionValue<number>;
-  slug: string;
-  captura: string;
-  nombre: string;
-}) {
-  const depth = [10, 22, 14][i];
-  const x = useTransform(sx, (v) => v * depth);
-  const y = useTransform(sy, (v) => v * depth);
-  const pose = poses[i];
-  return (
-    <motion.div
-      initial={{ y: 60, rotate: 0 }}
-      animate={{ y: 0, rotate: pose.rotate }}
-      transition={{ duration: 1.1, delay: 0.3 + i * 0.12, ease }}
-      style={{ x, y, left: pose.left, top: pose.top, zIndex: pose.z }}
-      className="absolute w-[38%]"
-    >
-      <div className="flotar transition-transform duration-500 hover:scale-[1.04]" style={{ animationDuration: `${5 + i}s` }}>
-        <Link
-          href={`/demos/${slug}`}
-          aria-label={`Abrir la demo ${nombre}`}
-          className="block rounded-[2.4rem] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-signal"
-        >
-          <Phone src={captura} alt="" eager high={i === 1} />
-        </Link>
-      </div>
-    </motion.div>
   );
 }

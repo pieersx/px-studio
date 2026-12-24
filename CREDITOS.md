@@ -76,7 +76,7 @@ Las fuentes de terceros viven en `src/fonts/` (las de la web también se cargan 
 | Limelight | Título del Flyer de Año Nuevo (solo dentro del arte, en `scripts/orbita-flyers/`) | Nicole Fally, Sorkin Type | SIL OFL 1.1 | https://fonts.google.com/specimen/Limelight |
 | Sofia Sans Extra Condensed | Navaja & Co. (Demo de barbería) | Lettersoup | SIL OFL 1.1 | https://fonts.google.com/specimen/Sofia+Sans+Extra+Condensed |
 | Geist | Landing y documentos para Clientes | Vercel y Basement Studio | SIL OFL 1.1 | https://fonts.google.com/specimen/Geist |
-| Instrument Serif | Landing y documentos para Clientes | Rodrigo Fuenzalida y Jordan Egstad | SIL OFL 1.1 | https://fonts.google.com/specimen/Instrument+Serif |
+| Archivo | Landing, Tarjeta y documentos para Clientes | Omnibus-Type | SIL OFL 1.1 | https://fonts.google.com/specimen/Archivo |
 | Tanker | Órbita (Demo de discoteca) | Indian Type Foundry | ITF Free Font License (Fontshare) · **verificar** | https://www.fontshare.com/fonts/tanker |
 | General Sans | Órbita (Demo de discoteca) | Indian Type Foundry | ITF Free Font License (Fontshare) · **verificar** | https://www.fontshare.com/fonts/general-sans |
 | Gambetta | Sin uso actual (archivos en `src/fonts/`) | Indian Type Foundry | ITF Free Font License (Fontshare) · **verificar** | https://www.fontshare.com/fonts/gambetta |

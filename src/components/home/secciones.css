@@ -1,0 +1,68 @@
+/* En PC cada Demo ocupa la pantalla y se queda quieta mientras la siguiente sube y la cubre. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .panel {
+    position: sticky;
+    top: 56px;
+    min-height: calc(100svh - 56px);
+  }
+}
+
+/* La foto que miras se abre; las demás le hacen sitio. */
+.muestrario > li {
+  transition: flex-grow 0.5s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .muestrario > li:hover {
+    flex-grow: 1.7;
+  }
+}
+
+/* La tableta se endereza al llegar a ella. Sin soporte o con movimiento reducido, ya está derecha. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tableta {
+      transform-origin: 50% 100%;
+      animation: enderezar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+  }
+}
+@keyframes enderezar {
+  from {
+    transform: rotateX(38deg) scale(0.9);
+  }
+}
+
+/* La línea del tiempo: vertical en celular, horizontal en PC. */
+.fase::before {
+  content: "";
+  position: absolute;
+  top: 1.45rem;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--color-signal);
+  z-index: 1;
+}
+.fase:not([data-ultima])::after {
+  content: "";
+  position: absolute;
+  top: 1.45rem;
+  bottom: -1.45rem;
+  left: 5.5px;
+  width: 3px;
+  background: var(--color-ink);
+}
+@media (min-width: 1024px) {
+  .fase::before {
+    top: 0;
+  }
+  .fase:not([data-ultima])::after {
+    top: 5.5px;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 3px;
+  }
+}
