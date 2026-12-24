@@ -89,10 +89,10 @@ Fuente: revisión en el navegador del 18 de diciembre de 2026. Las celdas "Sin m
 ### Composición
 - [ ] Ritmo variado: alterna secciones claras/oscuras, columnas asimétricas y tamaños de texto muy contrastados.
 - [ ] Mucho espacio en blanco. Si dudas, quita un elemento.
-- [ ] Grid consistente (contenedor de 1280 px, márgenes de 20/40 px).
+- [ ] Grid consistente (contenedor de 1280 px, o 1440 px donde una decisión lo diga, márgenes de 20/40 px).
 
 ### Movimiento
-- [ ] Animaciones **cortas (200–700 ms)** con curva suave (`cubic-bezier(0.16, 1, 0.3, 1)`).
+- [ ] Animaciones **cortas (200–700 ms)** con curva suave (`cubic-bezier(0.16, 1, 0.3, 1)`). Los momentos protagonistas de una página pueden durar hasta ~1 s y usar su propia curva.
 - [ ] Animar solo lo que comunica algo: aparece un pedido, avanza un paso, cambia una categoría.
 - [ ] Respeta "reducir movimiento" del sistema (`MotionConfig reducedMotion="user"`).
 
