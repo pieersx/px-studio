@@ -63,7 +63,7 @@ test("un segundo toque mientras crece el color también cuenta", async ({ page }
 });
 
 // Comparte turno con el Plano: dos escenas pintadas por CPU a la vez ahogan la máquina.
-test("los celulares pasan a 3D y siguen vivos tras cambiar de Rubro", { lock: "maqueta-3d" }, async ({ page }) => {
+test("los celulares pasan a 3D y siguen vivos tras cambiar de Rubro", { lock: "maqueta-3d" }, async ({ page, browserName }) => {
   test.setTimeout(60_000);
   const errores: string[] = [];
   let motivo = "todavía no avisó";
@@ -74,6 +74,15 @@ test("los celulares pasan a 3D y siguen vivos tras cambiar de Rubro", { lock: "m
   await sinPedirTarjeta(page);
   await irA(page, "/", { conMovimiento: true });
   const lienzo = page.getByTestId("celulares-3d");
+  // El WebKit de la CI (Linux) no da WebGL dentro de un worker: ahí se exige el respaldo, las imágenes y sin errores.
+  if (browserName === "webkit") {
+    await expect.poll(() => motivo, { timeout: 20_000 }).toContain("sin tarjeta gráfica");
+    await rubro(page, "barbería").click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("barbería");
+    await expect(lienzo).toHaveCSS("opacity", "0");
+    await expect(page.locator(".celulares img").first()).toBeVisible();
+    return expect(errores).toEqual([]);
+  }
   await expect(lienzo)
     .toHaveCSS("opacity", "1", { timeout: 20_000 })
     .catch((e) => {
