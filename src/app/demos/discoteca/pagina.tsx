@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DemoBar } from "@/components/demos/demo-bar";
 import { nombreDelEvento, type Noche } from "./data";
 import { Discoteca } from "./discoteca";
-import { generalSans, tanker } from "./fuentes";
+import { geistMono, generalSans, tanker } from "./fuentes";
 import "./orbita.css";
 
 // La misma página sirve /demos/discoteca y el link de cada Evento (decisión 70).
@@ -31,7 +31,7 @@ export function metadataDe(n: Noche): Metadata {
 
 export function PaginaDiscoteca({ noche }: { noche: Noche }) {
   return (
-    <div className={`${tanker.variable} ${generalSans.variable}`}>
+    <div className={`${tanker.variable} ${generalSans.variable} ${geistMono.variable}`}>
       <DemoBar rubro="discoteca" slug="discoteca" vista="cliente" />
       <main>
         <Discoteca inicial={noche.id} />
