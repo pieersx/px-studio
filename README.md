@@ -4,7 +4,7 @@ Portafolio, tarjeta digital y catálogo de demos por rubro para vender webs y si
 
 | Ruta | Qué es |
 |---|---|
-| `/` | Portafolio: catálogo, caso real, paquetes con precios, proceso y contacto |
+| `/` | Portafolio: elige tu Rubro, las tres Demos, lo que ve el dueño, precios, Fases y «Ponle tu nombre» |
 | `/card` | Tarjeta digital con QR, WhatsApp y "Guardar contacto" (vCard) |
 | `/demos/brosteria` | Carta, carrito, zonas de delivery y pedido a WhatsApp |
 | `/demos/barberia` | Reserva en 4 pasos: servicio, barbero, fecha y hora |
@@ -18,11 +18,13 @@ bun run dev        # http://localhost:3000
 bun run build      # compila para producción
 ```
 
-**Antes de publicar:** completa tus datos (WhatsApp, correo, dominio, Cal.com) en `src/lib/site.ts`. Precios y demos en `src/lib/catalog.ts`.
+En producción: https://px-studio.vercel.app. Cada unión a `main` se publica sola.
+
+Tus datos (WhatsApp, correo, dominio) están en `src/lib/site.ts`; los precios y las Demos, en `src/lib/catalog.ts`. Cómo encajan las piezas: [docs/diagramas/](docs/diagramas/).
 
 ## Stack
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion · Lucide · qrcode. Despliegue en Vercel. Herramientas: todo con Bun 1.5 (paquetes, runtime, lint, tipos, formato y `bun test`; ADR 0006) y Playwright para las e2e.
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion · three · Lucide · qrcode. Despliegue en Vercel. Herramientas: todo con Bun 1.5 (paquetes, runtime, lint, tipos, formato y `bun test`; ADR 0006) y Playwright para las e2e.
 
 ## Documentos del negocio
 
@@ -41,5 +43,5 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion �
 ## Nueva demo o nuevo cliente
 
 1. Copia una carpeta de `src/app/demos/` y cambia colores (`const C`), fuente y datos.
-2. Agrégala en `src/lib/catalog.ts` para que aparezca en el portafolio.
+2. Agrégala en `src/lib/catalog.ts` y su letra en `src/components/home/letras.ts` para que aparezca en la portada; luego `bun run capturas:portada <demo>` y `bun run og:paginas`.
 3. Para un cliente real: crea un repo **privado** a partir de la demo y conéctalo a Vercel.
