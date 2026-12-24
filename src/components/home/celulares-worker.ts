@@ -19,8 +19,15 @@ export type Orden =
   | { tipo: "mirar"; x: number; y: number }
   | { tipo: "medir"; ancho: number; alto: number }
   | { tipo: "andar"; si: boolean };
-/** `lista`: ya se pintó el primer cuadro. `sin-3d`: no se pudo o se perdió; se quedan las imágenes. */
-export type Aviso = "lista" | "sin-3d";
+/** `lista`: ya se pintó el primer cuadro. Con `motivo`: no se pudo o se perdió; se quedan las imágenes. */
+export type Aviso = "lista" | { motivo: string };
+
+// `failIfMajorPerformanceCaveat` no basta: Chrome deja pasar el que pinta por CPU (SwiftShader). Se mira quién pinta.
+const POR_CPU = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+function pintaPorCPU(gl: WebGL2RenderingContext) {
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  return POR_CPU.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+}
 
 const avisar = (a: Aviso) => postMessage(a);
 let escena: Promise<EscenaDeCelulares> | null = null;
@@ -32,8 +39,8 @@ async function abrir({ canvas, densidad, ancho, alto, pantallas, porSoftware }: 
     powerPreference: "high-performance",
     failIfMajorPerformanceCaveat: !porSoftware,
   });
-  if (!context) throw new Error("sin tarjeta gráfica");
-  canvas.addEventListener("webglcontextlost", () => avisar("sin-3d"));
+  if (!context || (!porSoftware && pintaPorCPU(context))) throw new Error("sin tarjeta gráfica");
+  canvas.addEventListener("webglcontextlost", () => avisar({ motivo: "se perdió el contexto" }));
   const { crearEscena } = await import("./celulares-escena");
   const e = await crearEscena({ canvas, context, densidad }, pantallas);
   e.medir(ancho, alto);
@@ -45,7 +52,7 @@ addEventListener("message", ({ data }: MessageEvent<Orden>) => {
     escena = abrir(data);
     escena.then(
       () => avisar("lista"),
-      () => avisar("sin-3d"),
+      (e) => avisar({ motivo: String(e) }),
     );
     return;
   }

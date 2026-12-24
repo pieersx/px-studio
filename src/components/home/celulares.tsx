@@ -42,7 +42,8 @@ export function Celulares({ demo }: { demo: Demo }) {
       escena.current = null;
       lienzo.remove();
     };
-    const rendirse = () => {
+    const rendirse = (motivo: string) => {
+      console.info(`Portada sin 3D: ${motivo}`);
       cerrar();
       setEn3D(false);
     };
@@ -50,9 +51,9 @@ export function Celulares({ demo }: { demo: Demo }) {
     function abrir() {
       const w = new Worker(new URL("./celulares-worker.ts", import.meta.url), { type: "module" });
       escena.current = w;
-      w.onerror = rendirse;
+      w.onerror = (e) => rendirse(e.message);
       w.onmessage = ({ data }: MessageEvent<Aviso>) => {
-        if (data === "sin-3d") return rendirse();
+        if (data !== "lista") return rendirse(data.motivo);
         tamano.observe(el);
         vista.observe(el);
         setEn3D(true);
